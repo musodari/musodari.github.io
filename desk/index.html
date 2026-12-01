@@ -220,9 +220,10 @@
   .due.d0{background:#fbe6e2;color:var(--red);}
   .due.d1,.due.d2{background:#fdf0dd;color:var(--amber);}
   .due.past{background:#eceff3;color:#8b98a8;text-decoration:line-through;}
+  .due.done{background:var(--green-2);color:var(--green);}
   .chk-item input:checked ~ .chk-body .chk-t{text-decoration:line-through;color:#95a2b3;}
   .chk-item input:checked ~ .chk-body .chk-n{color:#aab5c3;}
-  .chk-item input:checked ~ .due{opacity:.4;}
+  .chk-item input:checked ~ .due{opacity:1;}
 
   /* 링크 허브 */
   .hub-group{margin-top:6px;}
@@ -692,7 +693,7 @@
   var CHECKS = [
     {id:"c1", d:"2026-12-01", t:"옥빈관 네이버 예약 ‘맛지도 20% 적립’ 문구 제거", n:"플레이스 예약 문구 정리"},
     {id:"c2", d:"2026-12-01", t:"롯데ON 입점 승인 확인", n:"승인되면 상품 등록 이어서"},
-    {id:"c3", d:"2026-12-02", t:"전자세금 공동인증서 갱신", n:"연장 신청 마감"},
+    {id:"c3", d:"2026-12-02", t:"전자세금 공동인증서 갱신", n:"12-01 국민은행 기업에서 갱신 완료", done:true},
     {id:"c4", d:"2026-12-02", t:"M365 Family 해지·변경 마지막 날", n:"12-04에 119,000원 자동 결제 예정 — 계속 쓰시려면 그대로 두시면 됩니다"},
     {id:"c5", d:"2026-12-05", t:"영암 대봉곶감 촬영 컨펌 받기", n:"12-05~06 가예약 상태 · 산지에 일정·비 예보 확인"},
     {id:"c6", d:"2026-12-10", t:"건나물 17종 등록 연장 마감", n:"12-07에서 12-10으로 연장 — 상세페이지·스마트스토어 등록 완료하기"}
@@ -710,11 +711,12 @@
     var html = "";
     CHECKS.slice().sort(function(a,b){ return a.d < b.d ? -1 : 1; }).forEach(function(c){
       var n = diffDays(c.d);
-      var cls = n === 0 ? "due d0" : (n > 0 && n <= 2 ? "due d1" : (n < 0 ? "due past" : "due"));
-      var txt = n === 0 ? "오늘" : (n === 1 ? "D-1" : (n < 0 ? "지남" : "D-" + n));
-      if(saved[c.id]){ done++; }
+      var isDone = Object.prototype.hasOwnProperty.call(saved, c.id) ? !!saved[c.id] : !!c.done;
+      var cls = isDone ? "due done" : (n === 0 ? "due d0" : (n > 0 && n <= 2 ? "due d1" : (n < 0 ? "due past" : "due")));
+      var txt = isDone ? "완료" : (n === 0 ? "오늘" : (n === 1 ? "D-1" : (n < 0 ? "지남" : "D-" + n)));
+      if(isDone){ done++; }
       html += '<label class="chk-item" for="' + c.id + '">' +
-                '<input type="checkbox" id="' + c.id + '"' + (saved[c.id] ? " checked" : "") + '>' +
+                '<input type="checkbox" id="' + c.id + '"' + (isDone ? " checked" : "") + '>' +
                 '<span class="box" aria-hidden="true">✓</span>' +
                 '<span class="chk-body"><span class="chk-t">' + c.t + '</span>' +
                   '<span class="chk-n">' + c.n + '</span></span>' +
@@ -727,7 +729,7 @@
   chkList.addEventListener("change", function(e){
     var id = e.target.id;
     if(!id){ return; }
-    if(e.target.checked){ saved[id] = true; } else { delete saved[id]; }
+    saved[id] = !!e.target.checked;
     try{ localStorage.setItem(CHK_KEY, JSON.stringify(saved)); }catch(err){}
     renderChecks();
   });
