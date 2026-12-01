@@ -228,7 +228,7 @@
     letter-spacing:.02em;margin:0 0 11px;
   }
   .hub-label::after{content:"";flex:1 1 auto;height:1px;background:var(--line);}
-  .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;}
+  .hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
   .lnk{
     display:flex;gap:13px;align-items:center;padding:15px 16px;border:1px solid var(--line);
     border-radius:14px;background:#fff;transition:.14s;min-height:78px;
@@ -256,7 +256,7 @@
   /* ---------- 반응형 ---------- */
   @media (max-width:1180px){
     .layout{grid-template-columns:minmax(0,1fr);}
-    .hub-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+    .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:760px){
     body{font-size:16.5px;}
