@@ -185,6 +185,13 @@
   .ev-time{font-size:15px;font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;}
   .ev-title{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.42;word-break:keep-all;overflow-wrap:break-word;}
   .ev-meta{margin-top:3px;font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .ev-links{margin-top:8px;display:flex;gap:7px;flex-wrap:wrap;}
+  .ev-links a{
+    display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 12px;
+    font-size:13.5px;font-weight:800;color:var(--navy);
+    background:#eef3fa;border:1px solid #d5e1f0;border-radius:10px;line-height:1.3;
+  }
+  .ev-links a:active{background:#dde8f6;}
   .tag{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.01em;}
   .tag.work{background:#e9f0f9;color:#1f4373;}
   .tag.personal{background:var(--green-2);color:var(--green);}
@@ -736,7 +743,12 @@
   /* ---------- 3) 일정 ---------- */
   var EVENTS = [
     {d:"2026-12-02", s:"14:00", e:"14:30", t:"쿠팡 안희령 담당자 상품 등록 컨펌 (녹원네이처)", loc:"전 쿠팡 본사 안희령 담당자 · 1차 컨펌 연락", cat:"work", tag:"업무"},
-    {d:"2026-12-02", s:"16:30", e:"19:30", t:"문형식(곰디) 리허설 준비 약속", loc:"광주 동구 산수동 · 카페 기억", cat:"work", tag:"업무"},
+    {d:"2026-12-02", s:"16:30", e:"19:30", t:"문형식(곰디) 리허설 준비 약속", loc:"광주 동구 산수동 · 카페 기억", cat:"work", tag:"업무",
+      links:[
+        {u:"https://docs.google.com/spreadsheets/d/1mybDPSGucN7jjevTsQmaZSZ88r1uiRx33iEFbAK3zwA/edit", t:"📊 4채널·툴 협업 가이드 시트"},
+        {u:"https://drive.google.com/file/d/1Edq5XTlQ7xoo0nWZ5FwPqW3iUtF04Wbv/view", t:"🗺️ 마인드맵 (폰용)"},
+        {u:"https://drive.google.com/file/d/1V4_--mErt3YH6HXE1e7oFQZ4VQP6Ed66/view", t:"🖼️ 마인드맵 (PC·인쇄용)"}
+      ]},
     {d:"2026-12-02", s:"20:00", e:"22:00", t:"옥빈관 컨설팅 약속", loc:"담양 옥빈관 · 조원갑 대표", cat:"work", tag:"업무"},
     {d:"2026-12-05", all:true, dEnd:"2026-12-06", t:"영암 금정 대봉곶감 현장 홍보 촬영 (최근형)", loc:"전남 영암군 금정면 · 산지 박연현 님 (12-05~06 중)", cat:"work", tag:"업무"},
     {d:"2026-12-08", s:"18:00", e:"20:00", t:"스소연(스마트소셜연구회) 멤버 모임", loc:"광주 동구 지산동 · 카페 기억 인근 (시간 미정)", cat:"work", tag:"업무"},
@@ -797,6 +809,9 @@
                    '<span class="tag ' + tagCls + '">' + ev.tag + '</span></div>' +
                  '<div class="ev-title">' + ev.t + '</div>' +
                  '<div class="ev-meta">' + ev.loc + '</div>' +
+                 (ev.links ? '<div class="ev-links">' + ev.links.map(function(l){
+                    return '<a href="' + l.u + '" target="_blank" rel="noopener noreferrer">' + l.t + '</a>';
+                 }).join('') + '</div>' : '') +
                '</div>' +
              '</div>';
     });
