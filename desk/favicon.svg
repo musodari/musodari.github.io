@@ -2,8 +2,8 @@
   <title>전용 비서실</title>
   <rect width="32" height="32" rx="7" ry="7" fill="#E6B84C"/>
   <g fill="none" stroke="#12263F" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12.6 8.0 L19.4 8.0" stroke-width="2.9"/>
-    <path d="M16 12.9 L10.6 23.2" stroke-width="3.3"/>
-    <path d="M16 12.9 L21.4 23.2" stroke-width="3.3"/>
+    <path d="M12.6 9.9 L19.4 9.9" stroke-width="2.8"/>
+    <path d="M16 13.6 L10.2 22.8" stroke-width="3.4"/>
+    <path d="M16 13.6 L21.8 22.8" stroke-width="3.4"/>
   </g>
 </svg>
