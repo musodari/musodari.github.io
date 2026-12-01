@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>전용 비서실 | 최학룡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#193252;
+    --navy-2:#284b77;
+    --gold:#c48937;
+    --gold-2:#f3e3c8;
+    --green:#2b684b;
+    --green-2:#e6f0ea;
+    --bg:#f2f5f9;
+    --card:#ffffff;
+    --ink:#1a2331;
+    --sub:#48566b;
+    --muted:#6e7c90;
+    --line:#e2e8f0;
+    --line-2:#eef2f7;
+    --red:#b23c2a;
+    --amber:#a86a12;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(25,50,82,.05), 0 8px 24px rgba(25,50,82,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-size:17px; line-height:1.62; letter-spacing:-0.01em;
+    min-height:100vh;
+  }
+  body.locked{overflow:hidden;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+
+  /* ---------- 잠금 화면 ---------- */
+  #gate{
+    position:fixed; inset:0; z-index:9000;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg,#f7f9fc 0%,#eef3f9 55%,#e9eff7 100%);
+    padding:24px 18px;
+  }
+  #gate.off{display:none;}
+  .gate-card{
+    width:100%; max-width:360px; text-align:center;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:24px; padding:34px 24px 26px;
+    box-shadow:0 18px 48px rgba(25,50,82,.13);
+  }
+  .gate-key{
+    width:60px;height:60px;margin:0 auto 14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:27px;
+    background:linear-gradient(145deg,#1d3a5f,#2f5a8c);color:#f3e3c8;
+    box-shadow:0 8px 18px rgba(25,50,82,.25);
+  }
+  .gate-card h1{font-size:23px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;}
+  .gate-card .who{margin-top:5px;font-size:14px;color:var(--muted);font-weight:500;}
+  .gate-card .ask{margin-top:20px;font-size:16px;color:var(--sub);font-weight:700;}
+  .dots{display:flex;justify-content:center;gap:14px;margin:16px 0 6px;height:18px;}
+  .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #c9d5e4;display:block;transition:.15s;}
+  .dots i.on{background:var(--navy);border-color:var(--navy);transform:scale(1.06);}
+  .dots.shake{animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .gate-err{min-height:22px;margin:6px 0 8px;font-size:13.5px;font-weight:700;color:var(--red);}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .keypad button{
+    height:58px;border-radius:14px;background:#f5f8fc;border:1px solid var(--line);
+    font-size:21px;font-weight:700;color:var(--navy);
+    transition:.12s; user-select:none;
+  }
+  .keypad button:active{background:#e4ecf6;transform:scale(.97);}
+  .keypad button.wide{font-size:15px;font-weight:700;color:var(--sub);}
+  .keypad button.enter{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;}
+  .keypad button.enter:active{background:#122540;}
+  .gate-hint{margin-top:16px;font-size:12.5px;color:#93a1b4;line-height:1.5;}
+
+  /* ---------- 본문 ---------- */
+  #app{display:none; padding:0 0 56px;}
+  body.ready #app{display:block;}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 26px;}
+
+  header.top{
+    background:linear-gradient(135deg,#16304f 0%,#1f4067 55%,#25507f 100%);
+    color:#fff; padding:26px 0 24px; margin-bottom:26px;
+    border-bottom:3px solid var(--gold);
+  }
+  .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-mark{
+    width:52px;height:52px;border-radius:15px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(243,227,200,.45);
+  }
+  .brand h1{font-size:27px;font-weight:900;letter-spacing:-0.03em;line-height:1.25;}
+  .brand p{margin-top:3px;font-size:14.5px;color:#c8d8ea;font-weight:500;}
+  .clockbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .clock{text-align:right;line-height:1.35;}
+  .clock .t{font-size:26px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+  .clock .d{font-size:13.5px;color:#c2d4e8;font-weight:500;}
+  .lockbtn{
+    border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:10px 15px;
+    font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.06);
+  }
+  .lockbtn:hover{background:rgba(255,255,255,.15);}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start;}
+  .span2{grid-column:1/-1;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 24px 22px;
+  }
+  .card-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap;}
+  .card-h .ico{font-size:20px;line-height:1;}
+  .card-h h2{font-size:21px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;}
+  .card-h .cnt{
+    margin-left:auto;font-size:12.5px;font-weight:700;color:var(--navy-2);
+    background:#eef3fa;border-radius:999px;padding:4px 11px;
+  }
+  .card-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px;}
+
+  /* 모토 */
+  .motto{
+    grid-column:1/-1;
+    background:
+      radial-gradient(900px 180px at 12% -30%, #fdf6e9 0%, rgba(255,255,255,0) 70%),
+      var(--card);
+    border:1px solid var(--line);border-left:6px solid var(--gold);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:30px 30px 24px;
+  }
+  .motto .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
+  .motto blockquote{
+    margin:10px 0 0;font-size:clamp(25px,2.9vw,40px);line-height:1.34;
+    font-weight:900;color:var(--navy);letter-spacing:-0.035em;
+    word-break:keep-all;
+  }
+  .motto blockquote .qm{color:var(--gold);}
+  .motto-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap;}
+  .motto-foot .by{font-size:13.5px;color:var(--muted);font-weight:600;}
+  .toggle{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid #d8e1ec;background:#f7fafd;
+    color:var(--navy);border-radius:999px;padding:10px 17px;font-size:14.5px;font-weight:800;
+  }
+  .toggle:hover{background:#eaf1f9;border-color:#bfcfe2;}
+  .toggle .ar{transition:.2s;font-size:12px;}
+  .toggle[aria-expanded="true"] .ar{transform:rotate(180deg);}
+  .motto-list{display:none;margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;
+    grid-template-columns:1fr;gap:9px;}
+  .motto-list.open{display:grid;}
+  .motto-list button{
+    display:flex;gap:13px;align-items:flex-start;text-align:left;padding:12px 15px;
+    border:1px solid var(--line-2);border-radius:13px;background:#fbfcfe;
+    font-size:16px;font-weight:600;color:var(--sub);line-height:1.5;
+  }
+  .motto-list button:hover{background:#f2f7fd;border-color:#cfdcea;color:var(--navy);}
+  .motto-list button b{color:var(--gold);font-weight:900;font-size:14px;flex:0 0 18px;padding-top:2px;}
+  .motto-list button.cur{background:#eef4fb;border-color:#b9cde4;color:var(--navy);}
+
+  /* 일정 */
+  .ev-list{display:flex;flex-direction:column;gap:10px;}
+  .ev{
+    display:flex;gap:15px;padding:14px 16px;border:1px solid var(--line-2);
+    border-radius:14px;background:#fcfdff;
+  }
+  .ev.today{background:#fff9ef;border-color:#f0dcb8;}
+  .ev-date{
+    flex:0 0 62px;text-align:center;border-right:1px solid var(--line);padding-right:12px;
+  }
+  .ev-date .dw{font-size:12.5px;font-weight:800;color:var(--muted);}
+  .ev-date .dt{font-size:21px;font-weight:900;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums;}
+  .ev-date .dd{font-size:11.5px;font-weight:800;color:var(--gold);margin-top:1px;}
+  .ev.today .ev-date .dd{color:var(--red);}
+  .ev-body{flex:1 1 auto;min-width:0;}
+  .ev-line1{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+  .ev-time{font-size:15px;font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;}
+  .ev-title{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.42;}
+  .ev-meta{margin-top:3px;font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .tag{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.01em;}
+  .tag.work{background:#e9f0f9;color:#1f4373;}
+  .tag.personal{background:var(--green-2);color:var(--green);}
+  .tag.tv{background:#f0eef7;color:#4f4380;}
+  .tag.wait{background:#fdf0e6;color:#a35a12;}
+  .empty{
+    padding:22px 18px;border:1px dashed #d7e0eb;border-radius:14px;background:#fafcfe;
+    color:var(--muted);font-size:15px;text-align:center;line-height:1.6;
+  }
+
+  /* 마감 체크 */
+  .chk{display:flex;flex-direction:column;gap:9px;}
+  .chk-item{
+    display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line-2);
+    border-radius:13px;background:#fcfdff;cursor:pointer;transition:.12s;
+  }
+  .chk-item:hover{background:#f6faff;border-color:#d6e2f0;}
+  .chk-item input{position:absolute;opacity:0;pointer-events:none;}
+  .box{
+    flex:0 0 22px;width:22px;height:22px;border:2px solid #bfcddf;border-radius:7px;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900;
+    background:#fff;transition:.12s;
+  }
+  .chk-item input:checked + .box{background:var(--green);border-color:var(--green);}
+  .chk-body{flex:1 1 auto;min-width:0;}
+  .chk-t{font-size:16px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-0.01em;}
+  .chk-n{margin-top:2px;font-size:13px;color:var(--muted);line-height:1.45;}
+  .due{
+    flex:0 0 auto;font-size:12px;font-weight:900;border-radius:8px;padding:4px 8px;white-space:nowrap;
+    background:#eef2f7;color:#4d5d73;font-variant-numeric:tabular-nums;
+  }
+  .due.d0{background:#fbe6e2;color:var(--red);}
+  .due.d1,.due.d2{background:#fdf0dd;color:var(--amber);}
+  .due.past{background:#eceff3;color:#8b98a8;text-decoration:line-through;}
+  .chk-item input:checked ~ .chk-body .chk-t{text-decoration:line-through;color:#95a2b3;}
+  .chk-item input:checked ~ .chk-body .chk-n{color:#aab5c3;}
+  .chk-item input:checked ~ .due{opacity:.4;}
+
+  /* 링크 허브 */
+  .hub-group{margin-top:6px;}
+  .hub-group + .hub-group{margin-top:22px;}
+  .hub-label{
+    display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--muted);
+    letter-spacing:.02em;margin:0 0 11px;
+  }
+  .hub-label::after{content:"";flex:1 1 auto;height:1px;background:var(--line);}
+  .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;}
+  .lnk{
+    display:flex;gap:13px;align-items:center;padding:15px 16px;border:1px solid var(--line);
+    border-radius:14px;background:#fff;transition:.14s;min-height:78px;
+  }
+  .lnk:hover{border-color:#c6a878;box-shadow:0 6px 18px rgba(25,50,82,.09);transform:translateY(-1px);}
+  .lnk .ic{
+    flex:0 0 40px;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    font-size:19px;background:#eef3fa;
+  }
+  .lnk.g-sheet .ic{background:#e6f2ea;}
+  .lnk.g-doc .ic{background:#e9eefb;}
+  .lnk.g-site .ic{background:#fbf0e0;}
+  .lnk .tx{min-width:0;}
+  .lnk .tt{font-size:16px;font-weight:800;color:var(--ink);line-height:1.38;letter-spacing:-0.015em;
+    overflow-wrap:anywhere;}
+  .lnk .ss{margin-top:2px;font-size:12.5px;color:var(--muted);font-weight:600;}
+  .lnk .go{margin-left:auto;font-size:15px;color:#b9c6d6;flex:0 0 auto;}
+
+  footer{
+    margin-top:26px;padding:20px 4px 0;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);line-height:1.7;
+  }
+  footer b{color:var(--sub);font-weight:700;}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1180px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .hub-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+  }
+  @media (max-width:760px){
+    body{font-size:16.5px;}
+    .wrap{padding:0 15px;}
+    header.top{padding:20px 0 18px;margin-bottom:18px;}
+    .brand-mark{width:44px;height:44px;border-radius:13px;font-size:21px;}
+    .brand h1{font-size:22px;}
+    .brand p{font-size:13px;}
+    .clock .t{font-size:22px;}
+    .clock{text-align:left;}
+    .top-row{gap:14px;}
+    .clockbar{gap:10px;}
+    .lockbtn{padding:9px 13px;font-size:13.5px;}
+    .card{padding:19px 16px 18px;border-radius:16px;}
+    .motto{padding:22px 18px 18px;border-left-width:5px;border-radius:16px;}
+    .motto blockquote{font-size:clamp(22px,6.4vw,30px);line-height:1.4;}
+    .motto-list button{font-size:15px;padding:11px 13px;}
+    .card-h h2{font-size:19px;}
+    .ev{padding:12px 12px;gap:11px;}
+    .ev-date{flex:0 0 52px;padding-right:9px;}
+    .ev-date .dt{font-size:19px;}
+    .ev-title{font-size:16.5px;}
+    .hub-grid{grid-template-columns:1fr;}
+    .lnk{min-height:0;padding:13px 14px;}
+    .layout{gap:16px;}
+    .motto + .layout{margin-top:0;}
+  }
+  @media print{
+    body{background:#fff;}
+    #gate{display:none;}
+    #app{display:block;}
+    .lockbtn,.toggle{display:none;}
+    .motto-list{display:grid !important;}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== 잠금 화면 ===== -->
+<div id="gate" role="dialog" aria-modal="true" aria-label="입장 번호 입력">
+  <div class="gate-card">
+    <div class="gate-key" aria-hidden="true">🔑</div>
+    <h1>전용 비서실</h1>
+    <p class="who">최학룡 님 전용</p>
+    <p class="ask">입장 번호 4자리를 눌러 주세요</p>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <div class="keypad" id="keypad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" class="wide" data-k="del">지우기</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" class="enter" data-k="go">입장</button>
+    </div>
+    <p class="gate-hint">이 화면은 검색에 노출되지 않습니다.<br>입장 후 오른쪽 위 <b>잠금</b>을 누르면 다시 잠깁니다.</p>
+  </div>
+</div>
+
+<!-- ===== 본문 ===== -->
+<div id="app">
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🗂️</div>
+        <div>
+          <h1>전용 비서실</h1>
+          <p>최학룡 님 · 일정과 마감, 핵심 작업을 한 화면에서</p>
+        </div>
+      </div>
+      <div class="clockbar">
+        <div class="clock">
+          <div class="t" id="clockT">--:--</div>
+          <div class="d" id="clockD">&nbsp;</div>
+        </div>
+        <button type="button" class="lockbtn" id="lockBtn">🔒 잠금</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="motto" aria-label="대표 모토">
+      <div class="eyebrow">MY MOTTO</div>
+      <blockquote id="heroQuote"><span class="qm">“</span>AI를 쓰는 법이 아니라, 내 비서로 일하게 만드는 법<span class="qm">”</span></blockquote>
+      <div class="motto-foot">
+        <div class="by">모토 카피 5종 중 하나를 눌러 위에 크게 띄울 수 있습니다.</div>
+        <button type="button" class="toggle" id="mottoBtn" aria-expanded="false" aria-controls="mottoList">
+          모토 5종 보기 <span class="ar" aria-hidden="true">▼</span>
+        </button>
+      </div>
+      <div class="motto-list" id="mottoList">
+        <button type="button" data-q="AI를 쓰는 법이 아니라, 내 비서로 일하게 만드는 법"><b>01</b><span>AI를 쓰는 법이 아니라, 내 비서로 일하게 만드는 법</span></button>
+        <button type="button" data-q="혼자가 아니라 AI 비서실장과 함께 일하는 시대"><b>02</b><span>혼자가 아니라 AI 비서실장과 함께 일하는 시대</span></button>
+        <button type="button" data-q="생각은 최샘이, 실행과 정리는 AI 비서가"><b>03</b><span>생각은 최샘이, 실행과 정리는 AI 비서가</span></button>
+        <button type="button" data-q="한 번 맡기면 끝까지 챙기는 나만의 디지털 비서실"><b>04</b><span>한 번 맡기면 끝까지 챙기는 나만의 디지털 비서실</span></button>
+        <button type="button" data-q="오늘의 복잡한 업무를 내일의 자동화 자산으로"><b>05</b><span>오늘의 복잡한 업무를 내일의 자동화 자산으로</span></button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-label="오늘과 다가오는 일정">
+        <div class="card-h">
+          <span class="ico" aria-hidden="true">📅</span>
+          <h2>오늘 · 다가오는 일정</h2>
+          <span class="cnt" id="evCount">7일</span>
+        </div>
+        <p class="card-sub" id="evSub">구글 캘린더 기준 · 2026-12-01(화)부터 7일</p>
+        <div class="ev-list" id="evList"></div>
+      </section>
+
+      <section class="card" aria-label="마감 임박 체크리스트">
+        <div class="card-h">
+          <span class="ico" aria-hidden="true">⏰</span>
+          <h2>마감 임박</h2>
+          <span class="cnt" id="chkCount">0 / 0</span>
+        </div>
+        <p class="card-sub">체크 표시는 이 브라우저에만 저장됩니다.</p>
+        <div class="chk" id="chkList"></div>
+      </section>
+
+      <section class="card span2" aria-label="자주 쓰는 핵심 업무 링크">
+        <div class="card-h">
+          <span class="ico" aria-hidden="true">🔗</span>
+          <h2>핵심 업무 링크</h2>
+          <span class="cnt">12개</span>
+        </div>
+        <p class="card-sub">모두 실제 드라이브 파일로 연결되어 있습니다. 새 탭에서 열립니다.</p>
+
+        <div class="hub-group">
+          <div class="hub-label">사업 운영</div>
+          <div class="hub-grid">
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1eYsSal0NtlQmqnxX2BtcLZH0eID2MeypO4_kWUOdv-E/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">🧭</span>
+              <span class="tx"><span class="tt">[원시트] 마스터목차 대시보드</span><span class="ss">시트 · 전체 작업 지도</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1g3xk4-VEKIL_NoA9EsorBDmCWgxf9fyRBg88B4VebPc/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">🛒</span>
+              <span class="tx"><span class="tt">스스 상품등록</span><span class="ss">시트 · 스마트스토어 상품</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1ZYMVoZEkCgW-7jjxsl2UR7dXgZPpRjfoc4t3j29KNYA/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">🌿</span>
+              <span class="tx"><span class="tt">스스 상품 등록 – 건나물</span><span class="ss">시트 · 녹원네이처 17종</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1l12qo9cuqq9aO5ZuLkkdCGHlO8XhwIoP6NYHSC5_56g/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">📋</span>
+              <span class="tx"><span class="tt">녹원네이처 관리시트</span><span class="ss">시트 · 거래·일정 관리</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/16yuwMu1ZTFXnFldAocfKmXsATFW76brapfZ3hL3LooY/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">📦</span>
+              <span class="tx"><span class="tt">녹원 네이처 상품관리 2026</span><span class="ss">시트 · 단가·재고</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-doc" href="https://docs.google.com/document/d/1YkSlZjFo9k5elA5ASry0fJEOvtS-QkANvJkDCzoqy1w/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">🔧</span>
+              <span class="tx"><span class="tt">넥스트엔진 등록 매뉴얼</span><span class="ss">문서 · 쇼핑몰별 등록</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hub-group">
+          <div class="hub-label">옥빈관 (조원갑 대표)</div>
+          <div class="hub-grid">
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1D77MV0a9AeMNO0OHNsHJ1BvfSgEcyCxDaHBDzs8XN60/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">✅</span>
+              <span class="tx"><span class="tt">GEO 종합 진단·실행 체크</span><span class="ss">시트 · 진단 체크리스트</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1px8Uc08MapuhzfxBv5tISmUiteSy--ahnlwbKhmQbqQ/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">📊</span>
+              <span class="tx"><span class="tt">GEO 실행 비교표·견적 초안</span><span class="ss">시트 · 항목별 견적</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-doc" href="https://docs.google.com/document/d/1OY8iWquATpVjmwVOg8he99wmSjIYBDWH6HWsJUNUU-s/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">📄</span>
+              <span class="tx"><span class="tt">스마트플레이스 브리핑</span><span class="ss">문서 · 12-02 미팅용</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hub-group">
+          <div class="hub-label">생활 · 기록</div>
+          <div class="hub-grid">
+            <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1PQFjIpLMJabaOKgquR_9UAuLrP0x9sDkknNyo0uj0b0/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">💰</span>
+              <span class="tx"><span class="tt">나의 가계부 통장, 카드 2026</span><span class="ss">시트 · 고정지출·결제</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-doc" href="https://docs.google.com/document/d/1l3dMnniHNubpxw53r__ZK9XswTIOkSGtwgo-Rnpnxoo/edit" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">🖼️</span>
+              <span class="tx"><span class="tt">구글 포토 앨범 이름 원칙</span><span class="ss">문서 · 사진 정리 규칙</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hub-group">
+          <div class="hub-label">사이트</div>
+          <div class="hub-grid">
+            <a class="lnk g-site" href="https://musodari.github.io/pickle/" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">📘</span>
+              <span class="tx"><span class="tt">피클 웹 매뉴얼</span><span class="ss">기능·사용법 안내</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="lnk g-site" href="https://musodari.github.io/" target="_blank" rel="noopener noreferrer">
+              <span class="ic" aria-hidden="true">💼</span>
+              <span class="tx"><span class="tt">모바일 명함</span><span class="ss">최샘 · 최디터 소개</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="span2">
+        <b>갱신 안내</b> · 일정·마감은 <span id="stamp">2026-12-01</span> 기준으로 담았습니다. 루비에게 “대시보드 갱신해 줘”라고 말씀하시면 최신 일정으로 다시 맞춰 드립니다.<br>
+        이 페이지는 검색 노출을 막아 두었고(noindex), 링크는 모두 최샘의 구글 계정으로 열립니다. 개인 비밀번호·계좌번호는 담지 않았습니다.
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 1) 입장 잠금 ---------- */
+  var SALT = "musodari-desk-2026-v1";
+  var ITER = 150000;
+  var HASH = "92c51f1da9318dec300c8dc92eb2e4b641eb2a16a77c88d6575dd545eef6c824";
+  var KEY_OK = "desk.entry.v1";
+  var KEEP_DAYS = 30;
+
+  var gate = document.getElementById("gate");
+  var dots = document.getElementById("dots");
+  var dotsEls = dots.querySelectorAll("i");
+  var errEl = document.getElementById("gateErr");
+  var buf = "";
+  var busy = false;
+
+  function hex(buf8){
+    return Array.prototype.map.call(new Uint8Array(buf8), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  function subtle(){
+    return (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null;
+  }
+  function derive(pin){
+    var s = subtle();
+    if(!s || !s.importKey){ return Promise.resolve(null); }
+    var enc = new TextEncoder();
+    return s.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveBits"])
+      .then(function(k){
+        return s.deriveBits({name:"PBKDF2", salt:enc.encode(SALT), iterations:ITER, hash:"SHA-256"}, k, 256);
+      })
+      .then(hex)
+      .catch(function(){ return null; });
+  }
+
+  function unlock(){
+    document.body.classList.remove("locked");
+    document.body.classList.add("ready");
+    gate.classList.add("off");
+    gate.setAttribute("aria-hidden","true");
+    try{
+      localStorage.setItem(KEY_OK, String(Date.now()));
+    }catch(e){}
+  }
+  function lock(){
+    try{ localStorage.removeItem(KEY_OK); }catch(e){}
+    document.body.classList.add("locked");
+    document.body.classList.remove("ready");
+    gate.classList.remove("off");
+    gate.removeAttribute("aria-hidden");
+    buf = ""; paint();
+    errEl.textContent = "";
+  }
+  function remembered(){
+    try{
+      var v = parseInt(localStorage.getItem(KEY_OK) || "0", 10);
+      if(!v){ return false; }
+      return (Date.now() - v) < KEEP_DAYS * 86400000;
+    }catch(e){ return false; }
+  }
+  function paint(){
+    for(var i=0;i<dotsEls.length;i++){
+      dotsEls[i].className = i < buf.length ? "on" : "";
+    }
+  }
+  function wrong(){
+    dots.classList.add("shake");
+    errEl.textContent = "번호가 맞지 않습니다. 다시 눌러 주세요.";
+    setTimeout(function(){ dots.classList.remove("shake"); }, 420);
+    buf = ""; paint();
+  }
+  function tryOpen(){
+    if(busy){ return; }
+    if(buf.length !== 4){ errEl.textContent = "4자리를 모두 눌러 주세요."; return; }
+    busy = true;
+    errEl.textContent = "확인 중…";
+    derive(buf).then(function(h){
+      busy = false;
+      if(h === HASH){ unlock(); }
+      else if(h === null){ errEl.textContent = "이 브라우저에서는 확인할 수 없습니다."; }
+      else { wrong(); }
+    });
+  }
+  function press(k){
+    if(k === "del"){ buf = buf.slice(0,-1); paint(); errEl.textContent = ""; return; }
+    if(k === "go"){ tryOpen(); return; }
+    if(buf.length >= 4){ return; }
+    buf += k; paint(); errEl.textContent = "";
+    if(buf.length === 4){ setTimeout(tryOpen, 120); }
+  }
+
+  document.getElementById("keypad").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(b && b.dataset.k){ press(b.dataset.k); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(document.body.classList.contains("ready")){ return; }
+    if(/^[0-9]$/.test(e.key)){ press(e.key); }
+    else if(e.key === "Backspace"){ press("del"); }
+    else if(e.key === "Enter"){ press("go"); }
+  });
+  document.getElementById("lockBtn").addEventListener("click", lock);
+
+  /* ---------- 2) 모토 5종 ---------- */
+  var mottoBtn = document.getElementById("mottoBtn");
+  var mottoList = document.getElementById("mottoList");
+  var hero = document.getElementById("heroQuote");
+  mottoBtn.addEventListener("click", function(){
+    var open = mottoList.classList.toggle("open");
+    mottoBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mottoList.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-q]");
+    if(!b){ return; }
+    hero.innerHTML = '<span class="qm">“</span>' + b.dataset.q + '<span class="qm">”</span>';
+    Array.prototype.forEach.call(mottoList.querySelectorAll("button"), function(x){ x.classList.remove("cur"); });
+    b.classList.add("cur");
+  });
+
+  /* ---------- 3) 일정 ---------- */
+  var EVENTS = [
+    {d:"2026-12-02", s:"16:30", e:"19:30", t:"문형식(곰디) 리허설 준비 약속", loc:"광주 동구 산수동 · 카페 기억", cat:"work", tag:"업무"},
+    {d:"2026-12-02", s:"20:00", e:"22:00", t:"옥빈관 컨설팅 약속", loc:"담양 옥빈관 · 조원갑 대표", cat:"work", tag:"업무"},
+    {d:"2026-12-04", s:"21:40", e:"23:10", t:"전현무계획2", loc:"TV 시청", cat:"tv", tag:"TV"},
+    {d:"2026-12-04", s:"23:10", e:"01:00", t:"나 혼자 산다", loc:"TV 시청 · 다음 날 01:00까지", cat:"tv", tag:"TV"},
+    {d:"2026-12-05", all:true, dEnd:"2026-12-06", t:"[가예약] 영암 금정 대봉곶감 현장 홍보 촬영", loc:"전남 영암군 금정면 · 컨펌 대기", cat:"work", tag:"확인 필요"},
+    {d:"2026-12-06", s:"20:55", e:"22:55", t:"미우새", loc:"TV 시청", cat:"tv", tag:"TV"}
+  ];
+
+  var WD = ["일","월","화","수","목","금","토"];
+  function ymd(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+  function parseYmd(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  var today = new Date(); today.setHours(0,0,0,0);
+  var todayStr = ymd(today);
+
+  function diffDays(s){
+    return Math.round((parseYmd(s) - today) / 86400000);
+  }
+  function dLabel(n){
+    if(n === 0) return "오늘";
+    if(n === 1) return "내일";
+    if(n === 2) return "모레";
+    if(n < 0) return "";
+    return n + "일 뒤";
+  }
+
+  var evList = document.getElementById("evList");
+  var shown = EVENTS.filter(function(ev){ return diffDays(ev.all ? ev.dEnd : ev.d) >= 0; });
+
+  document.getElementById("evCount").textContent = shown.length + "건";
+
+  if(!shown.length){
+    evList.innerHTML = '<div class="empty">이번 주 남은 일정이 없습니다.<br>루비에게 “일정 갱신해 줘”라고 말씀해 주세요.</div>';
+  } else {
+    var out = "";
+    shown.forEach(function(ev){
+      var base = parseYmd(ev.d);
+      var n = diffDays(ev.d);
+      var isToday = (n === 0);
+      var dateBlock = "";
+      var time = "";
+      if(ev.all){
+        var endD = parseYmd(ev.dEnd);
+        time = "종일";
+        dateBlock = '<div class="dw">' + WD[base.getDay()] + '~' + WD[endD.getDay()] + '</div>' +
+                    '<div class="dt">' + (base.getMonth()+1) + '.' + ("0"+base.getDate()).slice(-2) + '</div>' +
+                    '<div class="dd">' + dLabel(n) + '</div>';
+      } else {
+        time = ev.s + " – " + ev.e;
+        dateBlock = '<div class="dw">' + WD[base.getDay()] + '요일</div>' +
+                    '<div class="dt">' + (base.getMonth()+1) + '.' + ("0"+base.getDate()).slice(-2) + '</div>' +
+                    '<div class="dd">' + dLabel(n) + '</div>';
+      }
+      var tagCls = ev.tag === "업무" ? "work" : (ev.tag === "TV" ? "tv" : "wait");
+      out += '<div class="ev' + (isToday ? " today" : "") + '">' +
+               '<div class="ev-date">' + dateBlock + '</div>' +
+               '<div class="ev-body">' +
+                 '<div class="ev-line1"><span class="ev-time">' + time + '</span>' +
+                   '<span class="tag ' + tagCls + '">' + ev.tag + '</span></div>' +
+                 '<div class="ev-title">' + ev.t + '</div>' +
+                 '<div class="ev-meta">' + ev.loc + '</div>' +
+               '</div>' +
+             '</div>';
+    });
+    evList.innerHTML = out;
+  }
+  document.getElementById("evSub").textContent =
+    "구글 캘린더 기준 · " + (today.getMonth()+1) + "월 " + today.getDate() + "일(" + WD[today.getDay()] + ")부터 7일 · 지난 일정은 자동으로 숨겨집니다";
+
+  /* ---------- 4) 마감 체크리스트 ---------- */
+  var CHECKS = [
+    {id:"c1", d:"2026-12-01", t:"옥빈관 네이버 예약 ‘맛지도 20% 적립’ 문구 제거", n:"플레이스 예약 문구 정리"},
+    {id:"c2", d:"2026-12-01", t:"롯데ON 입점 승인 확인", n:"승인되면 상품 등록 이어서"},
+    {id:"c3", d:"2026-12-02", t:"전자세금 공동인증서 갱신", n:"연장 신청 마감"},
+    {id:"c4", d:"2026-12-02", t:"M365 Family 해지·변경 마지막 날", n:"12-04에 119,000원 자동 결제 예정 — 계속 쓰시려면 그대로 두시면 됩니다"},
+    {id:"c5", d:"2026-12-05", t:"영암 대봉곶감 촬영 컨펌 받기", n:"12-05~06 가예약 상태 · 산지에 일정·비 예보 확인"},
+    {id:"c6", d:"2026-12-07", t:"건나물 17종 등록 연장 마감", n:"상세페이지·스마트스토어 등록 완료하기"}
+  ];
+
+  var CHK_KEY = "desk.checks.v1";
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}") || {}; }catch(e){ saved = {}; }
+
+  var chkList = document.getElementById("chkList");
+  var cntEl = document.getElementById("chkCount");
+
+  function renderChecks(){
+    var done = 0;
+    var html = "";
+    CHECKS.slice().sort(function(a,b){ return a.d < b.d ? -1 : 1; }).forEach(function(c){
+      var n = diffDays(c.d);
+      var cls = n === 0 ? "due d0" : (n > 0 && n <= 2 ? "due d1" : (n < 0 ? "due past" : "due"));
+      var txt = n === 0 ? "오늘" : (n === 1 ? "D-1" : (n < 0 ? "지남" : "D-" + n));
+      if(saved[c.id]){ done++; }
+      html += '<label class="chk-item" for="' + c.id + '">' +
+                '<input type="checkbox" id="' + c.id + '"' + (saved[c.id] ? " checked" : "") + '>' +
+                '<span class="box" aria-hidden="true">✓</span>' +
+                '<span class="chk-body"><span class="chk-t">' + c.t + '</span>' +
+                  '<span class="chk-n">' + c.n + '</span></span>' +
+                '<span class="' + cls + '">' + txt + '</span>' +
+              '</label>';
+    });
+    chkList.innerHTML = html;
+    cntEl.textContent = done + " / " + CHECKS.length;
+  }
+  chkList.addEventListener("change", function(e){
+    var id = e.target.id;
+    if(!id){ return; }
+    if(e.target.checked){ saved[id] = true; } else { delete saved[id]; }
+    try{ localStorage.setItem(CHK_KEY, JSON.stringify(saved)); }catch(err){}
+    renderChecks();
+  });
+  renderChecks();
+
+  /* ---------- 5) 시계 ---------- */
+  function tick(){
+    var d = new Date();
+    var h = d.getHours();
+    var ap = h < 12 ? "오전" : "오후";
+    var h12 = h % 12; if(h12 === 0){ h12 = 12; }
+    document.getElementById("clockT").textContent =
+      ap + " " + h12 + ":" + ("0"+d.getMinutes()).slice(-2);
+    document.getElementById("clockD").textContent =
+      d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- 6) 시작 ---------- */
+  if(remembered()){ unlock(); }
+  else { paint(); }
+})();
+</script>
+</body>
+</html>
