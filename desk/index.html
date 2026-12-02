@@ -190,6 +190,7 @@
   .view{display:none;}
   .view.on{display:block;}
   .view > * + *{margin-top:18px;}
+  .view.on + .view.on{margin-top:34px;padding-top:26px;border-top:1px dashed var(--line);}
 
   /* 히어로 요약 배너 */
   .hero{
@@ -1135,9 +1136,10 @@
   }
   function show(name, push){
     if(VIEWS.indexOf(name) < 0){ name = "today"; }
+    var all = (name === "today");
     VIEWS.forEach(function(v){
       var el = document.getElementById("view-" + v);
-      if(el){ el.classList.toggle("on", v === name); }
+      if(el){ el.classList.toggle("on", all ? true : (v === name)); }
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
       b.classList.toggle("on", b.getAttribute("data-nav") === name);
