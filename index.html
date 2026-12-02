@@ -488,6 +488,101 @@
       border-radius: 10px;
     }
 
+    /* AI 에이전트 · 협업 링크 모음 */
+    .partner-intro {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.55;
+      margin: -8px 0 14px;
+    }
+    .partner-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .partner-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 15px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .partner-card.p2 { border-left-color: var(--accent); }
+    .partner-card.p3 { border-left-color: var(--green); }
+    .partner-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-light);
+      border-left-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(25, 50, 82, 0.10);
+    }
+    .partner-card.p2:hover { border-left-color: var(--accent); }
+    .partner-card.p3:hover { border-left-color: var(--green); }
+    .partner-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #e8f0f9;
+    }
+    .partner-card.p2 .partner-icon { background: #fdf3e3; }
+    .partner-card.p3 .partner-icon { background: #e9f4ee; }
+    .partner-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .partner-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+    .partner-lock {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--line-light);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .partner-desc {
+      display: block;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.5;
+      margin-top: 3px;
+    }
+    .partner-go {
+      flex: 0 0 auto;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .partner-go::after {
+      content: "›";
+      font-size: 15px;
+      margin-left: 3px;
+      vertical-align: -1px;
+    }
+
     /* 푸터 */
     footer {
       text-align: center;
@@ -863,6 +958,42 @@
         </span>
         <span class="manual-cta">📘 웹 매뉴얼 바로 보기</span>
       </a>
+    </section>
+
+    <!-- 9. AI 에이전트 · 협업 링크 모음 -->
+    <section>
+      <span class="kicker">AI AGENT &amp; PARTNERS</span>
+      <h2>AI 에이전트 · 협업 링크</h2>
+      <p class="partner-intro">현장에서 함께 쓰는 AI 업무 도구와 협업 페이지를 한곳에 모았습니다.</p>
+
+      <div class="partner-links">
+        <a href="./desk/" class="partner-card p1">
+          <span class="partner-icon" aria-hidden="true">🗂️</span>
+          <span class="partner-body">
+            <span class="partner-title">AI 에이전트 파트너스 <span class="partner-lock">🔒 입장번호</span></span>
+            <span class="partner-desc">개인 업무·일정 대시보드</span>
+          </span>
+          <span class="partner-go">열기</span>
+        </a>
+
+        <a href="./okbingwan/" class="partner-card p2">
+          <span class="partner-icon" aria-hidden="true">🏮</span>
+          <span class="partner-body">
+            <span class="partner-title">옥빈관 AI 파트너스 <span class="partner-lock">🔒 입장번호</span></span>
+            <span class="partner-desc">옥빈관 컨설팅·진단 페이지</span>
+          </span>
+          <span class="partner-go">열기</span>
+        </a>
+
+        <a href="./pickle/" class="partner-card p3">
+          <span class="partner-icon" aria-hidden="true">📘</span>
+          <span class="partner-body">
+            <span class="partner-title">피클 AI 비서 매뉴얼</span>
+            <span class="partner-desc">피클 사용 가이드</span>
+          </span>
+          <span class="partner-go">열기</span>
+        </a>
+      </div>
     </section>
 
     <!-- 푸터 -->
