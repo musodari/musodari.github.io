@@ -1274,9 +1274,8 @@
       document.getElementById("todayCnt").textContent = todayN + "건";
     } else {
       todayCard.style.display = "none";
-      todayOut = '<div class="empty">오늘 잡힌 일정은 없습니다.</div>';
     }
-    document.getElementById("todayMini").innerHTML = todayOut || '<div class="empty">오늘 잡힌 일정은 없습니다.</div>';
+    document.getElementById("todayMini").innerHTML = todayMini || '<div class="empty">오늘 잡힌 일정은 없습니다.</div>';
   }
   if(!shown.length){
     document.getElementById("todayCard").style.display = "none";
