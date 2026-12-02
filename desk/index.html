@@ -108,6 +108,10 @@
   }
   .side-name{font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.02em;line-height:1.3;word-break:keep-all;}
   .side-sub{margin-top:4px;font-size:12.5px;font-weight:600;color:#94A3B8;letter-spacing:.01em;}
+  a.side-brand{display:block;border-radius:14px;transition:.14s;}
+  a.side-brand:hover{background:rgba(255,255,255,.05);}
+  a.side-brand:hover .side-name{color:#5EEAD4;}
+  a.side-brand .side-name,a.side-brand .side-sub{display:block;}
   .side-nav{display:flex;flex-direction:column;gap:4px;padding:18px 0 0;flex:1 1 auto;overflow-y:auto;}
   .nav-item{
     display:flex;align-items:center;gap:11px;width:100%;
@@ -161,6 +165,7 @@
       font-size:11.5px;font-weight:900;color:#fff;
       background:linear-gradient(145deg,#0F766E,#059669);
     }
+    .mtop-home{display:flex;align-items:center;gap:9px;min-width:0;}
     .mtop-brand b{font-size:15.5px;font-weight:900;color:var(--side);letter-spacing:-.02em;white-space:nowrap;}
     .mtop-date{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
     .mtop-lock{
@@ -445,6 +450,127 @@
   }
   footer b{color:var(--sub);font-weight:700;}
 
+
+  /* ===== 개편 이전 원페이지(박스형) 홈 ===== */
+  .legacy{
+    --navy:#193252; --navy-2:#284b77; --gold:#c48937; --gold-2:#f3e3c8;
+    --green:#2b684b; --green-2:#e6f0ea;
+  }
+  .legacy > * + *{margin-top:22px;}
+  .legacy .card-h h2{font-size:21px;color:var(--navy);}
+  .legacy .card-h .cnt{color:var(--navy-2);background:#eef3fa;border-color:#dce6f3;}
+  .legacy .card-sub{font-size:13.5px;color:#6e7c90;}
+  .legacy .ev.today{background:#fff9ef;border-color:#f0dcb8;}
+  .legacy .ev-date .dt{color:var(--navy);}
+  .legacy .ev-date .dd{color:var(--gold);}
+  .legacy .ev.today .ev-date .dd{color:var(--red);}
+  .legacy .ev-time{color:var(--navy-2);}
+  .legacy .ev-links a{color:var(--navy);background:#eef3fa;border-color:#d5e1f0;}
+  .legacy .ev.today .ev-links a{background:#fff;}
+  .legacy .chk-item:hover{background:#f6faff;border-color:#d6e2f0;}
+  .legacy .chk-item input:checked + .box{background:var(--green);border-color:var(--green);}
+  .legacy .due.done{background:var(--green-2);color:var(--green);}
+  .legacy .lnk:hover{border-color:#c6a878;box-shadow:0 6px 18px rgba(25,50,82,.09);}
+  .legacy .hub-label{color:#6e7c90;}
+
+  /* 모토 */
+  .legacy .motto{
+    background:
+      radial-gradient(900px 180px at 12% -30%, #fdf6e9 0%, rgba(255,255,255,0) 70%),
+      var(--card);
+    border:1px solid var(--line);border-left:6px solid var(--gold);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:30px 30px 24px;
+  }
+  .legacy .motto .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
+  .legacy .motto blockquote{
+    margin:10px 0 0;font-size:clamp(24px,2.4vw,37px);line-height:1.34;
+    font-weight:900;color:var(--navy);letter-spacing:-0.035em;word-break:keep-all;
+  }
+  .legacy .motto blockquote .qm{color:var(--gold);}
+  .legacy .motto-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap;}
+  .legacy .motto-foot .by{font-size:13.5px;color:#6e7c90;font-weight:600;}
+  .legacy .toggle{border:1px solid #d8e1ec;background:#f7fafd;color:var(--navy);}
+  .legacy .toggle:hover{background:#eaf1f9;border-color:#bfcfe2;}
+  .legacy .motto-list button b{color:var(--gold);}
+  .legacy .motto-list button:hover{background:#f2f7fd;border-color:#cfdcea;color:var(--navy);}
+  .legacy .motto-list button.cur{background:#eef4fb;border-color:#b9cde4;color:var(--navy);}
+
+  /* 오늘의 핵심 미션 */
+  .legacy .mission{border-left:6px solid var(--gold);}
+  .legacy .mission .ev{background:#fffdf9;border-color:#efe3d0;}
+  .legacy .mission .ev.today{background:#fff9ef;}
+
+  /* 옥빈관 방문 코칭 */
+  .legacy .coach{
+    background:
+      radial-gradient(720px 170px at 100% -25%, #fdf3e2 0%, rgba(255,255,255,0) 72%),
+      var(--card);
+    border:1px solid #eadcc1;border-left:6px solid var(--navy);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:26px 28px 24px;
+  }
+  .legacy .coach-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;}
+  .legacy .coach-h .ico{font-size:22px;line-height:1;}
+  .legacy .coach-h h2{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-0.025em;}
+  .legacy .coach-when{
+    display:inline-flex;align-items:center;font-size:14.5px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#1d3a5f,#2f5a8c);border-radius:999px;padding:6px 14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .legacy .coach-d{
+    margin-left:auto;font-size:13px;font-weight:900;color:#8a5a12;background:#fbeed3;
+    border:1px solid #f0dcb8;border-radius:999px;padding:5px 12px;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .legacy .coach-d.past{color:#8b98a8;background:#eceff3;border-color:#e2e8f0;}
+  .legacy .coach-sub{font-size:14.5px;color:var(--sub);margin:9px 0 0;line-height:1.62;word-break:keep-all;}
+  .legacy .coach-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:22px;
+    margin-top:18px;border-top:1px dashed var(--line);padding-top:18px;
+  }
+  .legacy .coach-lab{
+    display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#6e7c90;
+    margin-bottom:11px;border-bottom:1px solid var(--line);padding-bottom:9px;
+  }
+  .legacy .coach-lab .num{
+    margin-left:auto;font-size:12.5px;font-weight:800;color:var(--navy-2);
+    background:#eef3fa;border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums;
+  }
+  .legacy .coach .chk-item{background:#fffdf9;border-color:#efe3d0;padding:11px 13px;}
+  .legacy .coach .chk-item:hover{background:#fff8ec;border-color:#e6d3b2;}
+  .legacy .coach .chk-t{font-size:15.5px;}
+  .legacy .coach .chk-n{font-size:12.5px;}
+  .legacy .coach-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-top:15px;font-size:13px;color:#6e7c90;line-height:1.6;
+  }
+  .legacy .coach-foot b{color:var(--navy);font-weight:800;}
+
+  /* 두 칸 배치 */
+  .legacy .layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start;}
+  .legacy .span2{grid-column:1/-1;}
+
+  @media (max-width:1180px){
+    .legacy .layout{grid-template-columns:minmax(0,1fr);gap:18px;}
+    .legacy .coach-grid{grid-template-columns:minmax(0,1fr);gap:18px;}
+  }
+  @media (max-width:760px){
+    .legacy > * + *{margin-top:16px;}
+    .legacy .motto{padding:22px 18px 18px;border-left-width:5px;border-radius:16px;}
+    .legacy .motto blockquote{font-size:clamp(22px,6.2vw,29px);line-height:1.4;}
+    .legacy .motto-list button{font-size:15px;padding:11px 13px;}
+    .legacy .mission{padding:18px 15px 16px;border-left-width:5px;}
+    .legacy .coach{padding:20px 16px 18px;border-left-width:5px;border-radius:16px;}
+    .legacy .coach-h{gap:9px;}
+    .legacy .coach-h h2{font-size:19px;}
+    .legacy .coach-when{font-size:13.5px;padding:5px 12px;}
+    .legacy .coach-d{margin-left:0;}
+    .legacy .coach-sub{font-size:13.5px;}
+    .legacy .coach-grid{padding-top:15px;margin-top:15px;}
+    .legacy .layout{gap:16px;}
+  }
+
   /* ---------- 반응형 ---------- */
   @media (max-width:1180px){
     .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -516,7 +642,7 @@
     .side,.mtop,.ptabs,.toggle{display:none !important;}
     .main{margin-left:0;}
     .content{max-width:none;padding:0;}
-    .view{display:block !important;}
+    .view.on{display:block !important;}
     .view + .view{margin-top:36px;page-break-before:always;}
     .motto-list{display:grid !important;}
     .card,.hero,.metric{box-shadow:none;}
@@ -558,13 +684,13 @@
 
     <!-- PC 사이드바 -->
     <aside class="side" aria-label="대시보드 메뉴">
-      <div class="side-brand">
-        <div class="side-mark" aria-hidden="true">AI</div>
-        <div class="side-name">AI 에이전트 파트너스</div>
-        <div class="side-sub">최디터 컨트롤 타워</div>
-      </div>
+      <a class="side-brand" href="#today" data-nav="today" aria-label="AI 에이전트 파트너스 · 처음 화면(홈)으로">
+        <span class="side-mark" aria-hidden="true">AI</span>
+        <span class="side-name">AI 에이전트 파트너스</span>
+        <span class="side-sub">최디터 컨트롤 타워</span>
+      </a>
       <nav class="side-nav">
-        <button type="button" class="nav-item on" data-nav="today"><span class="ni" aria-hidden="true">🏠</span><span class="nl">오늘 브리핑</span></button>
+        <button type="button" class="nav-item on" data-nav="today"><span class="ni" aria-hidden="true">🏠</span><span class="nl">홈 (처음 화면)</span></button>
         <button type="button" class="nav-item" data-nav="okb"><span class="ni" aria-hidden="true">🍖</span><span class="nl">옥빈관 컨설팅</span><span class="nb">20:00</span></button>
         <button type="button" class="nav-item" data-nav="gondi"><span class="ni" aria-hidden="true">🎧</span><span class="nl">문형식 라이브</span><span class="nb">16:30</span></button>
         <button type="button" class="nav-item" data-nav="schedule"><span class="ni" aria-hidden="true">📅</span><span class="nl">다가오는 일정</span></button>
@@ -585,13 +711,15 @@
 
       <!-- 모바일 상단 1줄 바 + 알약 탭 -->
       <header class="mtop">
-        <span class="mtop-mark" aria-hidden="true">AI</span>
-        <div class="mtop-brand"><b>AI 에이전트 파트너스</b></div>
+        <a class="mtop-home" href="#today" data-nav="today" aria-label="AI 에이전트 파트너스 · 처음 화면(홈)으로">
+          <span class="mtop-mark" aria-hidden="true">AI</span>
+          <span class="mtop-brand"><b>AI 에이전트 파트너스</b></span>
+        </a>
         <span class="mtop-date" id="mtopDate">&nbsp;</span>
         <button type="button" class="mtop-lock" id="lockBtn2" aria-label="잠금">🔒</button>
       </header>
       <nav class="ptabs" aria-label="대시보드 메뉴">
-        <button type="button" class="pill on" data-nav="today">🏠 오늘</button>
+        <button type="button" class="pill on" data-nav="today">🏠 홈</button>
         <button type="button" class="pill" data-nav="okb">🍖 옥빈관</button>
         <button type="button" class="pill" data-nav="gondi">🎧 문형식</button>
         <button type="button" class="pill" data-nav="schedule">📅 일정</button>
@@ -601,90 +729,218 @@
 
       <div class="content">
 
-        <!-- ===== 1. 오늘 브리핑 ===== -->
-        <section class="view on" id="view-today" aria-label="오늘 브리핑">
+        <!-- ===== 홈 (개편 이전 원페이지 박스 화면) ===== -->
+        <section class="view on" id="view-today" aria-label="홈 · 오늘 브리핑">
+          <div class="legacy">
 
-          <div class="hero">
-            <div class="hero-top">
-              <div>
-                <div class="hero-eyebrow" id="heroDate">2026년 12월 2일 수요일</div>
-                <h1 class="hero-title">오늘은 <em>세 자리 약속</em>이 있는 날입니다</h1>
-                <p class="hero-sub">오후 2시 쿠팡 컨펌, 4시 30분 문형식 리허설, 저녁 8시 옥빈관 컨설팅. 자료를 미리 열어 두고 나가면 됩니다.</p>
-                <div class="hero-quick">
-                  <button type="button" class="hq" data-jump="schedule"><span class="ht">14:00</span> 쿠팡 컨펌</button>
-                  <button type="button" class="hq" data-jump="gondi"><span class="ht">16:30</span> 문형식 리허설</button>
-                  <button type="button" class="hq" data-jump="okb"><span class="ht">20:00</span> 옥빈관 컨설팅</button>
+            <section class="motto" aria-label="대표 모토">
+              <div class="eyebrow">MY MOTTO</div>
+              <blockquote id="heroQuote"><span class="qm">“</span>AI를 쓰는 법이 아니라, AI와 일을 나누는 법<span class="qm">”</span></blockquote>
+              <div class="motto-foot">
+                <div class="by">모토 카피 5종 중 하나를 눌러 위에 크게 띄울 수 있습니다.</div>
+                <button type="button" class="toggle" id="mottoBtn" aria-expanded="false" aria-controls="mottoList">
+                  모토 5종 보기 <span class="ar" aria-hidden="true">▼</span>
+                </button>
+              </div>
+              <div class="motto-list" id="mottoList">
+                <button type="button" data-q="AI를 쓰는 법이 아니라, AI와 일을 나누는 법"><b>01</b><span>AI를 쓰는 법이 아니라, AI와 일을 나누는 법</span></button>
+                <button type="button" data-q="혼자가 아니라 AI 파트너와 함께 움직이는 시대"><b>02</b><span>혼자가 아니라 AI 파트너와 함께 움직이는 시대</span></button>
+                <button type="button" data-q="생각은 최샘이, 실행과 정리는 AI 파트너가"><b>03</b><span>생각은 최샘이, 실행과 정리는 AI 파트너가</span></button>
+                <button type="button" data-q="한 번 맡기면 끝까지 함께 가는 나만의 워크스페이스"><b>04</b><span>한 번 맡기면 끝까지 함께 가는 나만의 워크스페이스</span></button>
+                <button type="button" data-q="오늘의 복잡한 업무를 내일의 자동화 자산으로"><b>05</b><span>오늘의 복잡한 업무를 내일의 자동화 자산으로</span></button>
+              </div>
+            </section>
+
+            <section class="card mission" id="todayCard" aria-label="오늘의 핵심 미션">
+              <div class="card-h">
+                <span class="ico" aria-hidden="true">🎯</span>
+                <h2>오늘의 핵심 미션</h2>
+                <span class="cnt" id="todayCnt">0건</span>
+              </div>
+              <p class="card-sub">오늘 일정과 그 자리에서 바로 열 자료입니다. 지난 일정은 아래 일정 목록에서 자동으로 빠집니다.</p>
+              <div class="ev-list" id="todayList"></div>
+            </section>
+
+            <section class="coach" aria-label="옥빈관 방문 코칭">
+              <div class="coach-h">
+                <span class="ico" aria-hidden="true">🍖</span>
+                <h2>옥빈관 방문 코칭</h2>
+                <span class="coach-when">12-02(수) 20:00 – 22:00</span>
+                <span class="coach-d" id="homeCoachD">D-1</span>
+              </div>
+              <p class="coach-sub">담양 옥빈관 · 조원갑 대표님 — 네이버 AI 스마트플레이스 브리핑 설명과 현장 확인을 한 자리에서 마칩니다.</p>
+              <div class="coach-grid">
+                <div>
+                  <div class="coach-lab">핵심 자료 바로가기</div>
+                  <div class="c-links">
+                    <a class="lnk g-doc" href="https://docs.google.com/document/d/1OY8iWquATpVjmwVOg8he99wmSjIYBDWH6HWsJUNUU-s/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📄</span>
+                      <span class="tx"><span class="tt">옥빈관 조원갑 대표님 네이버 AI 스마트플레이스 브리핑</span><span class="ss">문서 · 비전문가 눈높이 설명 자료</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1D77MV0a9AeMNO0OHNsHJ1BvfSgEcyCxDaHBDzs8XN60/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">✅</span>
+                      <span class="tx"><span class="tt">옥빈관 GEO 종합 진단 및 실행 체크리스트</span><span class="ss">시트 · 현장 확인 16항목 포함</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1PqBGhd-O320EBQIIYDoIyDrp8iLqYm3FfAcPEi-tk8o/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📊</span>
+                      <span class="tx"><span class="tt">옥빈관 통합 관리시트</span><span class="ss">시트 · 계정·법인정보 마스터DB</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <div class="coach-lab">현장 코칭 체크리스트 <span class="num" id="homeCoachCnt">0 / 4</span></div>
+                  <div class="chk" id="homeCoachList"></div>
                 </div>
               </div>
-            </div>
-            <div class="hero-motto">
-              <span class="hm-label">MY MOTTO</span>
-              <p class="hm-text" id="heroQuote"><span class="qm">“</span>AI를 쓰는 법이 아니라, AI와 일을 나누는 법<span class="qm">”</span></p>
-              <button type="button" class="toggle" id="mottoBtn" aria-expanded="false" aria-controls="mottoList">
-                모토 5종 보기 <span class="ar" aria-hidden="true">▼</span>
-              </button>
-            </div>
-            <div class="motto-list" id="mottoList">
-              <button type="button" data-q="AI를 쓰는 법이 아니라, AI와 일을 나누는 법"><b>01</b><span>AI를 쓰는 법이 아니라, AI와 일을 나누는 법</span></button>
-              <button type="button" data-q="혼자가 아니라 AI 파트너와 함께 움직이는 시대"><b>02</b><span>혼자가 아니라 AI 파트너와 함께 움직이는 시대</span></button>
-              <button type="button" data-q="생각은 최샘이, 실행과 정리는 AI 파트너가"><b>03</b><span>생각은 최샘이, 실행과 정리는 AI 파트너가</span></button>
-              <button type="button" data-q="한 번 맡기면 끝까지 함께 가는 나만의 워크스페이스"><b>04</b><span>한 번 맡기면 끝까지 함께 가는 나만의 워크스페이스</span></button>
-              <button type="button" data-q="오늘의 복잡한 업무를 내일의 자동화 자산으로"><b>05</b><span>오늘의 복잡한 업무를 내일의 자동화 자산으로</span></button>
-            </div>
-          </div>
-
-          <section class="card mission" id="todayCard" aria-label="오늘의 핵심 미션">
-            <div class="card-h">
-              <span class="ico" aria-hidden="true">🎯</span>
-              <h2>오늘의 핵심 미션</h2>
-              <span class="cnt" id="todayCnt">0건</span>
-            </div>
-            <p class="card-sub">오늘 일정과 그 자리에서 바로 열 자료입니다. 지난 일정은 자동으로 빠집니다.</p>
-            <div class="ev-list" id="todayList"></div>
-          </section>
-
-          <div class="metrics">
-            <button type="button" class="metric" data-jump="schedule">
-              <span class="m-l">오늘 일정</span>
-              <b class="m-v" id="mToday">–</b>
-              <span class="m-s" id="mTodaySub">오늘 예정</span>
-            </button>
-            <button type="button" class="metric" data-jump="deadline">
-              <span class="m-l">남은 마감</span>
-              <b class="m-v" id="mDue">–</b>
-              <span class="m-s" id="mDueSub">&nbsp;</span>
-            </button>
-            <button type="button" class="metric" data-jump="schedule">
-              <span class="m-l">이번 주 일정</span>
-              <b class="m-v" id="mWeek">–</b>
-              <span class="m-s">앞으로 7일</span>
-            </button>
-            <button type="button" class="metric" data-jump="okb">
-              <span class="m-l">옥빈관 컨설팅</span>
-              <b class="m-v" id="mOkb">–</b>
-              <span class="m-s">담양 · 조원갑 대표</span>
-            </button>
-          </div>
-
-          <div class="cols">
-            <section class="card" aria-label="오늘 일정 요약">
-              <div class="card-h">
-                <span class="ico" aria-hidden="true">🕒</span>
-                <h2>오늘 일정 요약</h2>
+              <div class="coach-foot">
+                <span>체크 표시는 이 브라우저에만 저장됩니다.</span>
+                <span>출발 전 <b>브리핑 문서</b>와 <b>GEO 체크리스트</b>를 태블릿에 열어 두세요.</span>
               </div>
-              <p class="card-sub">시간과 자리만 빠르게 보는 요약입니다.</p>
-              <div id="todayMini"></div>
             </section>
 
-            <section class="card" aria-label="오늘 할 일과 가까운 마감">
-              <div class="card-h">
-                <span class="ico" aria-hidden="true">✅</span>
-                <h2>오늘 할 일 · 가까운 마감</h2>
-                <span class="cnt" id="todayChkCnt">0</span>
-              </div>
-              <p class="card-sub">누르면 마감 체크리스트로 이동합니다.</p>
-              <div id="todayChkMini"></div>
-            </section>
+            <div class="layout">
+              <section class="card" aria-label="오늘과 다가오는 일정">
+                <div class="card-h">
+                  <span class="ico" aria-hidden="true">📅</span>
+                  <h2>오늘 · 다가오는 일정</h2>
+                  <span class="cnt" id="homeEvCount">0건</span>
+                </div>
+                <p class="card-sub" id="homeEvSub">구글 캘린더 기준</p>
+                <div class="ev-list" id="homeEvList"></div>
+              </section>
+
+              <section class="card" aria-label="마감 임박 체크리스트">
+                <div class="card-h">
+                  <span class="ico" aria-hidden="true">⏰</span>
+                  <h2>마감 임박</h2>
+                  <span class="cnt" id="homeChkCount">0 / 0</span>
+                </div>
+                <p class="card-sub">체크 표시는 이 브라우저에만 저장됩니다.</p>
+                <div class="chk" id="homeChkList"></div>
+              </section>
+
+              <section class="card span2" aria-label="자주 쓰는 핵심 업무 링크">
+                <div class="card-h">
+                  <span class="ico" aria-hidden="true">🔗</span>
+                  <h2>핵심 업무 링크</h2>
+                  <span class="cnt">17개</span>
+                </div>
+                <p class="card-sub">모두 실제 드라이브 파일로 연결되어 있습니다. 새 탭에서 열립니다.</p>
+                <div class="hub-group">
+                  <div class="hub-label">사업 운영</div>
+                  <div class="hub-grid">
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1eYsSal0NtlQmqnxX2BtcLZH0eID2MeypO4_kWUOdv-E/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🧭</span>
+                      <span class="tx"><span class="tt">[원시트] 마스터목차 대시보드</span><span class="ss">시트 · 전체 작업 지도</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1g3xk4-VEKIL_NoA9EsorBDmCWgxf9fyRBg88B4VebPc/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🛒</span>
+                      <span class="tx"><span class="tt">스스 상품등록</span><span class="ss">시트 · 스마트스토어 상품</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1ZYMVoZEkCgW-7jjxsl2UR7dXgZPpRjfoc4t3j29KNYA/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🌿</span>
+                      <span class="tx"><span class="tt">스스 상품 등록 – 건나물</span><span class="ss">시트 · 녹원네이처 17종</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1l12qo9cuqq9aO5ZuLkkdCGHlO8XhwIoP6NYHSC5_56g/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📋</span>
+                      <span class="tx"><span class="tt">녹원네이처 관리시트</span><span class="ss">시트 · 거래·일정 관리</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/16yuwMu1ZTFXnFldAocfKmXsATFW76brapfZ3hL3LooY/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📦</span>
+                      <span class="tx"><span class="tt">녹원 네이처 상품관리 2026</span><span class="ss">시트 · 단가·재고</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-doc" href="https://docs.google.com/document/d/1YkSlZjFo9k5elA5ASry0fJEOvtS-QkANvJkDCzoqy1w/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🔧</span>
+                      <span class="tx"><span class="tt">넥스트엔진 등록 매뉴얼</span><span class="ss">문서 · 쇼핑몰별 등록</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1mybDPSGucN7jjevTsQmaZSZ88r1uiRx33iEFbAK3zwA/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🎧</span>
+                      <span class="tx"><span class="tt">문형식(곰디) DJ 라이브 협업</span><span class="ss">시트 · 4채널 조건·송출 툴</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="hub-group">
+                  <div class="hub-label">옥빈관 (조원갑 대표)</div>
+                  <div class="hub-grid">
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1D77MV0a9AeMNO0OHNsHJ1BvfSgEcyCxDaHBDzs8XN60/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">✅</span>
+                      <span class="tx"><span class="tt">GEO 종합 진단·실행 체크</span><span class="ss">시트 · 진단 체크리스트</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1px8Uc08MapuhzfxBv5tISmUiteSy--ahnlwbKhmQbqQ/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📊</span>
+                      <span class="tx"><span class="tt">GEO 실행 비교표·견적 초안</span><span class="ss">시트 · 항목별 견적</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1PqBGhd-O320EBQIIYDoIyDrp8iLqYm3FfAcPEi-tk8o/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🗂️</span>
+                      <span class="tx"><span class="tt">옥빈관 통합 관리시트</span><span class="ss">시트 · 계정·법인정보</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-doc" href="https://docs.google.com/document/d/1OY8iWquATpVjmwVOg8he99wmSjIYBDWH6HWsJUNUU-s/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📄</span>
+                      <span class="tx"><span class="tt">스마트플레이스 브리핑</span><span class="ss">문서 · 12-02 미팅용</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="hub-group">
+                  <div class="hub-label">생활 · 기록</div>
+                  <div class="hub-grid">
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1PQFjIpLMJabaOKgquR_9UAuLrP0x9sDkknNyo0uj0b0/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">💰</span>
+                      <span class="tx"><span class="tt">나의 가계부 통장, 카드 2026</span><span class="ss">시트 · 고정지출·결제</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-doc" href="https://docs.google.com/document/d/1l3dMnniHNubpxw53r__ZK9XswTIOkSGtwgo-Rnpnxoo/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🖼️</span>
+                      <span class="tx"><span class="tt">구글 포토 앨범 이름 원칙</span><span class="ss">문서 · 사진 정리 규칙</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📸</span>
+                      <span class="tx"><span class="tt">구글 포토</span><span class="ss">사진·공유 앨범 열기</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/19wjIGdX8mvmdDUdbgs3ffm8nwnEVUluJg-hzQJI8jrA/edit" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">🗂️</span>
+                      <span class="tx"><span class="tt">구글 포토 공유 앨범 관리</span><span class="ss">시트 · 앨범 이름·링크 목록</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="hub-group">
+                  <div class="hub-label">사이트</div>
+                  <div class="hub-grid">
+                    <a class="lnk g-site" href="https://musodari.github.io/pickle/" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">📘</span>
+                      <span class="tx"><span class="tt">피클 웹 매뉴얼</span><span class="ss">기능·사용법 안내</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="lnk g-site" href="https://musodari.github.io/" target="_blank" rel="noopener noreferrer">
+                      <span class="ic" aria-hidden="true">💼</span>
+                      <span class="tx"><span class="tt">모바일 명함</span><span class="ss">최샘 · 최디터 소개</span></span>
+                      <span class="go" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+
           </div>
         </section>
 
@@ -1136,10 +1392,9 @@
   }
   function show(name, push){
     if(VIEWS.indexOf(name) < 0){ name = "today"; }
-    var all = (name === "today");
     VIEWS.forEach(function(v){
       var el = document.getElementById("view-" + v);
-      if(el){ el.classList.toggle("on", all ? true : (v === name)); }
+      if(el){ el.classList.toggle("on", v === name); }
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
       b.classList.toggle("on", b.getAttribute("data-nav") === name);
@@ -1249,44 +1504,39 @@
            '</div>';
   }
 
-  var evList = document.getElementById("evList");
+  function fill(id, html){ var el = document.getElementById(id); if(el){ el.innerHTML = html; } }
+  function setText(id, txt){ var el = document.getElementById(id); if(el){ el.textContent = txt; } }
+
   var shown = EVENTS.filter(function(ev){ return diffDays(ev.all ? ev.dEnd : ev.d) >= 0; });
-
-  document.getElementById("evCount").textContent = shown.length + "건";
-
-  if(!shown.length){
-    evList.innerHTML = '<div class="empty">이번 주 남은 일정이 없습니다.<br>루비에게 “일정 갱신해 줘”라고 말씀해 주세요.</div>';
-  } else {
-    var out = "", todayOut = "", todayMini = "", todayN = 0;
-    shown.forEach(function(ev){
-      var block = evBlock(ev);
-      out += block;
-      var isToday = (diffDays(ev.d) === 0);
-      if(isToday){
-        todayOut += block; todayN++;
-        var tm = ev.all ? "종일" : (ev.s || "");
-        todayMini += '<div class="mrow">' +
-                       '<span class="mt">' + tm + '</span>' +
-                       '<span class="mb"><b>' + ev.t + '</b><i>' + ev.loc + '</i></span>' +
-                     '</div>';
-      }
-    });
-    evList.innerHTML = out;
-    var todayCard = document.getElementById("todayCard");
-    if(todayOut){
-      document.getElementById("todayList").innerHTML = todayOut;
-      document.getElementById("todayCnt").textContent = todayN + "건";
-    } else {
-      todayCard.style.display = "none";
-    }
-    document.getElementById("todayMini").innerHTML = todayMini || '<div class="empty">오늘 잡힌 일정은 없습니다.</div>';
+  var evOut = "", todayOut = "", todayN = 0;
+  shown.forEach(function(ev){
+    var block = evBlock(ev);
+    evOut += block;
+    if(diffDays(ev.d) === 0){ todayOut += block; todayN++; }
+  });
+  if(!evOut){
+    evOut = '<div class="empty">이번 주 남은 일정이 없습니다.<br>루비에게 “일정 갱신해 줘”라고 말씀해 주세요.</div>';
   }
-  if(!shown.length){
-    document.getElementById("todayCard").style.display = "none";
-    document.getElementById("todayMini").innerHTML = '<div class="empty">오늘 잡힌 일정은 없습니다.</div>';
-  }
+
+  fill("homeEvList", evOut);
+  fill("evList", evOut);
+  setText("homeEvCount", shown.length + "건");
+  setText("evCount", shown.length + "건");
+
   var evSubText = "구글 캘린더 기준 · " + (today.getMonth()+1) + "월 " + today.getDate() + "일(" + WD[today.getDay()] + ")부터 · 지난 일정은 자동으로 숨겨집니다";
-  document.getElementById("evSub").textContent = evSubText;
+  setText("homeEvSub", evSubText);
+  setText("evSub", evSubText);
+
+  var todayCard = document.getElementById("todayCard");
+  if(todayOut){
+    fill("todayList", todayOut);
+    setText("todayCnt", todayN + "건");
+    if(todayCard){ todayCard.style.display = ""; }
+  } else {
+    fill("todayList", '<div class="empty">오늘 잡힌 일정은 없습니다.</div>');
+    setText("todayCnt", "0건");
+    if(todayCard){ todayCard.style.display = "none"; }
+  }
 
   /* ---------- 5) 마감 체크리스트 ---------- */
   var CHECKS = [
@@ -1337,74 +1587,23 @@
       var sub = n === 0 ? '<span class="cd-today">오늘</span>' : (n > 0 ? "D-" + n : "지난 항목");
       html += '<div class="chk-group"><div class="chk-date">' + lab + ' · ' + sub + '</div>' + g.items.join('') + '</div>';
     });
-    document.getElementById("chkList").innerHTML = html;
-    document.getElementById("chkCount").textContent = done + " / " + CHECKS.length;
+    fill("homeChkList", html);
+    fill("chkList", html);
+    setText("homeChkCount", done + " / " + CHECKS.length);
+    setText("chkCount", done + " / " + CHECKS.length);
   }
-  document.getElementById("chkList").addEventListener("change", function(e){
+  function onChkChange(e){
     var id = e.target.id;
-    if(!id){ return; }
+    if(!id || !e.target.type || e.target.type !== "checkbox"){ return; }
     saved[id] = !!e.target.checked;
     try{ localStorage.setItem(CHK_KEY, JSON.stringify(saved)); }catch(err){}
     renderChecks();
-    renderMetrics();
-    renderTodayChecks();
+  }
+  ["homeChkList","chkList"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.addEventListener("change", onChkChange); }
   });
   renderChecks();
-
-  /* ---------- 5-2) 오늘 할 일 요약 ---------- */
-  function isDoneCheck(c){
-    return Object.prototype.hasOwnProperty.call(saved, c.id) ? !!saved[c.id] : !!c.done;
-  }
-  function renderTodayChecks(){
-    var rest = CHECKS.filter(function(c){ return !isDoneCheck(c); })
-      .sort(function(a,b){ return a.d < b.d ? -1 : 1; });
-    var html = "";
-    rest.slice(0, 4).forEach(function(c){
-      var n = diffDays(c.d);
-      var lab = n === 0 ? "오늘" : (n === 1 ? "내일" : (n < 0 ? "지남" : "D-" + n));
-      html += '<button type="button" class="mrow" data-jump="deadline">' +
-                '<span class="mt">' + lab + '</span>' +
-                '<span class="mb"><b>' + c.t + '</b><i>' + c.n + '</i></span>' +
-              '</button>';
-    });
-    if(!rest.length){
-      html = '<div class="empty">마감 체크를 모두 마쳤습니다.</div>';
-    }
-    document.getElementById("todayChkMini").innerHTML = html;
-    document.getElementById("todayChkCnt").textContent = rest.length ? rest.length + "건 남음" : "완료";
-  }
-  renderTodayChecks();
-
-  /* ---------- 5-3) 지표 카드 ---------- */
-  function renderMetrics(){
-    var todayN = EVENTS.filter(function(ev){
-      if(ev.all){ return ev.d <= todayStr && ev.dEnd >= todayStr; }
-      return ev.d === todayStr;
-    }).length;
-    document.getElementById("mToday").textContent = todayN + "건";
-    document.getElementById("mTodaySub").textContent = todayN ? "오늘 예정된 약속" : "오늘은 비어 있음";
-
-    var rest = CHECKS.filter(function(c){ return !isDoneCheck(c); }).sort(function(a,b){ return a.d < b.d ? -1 : 1; });
-    document.getElementById("mDue").textContent = rest.length + "건";
-    if(rest.length){
-      var n = diffDays(rest[0].d);
-      var lab = n === 0 ? "오늘" : (n === 1 ? "내일" : (n < 0 ? "기한 지남" : "D-" + n));
-      document.getElementById("mDueSub").textContent = lab + " · " + rest[0].t;
-    } else {
-      document.getElementById("mDueSub").textContent = "남은 마감 없음";
-    }
-
-    var weekN = EVENTS.filter(function(ev){
-      var start = diffDays(ev.d);
-      var end = diffDays(ev.all ? ev.dEnd : ev.d);
-      return end >= 0 && start <= 7;
-    }).length;
-    document.getElementById("mWeek").textContent = weekN + "건";
-
-    var vn = diffDays("2026-12-02");
-    document.getElementById("mOkb").textContent = vn === 0 ? "오늘 20:00" : (vn > 0 ? "D-" + vn : "종료");
-  }
-  renderMetrics();
 
   /* ---------- 6) 옥빈관 현장 코칭 ---------- */
   var COACH = [
@@ -1434,22 +1633,31 @@
                   '<span class="chk-n">' + c.n + '</span></span>' +
               '</label>';
     });
-    coachList.innerHTML = html;
-    coachCnt.textContent = done + " / " + COACH.length;
+    fill("homeCoachList", html);
+    fill("coachList", html);
+    setText("homeCoachCnt", done + " / " + COACH.length);
+    setText("coachCnt", done + " / " + COACH.length);
   }
-  coachList.addEventListener("change", function(e){
+  function onCoachChange(e){
     var id = e.target.id;
-    if(!id){ return; }
+    if(!id || !e.target.type || e.target.type !== "checkbox"){ return; }
     cSaved[id] = !!e.target.checked;
     try{ localStorage.setItem(COACH_KEY, JSON.stringify(cSaved)); }catch(err){}
     renderCoach();
+  }
+  ["homeCoachList","coachList"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.addEventListener("change", onCoachChange); }
   });
   renderCoach();
 
-  var coachD = document.getElementById("coachD");
   var vn2 = diffDays("2026-12-02");
-  coachD.textContent = vn2 === 0 ? "오늘" : (vn2 > 0 ? "D-" + vn2 : "지남");
-  if(vn2 < 0){ coachD.classList.add("past"); }
+  ["homeCoachD","coachD"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el){ return; }
+    el.textContent = vn2 === 0 ? "오늘" : (vn2 > 0 ? "D-" + vn2 : "지남");
+    if(vn2 < 0){ el.classList.add("past"); }
+  });
 
   /* ---------- 7) 문형식 준비물 ---------- */
   var GONDI = [
@@ -1507,7 +1715,6 @@
     document.getElementById("clockD").textContent = dTxt;
     document.getElementById("mtopDate").textContent =
       (d.getMonth()+1) + "." + ("0"+d.getDate()).slice(-2) + " (" + WD[d.getDay()] + ")";
-    document.getElementById("heroDate").textContent = dTxt;
   }
   tick(); setInterval(tick, 20000);
 
