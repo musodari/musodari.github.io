@@ -124,12 +124,8 @@
   .memo-pill:hover{filter:brightness(1.07);transform:translateY(-1px);}
   .memo-pill:active{transform:scale(.97);}
   .memo-pill .mp-e{font-size:15px;line-height:1;}
-  .side-head{
-    display:flex;align-items:flex-start;gap:10px;
-    padding:0 8px 22px;border-bottom:1px solid var(--side-line);
-  }
-  .side-head .side-brand{flex:1 1 auto;min-width:0;padding:0;border-bottom:0;}
-  .side-memo{height:38px;padding:0 14px;font-size:14.5px;margin-top:4px;}
+  .side-head{position:relative;}
+  .side-memo{position:absolute;top:2px;right:8px;height:38px;padding:0 14px;font-size:14.5px;}
   a.side-brand .side-name,a.side-brand .side-sub{display:block;}
   .side-nav{display:flex;flex-direction:column;gap:4px;padding:18px 0 0;flex:1 1 auto;overflow-y:auto;}
   .nav-item{
