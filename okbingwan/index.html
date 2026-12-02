@@ -849,7 +849,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
       var on = b.getAttribute("data-nav") === name;
       b.classList.toggle("on", on);
-      if(on){ b.setAttribute("aria-current", "page"); } else { b.removeAttribute("aria-current"); }
+      if(on && (b.classList.contains("nav-item") || b.classList.contains("pill"))){ b.setAttribute("aria-current", "page"); }
+      else { b.removeAttribute("aria-current"); }
     });
     if(push){
       try{
