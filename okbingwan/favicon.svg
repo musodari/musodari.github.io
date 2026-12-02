@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="전용 비서실">
+  <title>전용 비서실</title>
+  <rect width="32" height="32" rx="7" ry="7" fill="#FFC61E"/>
+  <g fill="none" stroke="#12263F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.6 9.9 L19.4 9.9" stroke-width="2.8"/>
+    <path d="M16 13.6 L10.2 22.8" stroke-width="3.4"/>
+    <path d="M16 13.6 L21.8 22.8" stroke-width="3.4"/>
+  </g>
+</svg>
