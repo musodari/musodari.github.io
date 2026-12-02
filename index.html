@@ -563,7 +563,10 @@
       white-space: nowrap;
     }
     .partner-desc {
-      display: block;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
       font-size: 13px;
       color: var(--sub);
       line-height: 1.5;
@@ -970,8 +973,8 @@
         <a href="./desk/" class="partner-card p1">
           <span class="partner-icon" aria-hidden="true">🗂️</span>
           <span class="partner-body">
-            <span class="partner-title">AI 에이전트 파트너스 <span class="partner-lock">🔒 입장번호</span></span>
-            <span class="partner-desc">개인 업무·일정 대시보드</span>
+            <span class="partner-title">AI 에이전트 파트너스</span>
+            <span class="partner-desc">개인 업무·일정 대시보드 <span class="partner-lock">🔒 입장번호</span></span>
           </span>
           <span class="partner-go">열기</span>
         </a>
@@ -979,8 +982,8 @@
         <a href="./okbingwan/" class="partner-card p2">
           <span class="partner-icon" aria-hidden="true">🏮</span>
           <span class="partner-body">
-            <span class="partner-title">옥빈관 AI 파트너스 <span class="partner-lock">🔒 입장번호</span></span>
-            <span class="partner-desc">옥빈관 컨설팅·진단 페이지</span>
+            <span class="partner-title">옥빈관 AI 파트너스</span>
+            <span class="partner-desc">옥빈관 컨설팅·진단 페이지 <span class="partner-lock">🔒 입장번호</span></span>
           </span>
           <span class="partner-go">열기</span>
         </a>
