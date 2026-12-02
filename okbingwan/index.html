@@ -492,14 +492,14 @@
           <div class="hero">
             <div class="hero-eyebrow" id="heroDate">2026년 12월 2일 수요일</div>
             <h1 class="hero-title">4대째 이어온 담양의 맛을,<br><em>AI 검색이 알아보게</em> 만드는 첫 정리</h1>
-            <p class="hero-sub">담양 옥빈관 플레이스 AI 에이전트 · GEO 진단 요약입니다. 오늘 현장에서 이 내용을 함께 보며 방향을 정합니다.</p>
+            <p class="hero-sub">담양 옥빈관 플레이스 AI 에이전트 · GEO 진단 요약입니다. <b>1차 브리핑(12-02) 완료</b> → 다음 <b>2차 실행 코칭 12-07(월) 20:00</b>에서 설명을 실제 반영으로 넘깁니다.</p>
             <div class="hero-facts">
               <span class="hf">📍 담양읍 죽녹원로 97</span>
               <span class="hf wood">🏅 담양군 모범음식점</span>
               <span class="hf">🪑 100평 · 130석</span>
             </div>
             <div class="hero-when">
-              <b>12-02(수) 20:00 – 22:00</b> 현장 코칭 <span class="cb-d" id="dday">오늘</span>
+              <b>12-07(월) 20:00 – 22:00</b> 2차 실행 코칭 <span class="cb-d" id="dday">D-4</span>
             </div>
           </div>
 
@@ -541,14 +541,14 @@
           </section>
 
           <div class="cols">
-            <section class="card" aria-label="오늘 코칭 목표">
+            <section class="card" aria-label="2차 코칭 목표">
               <div class="card-h">
                 <span class="ico" aria-hidden="true">🎯</span>
-                <h2>오늘 코칭 목표</h2>
+                <h2>2차 코칭 목표</h2>
               </div>
-              <p class="card-sub">두 시간 안에 이 네 가지를 마칩니다.</p>
+              <p class="card-sub">두 시간 안에 이 네 가지를 마칩니다. 1차 브리핑에서 설명한 내용을 화면에서 함께 확인합니다.</p>
               <ul class="plist wood">
-                <li><span class="pn">1</span><span><b>스마트플레이스 브리핑 설명</b> — AI 검색이 가게를 어떻게 찾아 소개하는지, 화면을 같이 보며 차근히 설명합니다.</span></li>
+                <li><span class="pn">1</span><span><b>스마트플레이스 브리핑 반영 확인</b> — AI 검색이 가게를 어떻게 찾아 소개하는지, 1차에서 설명한 내용을 화면을 같이 보며 확인합니다.</span></li>
                 <li><span class="pn">2</span><span><b>3채널 전화·업종 하나로 맞추기</b> — 대표님이 쓰는 번호와 업종을 정해 세 지도에 같이 반영합니다.</span></li>
                 <li><span class="pn">3</span><span><b>계정·자료 정리 방향 합의</b> — 운영에 필요한 계정과 자료를 한곳에 모으는 순서를 정합니다.</span></li>
                 <li><span class="pn">4</span><span><b>현장 16항목 함께 확인</b> — 메뉴·좌석·주차·사진 등 직접 봐야 아는 항목을 그 자리에서 확인합니다.</span></li>
@@ -665,11 +665,11 @@
           <div class="vhead">
             <div>
               <div class="v-eyebrow">✅ 현장 확인 체크리스트</div>
-              <h1 class="v-title">오늘 매장에서 확인할 것</h1>
-              <p class="v-sub">대표님과 함께 보며 하나씩 눌러 두세요. 체크는 이 브라우저에만 저장됩니다.</p>
+              <h1 class="v-title">매장에서 이어서 확인할 것</h1>
+              <p class="v-sub">대표님과 함께 보며 하나씩 눌러 두세요. 1차 때 항목 그대로 이어서 쓰시면 됩니다. 체크는 이 브라우저에만 저장됩니다.</p>
             </div>
             <div class="v-badge">
-              <span class="vb-time">12-02(수) 20:00 – 22:00</span>
+              <span class="vb-time">12-07(월) 20:00 – 22:00</span>
               <span class="cb-d" id="chkCount">0 / 8</span>
             </div>
           </div>
@@ -929,7 +929,7 @@
 
   /* ---------- 5) 오늘까지 남은 날 ---------- */
   (function(){
-    var p = "2026-12-02".split("-");
+    var p = "2026-12-07".split("-");
     var target = new Date(+p[0], +p[1]-1, +p[2]);
     var now = new Date(); now.setHours(0,0,0,0);
     var n = Math.round((target - now) / 86400000);
