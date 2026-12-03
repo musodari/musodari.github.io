@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한밥 발주 프로그램 · 한국인의 밥상</title>
+<meta name="description" content="쇼핑몰 주문 엑셀을 올리면 발주사별 발주서·주문자명단·카톡 텍스트를 한 번에 만들어 줍니다. 모든 처리는 브라우저 안에서만 이루어집니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero card">
+    <div class="hero-top">
+      <div class="logo">🐍</div>
+      <div>
+        <h1>한밥 발주 프로그램</h1>
+        <p class="sub">한국인의 밥상 · 6개 쇼핑몰 주문 → 발주사별 발주서·명단·문자까지</p>
+      </div>
+    </div>
+    <p class="privacy">🔒 <strong>모든 처리는 이 브라우저 안에서만</strong> 이루어집니다. 주문 엑셀과 고객 정보는 어디로도 전송되지 않습니다.</p>
+    <details class="help">
+      <summary>사용법 보기</summary>
+      <ol>
+        <li>쇼핑몰에서 받은 주문 엑셀을 <strong>한 번에 여러 개</strong> 끌어다 놓습니다. (파일 이름으로 쇼핑몰을 자동 인식)</li>
+        <li>비밀번호가 걸린 파일은 <strong>엑셀 비밀번호</strong>를 입력하면 바로 열립니다.</li>
+        <li>발주사별로 <strong>표 복사(발주서·주문자명단)</strong>, <strong>카톡·문자 복사</strong>, <strong>엑셀 저장</strong>을 골라 쓰시면 됩니다.</li>
+      </ol>
+    </details>
+  </header>
+
+  <!-- 1. 파일 올리기 -->
+  <section class="card" id="step1">
+    <h2><span class="num">1</span> 주문 엑셀 올리기</h2>
+    <div id="drop" class="drop" tabindex="0">
+      <div class="drop-icon">📂</div>
+      <p><strong>여기에 파일을 끌어다 놓으세요</strong></p>
+      <p class="muted">스마트스토어 · 쿠팡 · 톡스토어 · 11번가 · 옥션 · 지마켓 (여러 개 한 번에 가능)</p>
+      <button type="button" class="btn" id="btnPick">파일 선택</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" multiple hidden>
+    </div>
+
+    <div class="pw-row">
+      <label for="pw">🔑 엑셀 비밀번호 <span class="muted">(암호가 걸린 파일이 있을 때)</span></label>
+      <input type="password" id="pw" placeholder="비밀번호 입력" autocomplete="off">
+      <span class="muted small">비밀번호는 저장하지 않습니다</span>
+    </div>
+
+    <div id="fileList" class="file-list"></div>
+    <p class="muted small" id="fileHint" hidden></p>
+  </section>
+
+  <!-- 2. 결과 -->
+  <section class="card" id="step2" hidden>
+    <h2><span class="num">2</span> 발주서 만들기</h2>
+    <div class="stats" id="stats"></div>
+
+    <div id="unmatched" class="unmatched" hidden></div>
+
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="selAll"> 전체 선택</label>
+      <label class="chk"><input type="checkbox" id="tsvHeader"> 표 복사에 머리글 포함</label>
+      <div class="toolbar-btns">
+        <button type="button" class="btn" id="btnAllOrder">전체 발주서 엑셀</button>
+        <button type="button" class="btn" id="btnAllList">전체 주문자명단 엑셀</button>
+        <button type="button" class="btn ghost" id="btnAllText">전체 카톡 텍스트 복사</button>
+      </div>
+    </div>
+
+    <div id="cards" class="cards"></div>
+    <p class="empty" id="noOrders" hidden>발주할 주문이 없습니다.</p>
+  </section>
+
+  <!-- 3. 설정 -->
+  <section class="card" id="step3">
+    <h2 class="collapsible"><span class="num">⚙</span> 설정 <span class="muted small">(상품↔발주사 매핑 · 쇼핑몰 열 이름)</span></h2>
+
+    <details class="setting" id="setSupplier">
+      <summary>상품 ↔ 발주사 매핑 <span id="supCount" class="badge soft"></span></summary>
+      <p class="muted small">기본 매핑표가 내장되어 있습니다. 새 <strong>상품명 · URL · 발주사</strong> 엑셀을 올리면 바로 갱신됩니다.</p>
+      <div class="row">
+        <label class="btn ghost file-btn">📄 상품명_URL_발주사.xlsx 올리기
+          <input type="file" id="supFile" accept=".xlsx,.xls" hidden>
+        </label>
+        <button type="button" class="btn ghost" id="btnSupReset">기본 매핑으로 되돌리기</button>
+      </div>
+      <p class="muted small" id="supStatus"></p>
+    </details>
+
+    <details class="setting" id="setCols">
+      <summary>쇼핑몰별 열 이름 · 머리글 행 바꾸기</summary>
+      <p class="muted small">쇼핑몰이 양식을 바꿔 파일을 못 읽으면, 그 쇼핑몰 칸에서 실제 열 이름을 적어 주세요. 저장하면 이 브라우저에 기억됩니다.</p>
+      <div id="colSettings"></div>
+      <div class="row">
+        <button type="button" class="btn ghost" id="btnReread">올린 파일 다시 읽기</button>
+        <button type="button" class="btn ghost" id="btnColResetAll">모든 쇼핑몰 기본값으로</button>
+      </div>
+    </details>
+
+    <details class="setting">
+      <summary>저장된 임시 지정 · 초기화</summary>
+      <p class="muted small">미매칭 상품에 직접 지정한 발주사가 이 브라우저에 저장되어 있습니다.</p>
+      <button type="button" class="btn ghost" id="btnOverrideReset">임시 지정 모두 지우기</button>
+    </details>
+  </section>
+
+  <footer class="foot">한국인의 밥상 · 한밥 발주 프로그램 · 브라우저에서만 동작합니다</footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor.bundle.js"></script>
+<script src="suppliers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
