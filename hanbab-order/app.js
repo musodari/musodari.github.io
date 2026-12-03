@@ -523,8 +523,11 @@
     state.orders = [];
     state.files.forEach(f => { if (f.status === 'ok' && f.orders) state.orders = state.orders.concat(f.orders); });
     const groups = groupOrders(state.orders);
-    // 처음 결과가 나왔을 때만 전체 선택
-    if (!state.selectedInit) { groups.forEach((v, k) => state.selected.add(k)); state.selectedInit = true; }
+    // 사용자가 선택을 직접 건드리기 전까지는 항상 전체 선택
+    if (!state.selectedTouched) {
+      state.selected.clear();
+      groups.forEach((v, k) => state.selected.add(k));
+    }
     // 사라진 발주사 정리
     const names = new Set(groups.keys());
     Array.from(state.selected).forEach(k => { if (!names.has(k)) state.selected.delete(k); });
@@ -696,6 +699,7 @@
     });
 
     $('#selAll').addEventListener('change', e => {
+      state.selectedTouched = true;
       const groups = groupOrders(state.orders);
       if (e.target.checked) groups.forEach((v, k) => state.selected.add(k));
       else state.selected.clear();
@@ -706,6 +710,7 @@
     $('#cards').addEventListener('click', handleCardClick);
     $('#cards').addEventListener('change', e => {
       const pick = e.target.closest('.pick'); if (!pick) return;
+      state.selectedTouched = true;
       const card = pick.closest('.sup-card');
       const sup = card.dataset.sup;
       if (pick.checked) state.selected.add(sup); else state.selected.delete(sup);
