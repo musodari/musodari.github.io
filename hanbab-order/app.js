@@ -217,7 +217,8 @@
   function parseRows(rows, mall, map) {
     const cfg = map || mallMap(mall.key);
     const hr = Math.max(1, parseInt(cfg.headerRow, 10) || mall.headerRow);
-    const header = (rows[hr - 1] || []).map(normHeader);
+    const headerRaw = (rows[hr - 1] || []).map(v => str(v));
+    const header = headerRaw.map(normHeader);
     const idx = {};
     const missing = [];
     FIELD_ORDER.forEach(f => {
@@ -253,7 +254,7 @@
         배송메세지: str(get('배송메세지'))
       });
     }
-    return { orders, header, headerRow: hr, missing };
+    return { orders, header, headerRaw, headerRow: hr, missing };
   }
 
   function detectMall(filename) {
@@ -472,10 +473,10 @@
       const mall = MALL_BY_KEY[entry.mallKey];
       const parsed = parseRows(rows, mall);
       entry.orders = parsed.orders;
-      entry.headers = parsed.header.filter(Boolean);
+      entry.headers = parsed.headerRaw.filter(Boolean);
       entry.missing = parsed.missing;
       entry.headerRow = parsed.headerRow;
-      state.headersByMall[entry.mallKey] = parsed.header.filter(Boolean);
+      state.headersByMall[entry.mallKey] = parsed.headerRaw.filter(Boolean);
       if (!parsed.orders.length) {
         entry.status = 'warn';
         entry.message = '주문 0건 (머리글 행·열 이름 확인)';
