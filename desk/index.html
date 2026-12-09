@@ -462,6 +462,37 @@
   .c-links .lnk .ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;font-size:16px;}
   .c-links .lnk .tt{font-size:15px;}
 
+  /* 체크 항목 바로가기 버튼 */
+  .chk-row{display:block;}
+  .chk-row + .chk-row{margin-top:8px;}
+  .chk-date + .chk-row{margin-top:0;}
+  .chk-links{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 2px 34px;}
+  .chk-link{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:800;color:#0B5F58;background:var(--teal-soft);
+    border:1px solid var(--teal-line);border-radius:999px;padding:5px 11px;transition:.12s;
+    white-space:nowrap;
+  }
+  .chk-link:hover{background:#DCFAF4;border-color:#8FD3C7;}
+  .chk-link .go{font-size:11px;color:#0B5F58;}
+  .chk-done-group{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);}
+  .chk-done-group .chk-date{color:#5E7A6C;border-bottom-color:#E2EFE7;}
+  .chk-date .cd-n{font-weight:800;color:#94A3B8;letter-spacing:0;}
+  .chk-done-note{
+    display:block;width:100%;margin-top:12px;padding:11px 13px;text-align:left;
+    border:1px dashed #CBD5E1;border-radius:12px;background:#F8FAFC;
+    font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.12s;
+  }
+  .chk-done-note:hover{background:#EFF6F5;border-color:var(--teal-line);color:#0B5F58;}
+
+  /* 운영 블로그 4곳 한 줄 */
+  .blog4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;}
+  .blog4 .lnk{min-height:0;padding:12px 13px;gap:10px;align-items:center;}
+  .blog4 .lnk .ic{flex:0 0 32px;width:32px;height:32px;border-radius:9px;font-size:15px;}
+  .blog4 .lnk .tt{font-size:14.5px;line-height:1.32;}
+  .blog4 .lnk .ss{font-size:11.5px;margin-top:2px;}
+  .blog4 .lnk .go{display:none;}
+
   footer{
     margin-top:26px;padding:20px 4px 0;border-top:1px solid var(--line);
     font-size:13px;color:var(--muted);line-height:1.7;
@@ -592,6 +623,7 @@
   /* ---------- 반응형 ---------- */
   @media (max-width:1180px){
     .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .blog4{grid-template-columns:repeat(2,minmax(0,1fr));}
     .content{padding:30px 30px 60px;}
   }
   @media (max-width:980px){
@@ -645,6 +677,8 @@
     .tl .tt{font-size:15.5px;}
     .tl .ts{font-size:12.5px;}
     .hub-grid{grid-template-columns:minmax(0,1fr);gap:9px;}
+    .blog4{grid-template-columns:minmax(0,1fr);gap:9px;}
+    .chk-links{margin-left:32px;}
     .lnk{min-height:0;padding:12px 13px;}
     .lnk .tt{font-size:15px;}
     .mrow .mb b{font-size:15px;}
@@ -723,6 +757,7 @@
         <button type="button" class="nav-item on" data-nav="today"><span class="ni" aria-hidden="true">🏠</span><span class="nl">홈 (처음 화면)</span></button>
         <button type="button" class="nav-item" data-nav="danang"><span class="ni" aria-hidden="true">✈️</span><span class="nl">다낭 한 달 살기</span><span class="nb">12/12</span></button>
         <button type="button" class="nav-item" data-nav="blog"><span class="ni" aria-hidden="true">✍️</span><span class="nl">블로그 포스팅</span><span class="nb">12/10</span></button>
+        <button type="button" class="nav-item" data-nav="books"><span class="ni" aria-hidden="true">📚</span><span class="nl">교재·출판</span><span class="nb">집필</span></button>
         <button type="button" class="nav-item" data-nav="okb"><span class="ni" aria-hidden="true">🍖</span><span class="nl">옥빈관 컨설팅</span><span class="nb">후속</span></button>
         <button type="button" class="nav-item" data-nav="schedule"><span class="ni" aria-hidden="true">📅</span><span class="nl">다가오는 일정</span></button>
         <button type="button" class="nav-item" data-nav="deadline"><span class="ni" aria-hidden="true">✅</span><span class="nl">마감 체크리스트</span></button>
@@ -754,6 +789,7 @@
         <button type="button" class="pill on" data-nav="today">🏠 홈</button>
         <button type="button" class="pill" data-nav="danang">✈️ 다낭</button>
         <button type="button" class="pill" data-nav="blog">✍️ 블로그</button>
+        <button type="button" class="pill" data-nav="books">📚 교재·출판</button>
         <button type="button" class="pill" data-nav="okb">🍖 옥빈관</button>
         <button type="button" class="pill" data-nav="schedule">📅 일정</button>
         <button type="button" class="pill" data-nav="deadline">✅ 마감</button>
@@ -900,6 +936,7 @@
                     </a>
                   </div>
                 </div>
+                <button type="button" class="chk-done-note" data-nav="books">📚 <b>교재·출판·책 쓰기</b> 탭 열기 — 다낭 집필 · 5부 15장 · AI 자동화 설계서 · 스마트스토어 교안(원데이·3일) →</button>
               </section>
 
               <section class="card span2" aria-label="자주 쓰는 핵심 업무 링크">
@@ -1286,8 +1323,9 @@
               <li><span class="t">12/09 수</span><span><span class="tt">✅ 귀국편 발권 완료 — VJ926 하이퐁→인천 S5SRWX 136,717원</span><span class="ts">10:23 네이버페이 간편결제 · 2027-01-19 23:45 하이퐁 → 01-20 06:00 인천 · Deluxe 위탁 20kg·좌석 12A · 변경 출발 3시간 전까지 수수료 0원(차액만) · 편도만 보유 시 탑승 거절 리스크 해소</span></span></li>
               <li><span class="t">12/09 수</span><span><span class="tt">14:00 명랑농원 찬미혜 대표 · 금요일 라이브 준비 온라인 미팅(원격)</span><span class="ts">12-11(금) 네이버 쇼핑라이브(유기농 양배추즙) 준비 · 14:00~15:00 원격 · 라이브 예고 16:20 등록분·프로모션·대표자 표기 확인</span></span></li>
               <li><span class="t">12/09 수</span><span><span class="tt">15:10 녹원네이처 — 넥스트엔진 월 22,000원 결제 + 수입산 4종 스마트스토어 등록</span><span class="ts">문정순 대표님 지시 · 점심 이후 미팅 뒤 진행 · 남은 4종 15~18 등록하고, 12-10 09:00에 넥스트엔진으로 전송해 11번가·토스·롯데ON·ESM Plus 세팅</span></span></li>
-              <li><span class="t">12/09 수</span><span><span class="tt">숙소 무료취소 마감(18:00 현지 = 한국 20:00) · 여행자보험 가입</span><span class="ts">첫 3박 Star City는 12-06 트립닷컴 61,770원으로 예약 확정 — 12/09 18:00 전이면 무료 취소 · 보험은 DB 표준형 62,250원(35/40일 차액 0원) · 숙소 영문 주소는 PAI에 입력</span></span></li>
+              <li><span class="t">12/09 수</span><span><span class="tt">숙소 무료취소 마감 경과(한국 20:00) — 예약 확정 유지</span><span class="ts">첫 3박 Star City는 12-06 트립닷컴 61,770원 예약 확정 · 20:00이 지나 이제 환불 불가, 그대로 3박 사용합니다 · 12/15~22 다음 이동지는 새로 예약</span></span></li>
               <li><span class="t">12/10 목</span><span><span class="tt">짐 1차 · 서류 오프라인 저장</span><span class="ts">위탁 15kg·휴대 10kg(55×40×20) · 숙소 영문 주소·예약확인서·전자항공권 (PAI QR은 22:00 제출 후 캡처)</span></span></li>
+              <li><span class="t">12/10 목</span><span><span class="tt">여행자보험 가입 — DB손해보험 다이렉트 표준형 62,250원</span><span class="ts">준비물: 여권번호·결제카드 · 35/40일 동일 요율(해외 의료비 5,000만) · 실손보험 보유 시 현대해상 실속 38,900원 · 증서는 사본 보관</span></span></li>
               <li><span class="t">12/10 목</span><span><span class="tt">22:00 베트남 전자입국신고(PAI) 제출</span><span class="ts">도착 72시간 이내 제출 · 무료 · QR 캡처해 오프라인 저장 (창은 12/09 22:00부터 열림)</span></span></li>
               <li><span class="t">12/11 금</span><span><span class="tt">13:00 능주 → 해남 명랑농원 출발·이동</span><span class="ts">해남군 문내면 문내화원로 506 · 이동 2시간 배정 · 출국 D-1 원정 동선의 시작</span></span></li>
               <li><span class="t">12/11 금</span><span><span class="tt">15:00 명랑농원 쇼핑라이브 사전 세팅·리허설</span><span class="ts">방송 1시간 30분 전 도착해 장비·상품 세팅과 리허설</span></span></li>
@@ -1376,7 +1414,7 @@
             </div>
           </section>
 
-          <p class="note">첫 3박 숙소는 <b>12-06 트립닷컴 61,770원으로 예약 확정</b>입니다(예약번호 1400831361008526 · 숙소 확정 1400831361014842 · PIN 5374). 캘린더와 시트 02탭 비용·04탭 PAI 영문 주소까지 반영했고 바우처 PDF 3건도 저장했습니다. <b>12/09(수) 18:00 전이면 무료 취소</b>(다낭 현지 시간 = 한국 20:00), 그 뒤에는 환불되지 않습니다. 다음 7박(12/15~22) 숙소는 아직 정하지 않았습니다. 귀국편은 <b>12-09 10:23 네이버페이 카드 간편결제로 VJ926(하이퐁→인천 2027-01-19 23:45)을 직접 발권 완료</b>했습니다 — PNR S5SRWX, Deluxe 위탁 20kg·좌석 12A, 변경 수수료 0원(차액만), 136,717원. 이로써 편도만 보유해 탑승이 거절될 수 있던 위험은 해소됐습니다. 1월 일정이 바뀌면 출발 3시간 전까지 인천·부산 노선으로 바꿀 수 있습니다(대구 직항은 비엣젯이 없습니다).</p>
+          <p class="note">첫 3박 숙소는 <b>12-06 트립닷컴 61,770원으로 예약 확정</b>입니다(예약번호 1400831361008526 · 숙소 확정 1400831361014842 · PIN 5374). 캘린더와 시트 02탭 비용·04탭 PAI 영문 주소까지 반영했고 바우처 PDF 3건도 저장했습니다. <b>12/09 20:00(한국 시간)</b>이 지나 <b>예약 확정 유지</b>로 두었습니다 — 이제 환불되지 않으니 그대로 3박 사용합니다. 다음 7박(12/15~22) 숙소는 아직 정하지 않았습니다. 귀국편은 <b>12-09 10:23 네이버페이 카드 간편결제로 VJ926(하이퐁→인천 2027-01-19 23:45)을 직접 발권 완료</b>했습니다 — PNR S5SRWX, Deluxe 위탁 20kg·좌석 12A, 변경 수수료 0원(차액만), 136,717원. 이로써 편도만 보유해 탑승이 거절될 수 있던 위험은 해소됐습니다. 1월 일정이 바뀌면 출발 3시간 전까지 인천·부산 노선으로 바꿀 수 있습니다(대구 직항은 비엣젯이 없습니다).</p>
         </section>
 
         <!-- ===== 4. 블로그 포스팅 ===== -->
@@ -1388,59 +1426,51 @@
               <p class="v-sub">국취 과업은 주 2회 블로그 · 주 3회 SNS. 출국 전까지 국취 글 2편과 파트너스 글 1편을 마칩니다.</p>
             </div>
             <div class="v-badge">
-              <span class="vb-time">다음 발행 12/10(목) 07:30</span>
-              <span class="cb-d" id="blogD">D-4</span>
+              <span class="vb-time" id="blogNext">다음 발행 12/10(목) 07:30</span>
+              <span class="cb-d" id="blogD">-</span>
             </div>
           </div>
 
-          <div class="cols">
-            <section class="card" aria-label="예정된 발행">
-              <div class="card-h">
-                <span class="ico" aria-hidden="true">📝</span>
-                <h2>예정된 발행</h2>
-                <span class="cnt">캘린더 기준</span>
-              </div>
-              <p class="card-sub">원고·썸네일은 루비가 지원합니다. 발행 뒤 링크·조회수를 국취 증빙으로 남깁니다.</p>
-              <ul class="tl">
-                <li><span class="t">12/05 토<br>07:30</span><span><span class="tt">[국취] 다낭 한 달 살기 준비물·출국 준비 총정리 — <b>발행 안 됨</b></span><span class="ts">muso0523 RSS 최신 글이 12/01 · 발행하거나 발행일을 다시 잡아야 합니다</span></span></li>
-                <li><span class="t">12/10 목<br>07:30</span><span><span class="tt">[국취] 대구발 다낭 편도 16만 원 실전</span><span class="ts">muso0523(최디터) · 검증 수치·실패담 포함</span></span></li>
-                <li><span class="t">12/14 월<br>21:00</span><span><span class="tt">[국취] 다낭 3일 살아보니 — 비용·동선</span><span class="ts">02탭 실지출 숫자를 그대로 인용 · 현지에서 작성</span></span></li>
-                <li><span class="t">12/10<br>이전</span><span><span class="tt">파트너스(피클) 관련 글 1편 — 발행 대기</span><span class="ts">"10일까지는 최소한 끝내고 가야" — 주제·원고 정하면 루비가 바로 씁니다</span></span></li>
-                <li><span class="t">글감</span><span><span class="tt">보조폰 핫스팟 + 한국 3~5일 유심 &amp; 비엣텔 30일(5G150T) 실전</span><span class="ts">03탭 6순위 · 국내 30일권보다 싸고 5일 더 쓰는 조합</span></span></li>
-              </ul>
-            </section>
+          <section class="card" aria-label="운영 블로그 4곳">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🏠</span>
+              <h2>운영 블로그 4곳</h2>
+              <span class="cnt">눌러서 바로 이동</span>
+            </div>
+            <p class="card-sub">필명만 블로그별로 맞춰 씁니다(최디터 스타일).</p>
+            <div class="blog4">
+              <a class="lnk g-site" href="https://blog.naver.com/muso0523" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">🖥️</span>
+                <span class="tx"><span class="tt">muso0523<br>최디터</span><span class="ss">메인 · IT·일상·애드포스트</span></span>
+              </a>
+              <a class="lnk g-site" href="https://blog.naver.com/sigolite" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">🌿</span>
+                <span class="tx"><span class="tt">sigolite<br>시골지기</span><span class="ss">시골사람들 · 농산물·현장</span></span>
+              </a>
+              <a class="lnk g-site" href="https://blog.naver.com/suki3264" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">🌊</span>
+                <span class="tx"><span class="tt">suki3264<br>바람처럼</span><span class="ss">사모님 계정 · 감성 톤</span></span>
+              </a>
+              <a class="lnk g-site" href="https://blog.naver.com/hanbab365" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">🍚</span>
+                <span class="tx"><span class="tt">hanbab365<br>한밥지기</span><span class="ss">한국인의 밥상 · 수익화 전환</span></span>
+              </a>
+            </div>
+          </section>
 
-            <section class="card" aria-label="운영 블로그 4곳">
-              <div class="card-h">
-                <span class="ico" aria-hidden="true">🏠</span>
-                <h2>운영 블로그 4곳</h2>
-                <span class="cnt">4곳</span>
-              </div>
-              <p class="card-sub">필명만 블로그별로 맞춰 씁니다(최디터 스타일).</p>
-              <div class="c-links">
-                <a class="lnk g-site" href="https://blog.naver.com/muso0523" target="_blank" rel="noopener noreferrer">
-                  <span class="ic" aria-hidden="true">🖥️</span>
-                  <span class="tx"><span class="tt">muso0523 · 최디터</span><span class="ss">메인 · IT·일상 · 애드포스트</span></span>
-                  <span class="go" aria-hidden="true">↗</span>
-                </a>
-                <a class="lnk g-site" href="https://blog.naver.com/sigolite" target="_blank" rel="noopener noreferrer">
-                  <span class="ic" aria-hidden="true">🌿</span>
-                  <span class="tx"><span class="tt">sigolite · 시골지기</span><span class="ss">시골사람들 · 농산물·현장</span></span>
-                  <span class="go" aria-hidden="true">↗</span>
-                </a>
-                <a class="lnk g-site" href="https://blog.naver.com/suki3264" target="_blank" rel="noopener noreferrer">
-                  <span class="ic" aria-hidden="true">🌊</span>
-                  <span class="tx"><span class="tt">suki3264 · 바람처럼</span><span class="ss">사모님 계정 · 감성 톤</span></span>
-                  <span class="go" aria-hidden="true">↗</span>
-                </a>
-                <a class="lnk g-site" href="https://blog.naver.com/hanbab365" target="_blank" rel="noopener noreferrer">
-                  <span class="ic" aria-hidden="true">🍚</span>
-                  <span class="tx"><span class="tt">hanbab365 · 한밥지기</span><span class="ss">한국인의 밥상 · 수익화 전환 중</span></span>
-                  <span class="go" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </section>
-          </div>
+          <section class="card" aria-label="예정된 발행">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">📝</span>
+              <h2>예정된 발행</h2>
+              <span class="cnt" id="blogCount">0 / 0</span>
+            </div>
+            <p class="card-sub">체크하면 이 브라우저에 저장되고, 끝난 글은 아래로 내려갑니다. 버튼을 눌러 글쓰기·원고·시트로 바로 들어가세요.</p>
+            <div class="chk" id="blogList"></div>
+            <div class="hub-group" style="margin-top:22px">
+              <div class="hub-label">다음 글감 (예약 아님)</div>
+              <div class="mrow"><span class="mt" aria-hidden="true">💡</span><span class="mb"><b>보조폰 핫스팟 + 한국 3~5일 유심 &amp; 비엣텔 30일(5G150T) 실전</b><i>03탭 6순위 · 국내 30일권보다 싸고 5일 더 쓰는 조합</i></span></div>
+            </div>
+          </section>
 
           <section class="card" aria-label="블로그 발행 관리 시트">
             <div class="card-h">
@@ -1468,6 +1498,201 @@
           </section>
 
           <p class="note"><b>날짜 차이 안내</b> · 05탭 계획은 2편 12/07·3편 12/09로 잡혀 있지만 캘린더는 2편 12/10·3편 12/14로 옮겨져 있습니다. 위 목록은 캘린더 기준이고, 편수·제목도 05탭(1~5편)과 번호가 달라 한 번 맞춰 두시면 좋겠습니다.</p>
+        </section>
+
+        <!-- ===== 4-1. 교재·출판·책 쓰기 ===== -->
+        <section class="view" id="view-books" aria-label="교재·출판·책 쓰기">
+          <div class="vhead">
+            <div>
+              <div class="v-eyebrow">📚 교재·출판·책 쓰기</div>
+              <h1 class="v-title">다낭에서 책 한 권 끝내기</h1>
+              <p class="v-sub">네 갈래를 한 화면에 모았습니다 — ① 다낭 한 달 살기 실전 책 ② 《손안의 AI 에이전트 루비와 함께 일하는 법》 ③ AI 통합 콘텐츠 자동화 설계서·강의 교재 ④ AI와 함께하는 스마트스토어 교안 업그레이드. 원고가 끝나면 부크크 자가출판·출판사 투고로 넘어갑니다.</p>
+            </div>
+            <div class="v-badge">
+              <span class="vb-time">다낭 집필 12/12~</span>
+              <span class="cb-d">5부 15장</span>
+            </div>
+          </div>
+
+          <section class="card" aria-label="다낭 한 달 살기 실전 책 쓰기">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🌴</span>
+              <h2>① 다낭 한 달 살기 · 피클 실전 책 쓰기</h2>
+              <span class="cnt">연재 → 단행본</span>
+            </div>
+            <p class="card-sub">다낭 체류 중 겪은 경험·비용·AI 활용 시행착오를 블로그 연재로 남기고, 그대로 책 2~3장으로 엮습니다.</p>
+            <div class="mrow"><span class="mt" aria-hidden="true">🎯</span><span class="mb"><b>목적 — 말로만 하던 'AI와 일하기'를 한 달 실물 기록으로 남기기</b><i>하루 지출·동선·실패담·AI에게 맡긴 일을 매일 남겨, 나중에 그대로 강의·책의 사례가 되게 합니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">📌</span><span class="mb"><b>방법 — 블로그 연재 3편 → 책 2~3장 재편집</b><i>12/10 대구발 16만 원 실전 · 12/14 다낭 3일 살아보기 · 이후 주 2회 연재분을 원고로 옮기고, 02탭 실지출 숫자를 그대로 인용합니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">📈</span><span class="mb"><b>기대 효과 — 저예산 30~35일 체류의 검증된 매뉴얼 + 단행본 1권</b><i>1박 2만 원 미만 체류가 실제로 되는지 증명하고, 다음 시즌 수강생·독자가 바로 따라 할 수 있는 실전서가 됩니다.</i></span></div>
+            <div class="hub-group">
+              <div class="hub-label">집필에 쓰는 자료</div>
+              <div class="hub-grid">
+                <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1kV-r3bFm13H57pRijTmEE11O6Wp6FWH2kxVL4TTMHmM/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📆</span>
+                  <span class="tx"><span class="tt">다낭 한 달 살기·국취 프로젝트 관리</span><span class="ss">시트 · 02 비용·04 입국·05 발행 7탭</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1kV-r3bFm13H57pRijTmEE11O6Wp6FWH2kxVL4TTMHmM/edit#gid=1027221915" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">✍️</span>
+                  <span class="tx"><span class="tt">05 콘텐츠 발행 스케줄</span><span class="ss">시트 · 연재 순서·제목 후보</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://docs.google.com/document/d/1dOHPqRWPYoxA-Hr-5kJylp2b9ovszqoGjEXlXqExkqI/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📄</span>
+                  <span class="tx"><span class="tt">다낭 3박 원고</span><span class="ss">문서 · 초반 3박 동선 원고</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://docs.google.com/document/d/101XTlqHsdi_SJ9lLymrob6sKCm6LmzI_Sj8ARsNyilI/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📝</span>
+                  <span class="tx"><span class="tt">최샘 메모장</span><span class="ss">문서 · 현지에서 바로 적는 재료</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-label="손안의 AI 에이전트 루비와 함께 일하는 법">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">📕</span>
+              <h2>② 《손안의 AI 에이전트 루비와 함께 일하는 법》</h2>
+              <span class="cnt">5부 15장</span>
+            </div>
+            <p class="card-sub">2027년 2월 'AI 에이전트 비즈니스 자동화' 정규 강의의 공식 교재이자, 부크크 자가출판·출판사 투고용 단행본입니다. 기획 문서는 갖춰졌고 다음은 다낭에서 원고를 끝내는 단계입니다.</p>
+            <div class="mrow"><span class="mt" aria-hidden="true">📌</span><span class="mb"><b>지금 있는 것 — 출판 기획서(5부 15장)·원페이지 마스터플랜·교재 1부 초안·책 판형 매뉴얼</b><i>11-13 기획서와 3단계 로드맵, 11-27 교재 1부 본문, 11-14 책 판형 조판 매뉴얼까지 드라이브 '2027 손안의 AI에이전트 도서출판 및 정규강의' 폴더에 모여 있습니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">➡️</span><span class="mb"><b>다음 — 다낭 체류 중 원고 완성 → 전자책·종이책 등록</b><i>마스터플랜 2단계 그대로: 5부 15장 원고와 2027 워크북(구글 시트 템플릿)을 마치고 부크크 등록·출판사 투고로 넘어갑니다.</i></span></div>
+            <div class="hub-grid">
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1_VNXLKFyMygK466rXOdRrt4rADc1DL1w/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">📕</span>
+                <span class="tx"><span class="tt">[출판 기획서] 손안의 AI 에이전트 루비</span><span class="ss">문서 · 5부 15장 목차와 강의 기획</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1p59zcJi0ZvjjUhIEYXHyMqCw7kNioljq/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">🗺️</span>
+                <span class="tx"><span class="tt">원페이지 마스터플랜</span><span class="ss">문서 · 11~12월 빌드업 → 12월 집필 → 2027.2 개강</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1SeuOS_Gx7tIvYrLnoD6VRGtcHFV-H88ZZ5ufWhXowIc/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">✍️</span>
+                <span class="tx"><span class="tt">[교재 1부] 피클 AI 실전 안전 세팅</span><span class="ss">문서 · 본문 초안(PDF·docx 함께)</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1MNEzTb4KYPOaOaePZbGcVOcGDhI9Qb-WRKQ-9YFsXf8/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">📐</span>
+                <span class="tx"><span class="tt">책 판형 조판 매뉴얼</span><span class="ss">문서 · 첫 줄 들여쓰기·양쪽 정렬</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-site" href="https://drive.google.com/drive/folders/1so3n4ckXFspvHUZ5Unw-hVR1tMzrdWYF" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">📂</span>
+                <span class="tx"><span class="tt">2027 도서출판·정규강의 폴더</span><span class="ss">드라이브 · 기획서·교재·판형 템플릿</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="card" aria-label="AI 통합 콘텐츠 자동화 설계서와 강의 교재">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">⚙️</span>
+              <h2>③ AI 통합 콘텐츠 자동화 설계서 &amp; 강의 교재</h2>
+              <span class="cnt">강의 교재</span>
+            </div>
+            <p class="card-sub">최디터 AI 통합 콘텐츠 자동화 구조 설계서 — 블로그·숏폼·상세페이지·뉴스레터를 한 흐름으로 묶는 구조를 강의 교재로 다듬습니다.</p>
+            <div class="mrow"><span class="mt" aria-hidden="true">🧩</span><span class="mb"><b>교재로 바꿀 것 — 설계도 → 따라 하는 순서</b><i>설계서의 구조를 ① 소재 수집 ② 원고·이미지 생성 ③ 검수 ④ 발행 ⑤ 기록의 5단계 실습으로 나눠, 수강생이 자기 사업에 그대로 적용하게 만듭니다.</i></span></div>
+            <div class="hub-grid">
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1reDmk6kCQ06k_flaGfV6FukzyYW-TvqmHGzBcxIipL8/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">⚙️</span>
+                <span class="tx"><span class="tt">최디터 AI 통합 콘텐츠 자동화 구조 설계서</span><span class="ss">문서 · 12-09 정리본</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-doc" href="https://docs.google.com/document/d/1SeuOS_Gx7tIvYrLnoD6VRGtcHFV-H88ZZ5ufWhXowIc/edit" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">✍️</span>
+                <span class="tx"><span class="tt">[교재 1부] 피클 AI 실전 안전 세팅</span><span class="ss">문서 · 강의 1주차로 쓰는 초안</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+              <a class="lnk g-site" href="https://drive.google.com/drive/folders/1so3n4ckXFspvHUZ5Unw-hVR1tMzrdWYF" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true">📂</span>
+                <span class="tx"><span class="tt">2027 도서출판·정규강의 폴더</span><span class="ss">드라이브 · 정규강의 자료 모음</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="card" aria-label="AI와 함께하는 스마트스토어 교안 업그레이드">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🛒</span>
+              <h2>④ AI와 함께하는 스마트스토어 (교안 업그레이드)</h2>
+              <span class="cnt">원데이 · 3일 트랙</span>
+            </div>
+            <p class="card-sub">기존 <b>2026 전북</b> 전체 교안에서 필요한 핵심만 뽑아, 바뀐 최신 스마트스토어 UI·신규 메뉴와 AI 실무(상품명·상세페이지·마케팅·운영)를 결합한 <b>강의안 2종 트랙</b>으로 다시 만듭니다.</p>
+            <div class="mrow"><span class="mt" aria-hidden="true">🎯</span><span class="mb"><b>목적 — 교안을 '설명 자료'에서 '바로 쓰는 강의안 2종'으로</b><i>기존 교안의 실무 필드 설명은 살리고, 최신 화면과 AI 활용 파트를 얹어 수강생이 혼자서도 메뉴 순서대로 따라 하게 만듭니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">①</span><span class="mb"><b>1일 집중 특강(원데이) — 개설·상품등록·상세페이지 한 바퀴</b><i>반나절~하루 안에 끝나는 압축 트랙. 사업자 준비 → 스토어 개설 → 상품등록 핵심 필드 → 상세페이지·썸네일 AI 초안까지, 수강생이 그날 자기 상품 1개를 등록하는 것이 목표입니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">②</span><span class="mb"><b>3일 실전 마스터 — 운영·마케팅·AI 자동화까지</b><i>1일차 개설·상품등록, 2일차 상세페이지·SEO·마케팅, 3일차 운영·CS·AI 자동화 순으로 나눠 과제와 피드백을 붙입니다. 수료 뒤 바로 판매를 돌릴 수 있는 수준을 목표로 합니다.</i></span></div>
+            <div class="mrow"><span class="mt" aria-hidden="true">📌</span><span class="mb"><b>방법 — 기존 교안 대조 → 최신 UI·신규 메뉴 반영 → AI 실무 결합 → 실습 예시 1개 완성</b><i>전북 교안(PDF·hwpx 30여 개)에서 쓸 부분만 발췌하고, 바뀐 스마트스토어센터 화면·신규 메뉴를 채운 뒤, 호박고구마 3kg·5kg 옵션 예시로 두 트랙 모두 한 번 끝까지 따라가 봅니다.</i></span></div>
+            <div class="hub-group">
+              <div class="hub-label">원드라이브 원본 (읽기 전용 · 수정하지 않음)</div>
+              <div class="hub-grid">
+                <a class="lnk g-doc" href="https://docs.google.com/document/d/1AqtdnL-VdyQC5hC7D7UIX90F0D5-HSQ3PWpXbdnH5TE/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">🔗</span>
+                  <span class="tx"><span class="tt">[원드라이브 바로가기] 기존 스마트스토어 교안 모음</span><span class="ss">문서 · 경로와 링크 정리본(12-09)</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://onedrive.live.com/?id=7f181b6a-fe9c-43dd-b47a-da01824a426e&cid=43f67d74a373de5f" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📕</span>
+                  <span class="tx"><span class="tt">스마트스토어 마케팅 1.pdf</span><span class="ss">원드라이브 · 전남생명농업대학</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://onedrive.live.com/?id=c0ac150c-c59c-4127-9ce5-46f795efc102&cid=43f67d74a373de5f" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📗</span>
+                  <span class="tx"><span class="tt">스마트스토어 마케팅 2.pdf</span><span class="ss">원드라이브 · 2026 전북 최신</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://onedrive.live.com/?id=a373de5f-7d74-20f6-8043-615601000000&cid=43f67d74a373de5f" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📂</span>
+                  <span class="tx"><span class="tt">2000 스마트스토어 교안 2 폴더</span><span class="ss">원드라이브 · 30개 파일</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://onedrive.live.com/?id=52ff42c5-3ecc-4fe4-8c28-c0d5cc8f908d&cid=43f67d74a373de5f" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📝</span>
+                  <span class="tx"><span class="tt">스마트스토어 마케팅 1.hwpx</span><span class="ss">원드라이브 · 2000 프로젝트 교재/2026 전북</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-doc" href="https://onedrive.live.com/?id=28a244ef-c427-4d0b-ab93-277df1337d0e&cid=43f67d74a373de5f" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📝</span>
+                  <span class="tx"><span class="tt">스마트스토어 마케팅 2.hwpx</span><span class="ss">원드라이브 · 2000 프로젝트 교재/2026 전북</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="hub-group">
+              <div class="hub-label">구글 드라이브 참고 자료</div>
+              <div class="hub-grid">
+                <a class="lnk g-site" href="https://drive.google.com/drive/folders/1rds3hDHiLSYPQjbhu6TTpTjY4_J-RdXb" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">📂</span>
+                  <span class="tx"><span class="tt">2027 스스 교안 폴더</span><span class="ss">드라이브 · 상품등록·상세페이지·AI 스킬</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1g3xk4-VEKIL_NoA9EsorBDmCWgxf9fyRBg88B4VebPc/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">🛒</span>
+                  <span class="tx"><span class="tt">스스 상품등록</span><span class="ss">시트 · 상품등록·옵션·표준안 3탭</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+                <a class="lnk g-sheet" href="https://docs.google.com/spreadsheets/d/1zORY1wTyZXgziC8wg7b0JZV6VNi3EarJZ65PF0TyvVk/edit" target="_blank" rel="noopener noreferrer">
+                  <span class="ic" aria-hidden="true">🧠</span>
+                  <span class="tx"><span class="tt">[강의·실습용] 상세페이지 AI 스킬 가이드</span><span class="ss">시트 · 농장 상세페이지 AI 스킬</span></span>
+                  <span class="go" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-label="집필·출판 체크리스트">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">✅</span>
+              <h2>집필·출판 체크리스트</h2>
+              <span class="cnt" id="bookChkCount">0 / 0</span>
+            </div>
+            <p class="card-sub">체크하면 이 브라우저에 저장되고, 끝난 항목은 아래로 내려갑니다.</p>
+            <div class="chk" id="bookChkList"></div>
+          </section>
         </section>
 
         <!-- ===== 5. 다가오는 일정 ===== -->
@@ -1761,7 +1986,7 @@
         </section>
 
         <footer>
-          <b>갱신 안내</b> · 일정·마감은 <span id="stamp">2026-12-09 23:40</span> 기준으로 담았습니다. 루비에게 “대시보드 갱신해 줘”라고 말씀하시면 최신 일정으로 다시 맞춰 드립니다.<br>
+          <b>갱신 안내</b> · 일정·마감은 <span id="stamp">2026-12-09 23:45</span> 기준으로 담았습니다. 루비에게 “대시보드 갱신해 줘”라고 말씀하시면 최신 일정으로 다시 맞춰 드립니다.<br>
           이 페이지는 검색 노출을 막아 두었고(noindex), 링크는 모두 최샘의 구글 계정으로 열립니다. 개인 비밀번호·계좌번호는 담지 않았습니다.
         </footer>
 
@@ -1880,7 +2105,7 @@
   if(lockBtn2){ lockBtn2.addEventListener("click", lock); }
 
   /* ---------- 2) 화면 전환 ---------- */
-  var VIEWS = ["today","danang","blog","okb","schedule","deadline","links"];
+  var VIEWS = ["today","danang","blog","books","okb","schedule","deadline","links"];
 
   function fromHash(){
     var h = (location.hash || "").replace("#","");
@@ -1959,7 +2184,7 @@
         {u:"https://docs.google.com/spreadsheets/d/16ZbI4UgawiuCsEcJaKi3OWJIYPQ3GhdhN86GrgnjVqk/edit", t:"🥬 18종 실전 입력표"},
         {u:"https://app.next-engine.co.kr", t:"🌐 넥스트엔진"}
       ]},
-    {d:"2026-12-09", s:"20:00", e:"20:20", t:"⏰ 스타 시티 리버사이드 무료취소 마감 — 3박 뒤(12/15~22) 일정 확정", loc:"18:00 다낭 현지 = 한국 20:00 · 예약 1400831361008526 · 61,770원 전액 환불 가능, 이후 환불 불가 · 12/15~22 이동지(후에 써니 A 101,409원 1순위)를 이 시각 전에 결정", cat:"personal", tag:"마감",
+    {d:"2026-12-09", s:"20:00", e:"20:20", t:"⏰ 스타 시티 리버사이드 무료취소 마감 (경과) — 예약 확정 유지", loc:"한국 20:00 마감 지남 · 예약 1400831361008526 · 61,770원 환불 불가, 3박 그대로 사용 · 12/15~22 이동지(후에 써니 A 101,409원 1순위)는 새로 예약", cat:"personal", tag:"마감",
       links:[
         {u:"https://docs.google.com/spreadsheets/d/1kV-r3bFm13H57pRijTmEE11O6Wp6FWH2kxVL4TTMHmM/edit", t:"📊 다낭 시트 01탭"}
       ]},
@@ -2099,6 +2324,22 @@
   }
 
   /* ---------- 5) 마감 체크리스트 ---------- */
+  var L = {
+    sseReg: {l:"스스 등록 시트", u:"https://docs.google.com/spreadsheets/d/16ZbI4UgawiuCsEcJaKi3OWJIYPQ3GhdhN86GrgnjVqk/edit"},
+    nextEngine: {l:"넥스트엔진", u:"https://www.next-engine.co.kr/"},
+    pai: {l:"PAI 공식 사이트 (무료)", u:"https://prearrival.immigration.gov.vn/apps/submit-document/foreign?nat=KOR"},
+    db: {l:"DB손해보험 다이렉트", u:"https://www.directdb.co.kr/main.do"},
+    blog: {l:"muso0523 블로그", u:"https://blog.naver.com/muso0523"},
+    write: {l:"글쓰기", u:"https://blog.naver.com/PostWriteForm.naver?blogId=muso0523"},
+    sched: {l:"발행 스케줄 시트", u:"https://docs.google.com/spreadsheets/d/1kV-r3bFm13H57pRijTmEE11O6Wp6FWH2kxVL4TTMHmM/edit#gid=1027221915"},
+    da3: {l:"다낭 3박 원고", u:"https://docs.google.com/document/d/1dOHPqRWPYoxA-Hr-5kJylp2b9ovszqoGjEXlXqExkqI/edit"},
+    tway: {l:"티웨이항공", u:"https://www.twayair.com/"},
+    work24: {l:"고용24", u:"https://www.work24.go.kr/"},
+    route3: {l:"다낭 초반 3박 동선 시트", u:"https://docs.google.com/spreadsheets/d/1vPl_FHTpRfTl62FthHzFvYnzq0qYsrCR_AHiXVMBSX0/edit"},
+    danangSheet: {l:"다낭 프로젝트 시트", u:"https://docs.google.com/spreadsheets/d/1kV-r3bFm13H57pRijTmEE11O6Wp6FWH2kxVL4TTMHmM/edit"},
+    okbDoc: {l:"옥빈관 3채널 보고서", u:"https://docs.google.com/document/d/1n1sxFE7oL-KgyVlLwhZx0SgpZEqhFPZA94bE65ZI_Us/edit"}
+  };
+
   var CHECKS = [
     {id:"1205-m365-paid", d:"2026-12-05", done:true, t:"M365 Family 119,000원 결제 완료 (12-05 22:41)", n:"NH 기업체크 2964 · 농축협 352-4302-0365-23 · 승인문자 7*7* · OneDrive 421.8GB 동기화 유지 · 영수증 오면 보관"},
     {id:"1206-yeongam", d:"2026-12-06", done:true, t:"영암 금정 대봉곶감 촬영 — 12-06 21:19 아예 패스 확정", n:"비 예보·일정 겹침으로 촬영하지 않음 · 다시 잡을 계획 없음 · 12-11 해남 재능기부 이동 전 금정아천농장(박연현 010-3220-5602)에 들를지는 미정"},
@@ -2108,68 +2349,97 @@
     {id:"1208-ssoyeon", d:"2026-12-08", done:true, t:"스소연 송년회 일정 확정 — 19:00~20:30", n:"캘린더 확정: 광주 동구 산수동 생선정식 → 카페 기억 · 임시 모임 겸 연말 송년회 · 시작을 19:00으로 정정(18:00 → 19:00) · 16:30 문형식 DJ 연결 테스트(카페 기억) 뒤 이동"},
     {id:"1208-usim", d:"2026-12-07", done:true, t:"베트남 5일 실물 유심 구매 완료 — 데이터프리 9,900원 (12/07 03:18)", n:"비나폰 자동개통·5일 무제한·핫스팟 · 상품 6,900+택배 3,000 · 주문 2026120786779021 · 출국일 12/12 설정, 화순 능주 택배 수령"},
     {id:"1206-hotel", d:"2026-12-06", done:true, t:"첫 3박 숙소 예약 완료 — 스타 시티 리버사이드 호텔 (트립닷컴 61,770원)", n:"12/12 14:00~12/15 12:00 3박 · 예약번호 1400831361008526 · 숙소 확정 1400831361014842 · PIN 5374 · 바우처 PDF 3건 저장 · 캘린더·시트 반영"},
-    {id:"1209-hotel", d:"2026-12-09", t:"첫 3박 Star City 무료 취소 마감 (18:00 전)", n:"예약 완료분 61,770원 전액 환불 가능 · 18:00 이후 환불 불가(다낭 현지 18:00 = 한국 20:00) · 예약번호 1400831361008526 · 3박 뒤 일정이 바뀌면 이 시각 전에 결정"},
+    {id:"1209-hotel", d:"2026-12-09", done:true, t:"첫 3박 Star City 무료 취소 마감 (12-09 20:00 경과)", n:"12-09 20:00 마감 경과 · 예약 확정 유지 · 예약번호 1400831361008526 · 61,770원은 이제 환불 불가, 3박 그대로 사용 · 12/15~22 다음 이동지는 새로 예약"},
     {id:"1209-hue", d:"2026-12-09", t:"다음 이동지 후보 7박(12/15~22) 숙소 결정·예약", n:"이동지 미정, 후에 써니 A 호텔 7박 101,409원 1순위(9.0·책상·12/15 전 무료취소) · 휴 포시즌스 112,798원 · Vina Boutique 143,094원"},
-    {id:"1209-insure", d:"2026-12-09", t:"여행자보험 가입", n:"DB손해보험 다이렉트 표준형 62,250원 1순위(해외 의료비 5,000만·35/40일 차액 0원) · 현대 실속 38,900원(실손 중복 제외) · 증서는 사본 보관"},
+    {id:"1210-insure", d:"2026-12-10", t:"여행자보험 가입", n:"준비물: 여권번호·결제카드 | 1순위 DB손해보험 다이렉트 표준형 62,250원(해외의료비 5,000만·35/40일 동일 요율) · 실손보험 보유 시 현대해상 실속 38,900원 · 증서는 사본 보관", links:[L.db]},
     {id:"1208-inkan", d:"2026-12-08", t:"담양등기소 법인인감증명서 발급 → 새 스마트스토어(obg4u) 서류", n:"09:00~18:00 · 무인발급기 1,000원(법인인감카드+비밀번호) / 창구 1,200원(대표자 신분증·법인인감도장·카드) · 담양읍 추성로 1354 · 스토어명 담양옥빈관, 소개글 47자는 준비됨"},
     {id:"1209-return", d:"2026-12-09", done:true, t:"귀국편 발권 완료 — VJ926 하이퐁→인천 (S5SRWX · 136,717원)", n:"12-09 10:23 네이버페이 카드 간편결제(Smartro Pay·주문 20261209NP2432609539)로 직접 발권 · 2027-01-19 23:45 HPH → 01-20 06:00 ICN · Deluxe(E1DLX) 위탁 20kg·좌석 12A(비상구석) · Special Change 출발 3시간 전까지 수수료 0원·차액만 · 이티켓 PDF 4쪽 저장 · 편도 탑승 거절 위험 해소"},
     {id:"1211-forum", d:"2026-12-11", t:"과실연 호남권 포럼 참석 여부 회신", n:"지메일 12-07 18:51 '전남광주 산업 대전환 – 대학과 기업이 함께 여는 미래' · 출국 D-1과 겹침 · 연말총회·송년의 밤(불참 정리)과는 별건"},
-    {id:"1210-pai", d:"2026-12-10", t:"베트남 입국신고(PAI) 제출", n:"22:00 제출·QR 캡처 저장 (04탭 08번) · 창은 12/09 22:00부터 열림 · 무료 · 숙소 영문 주소 필요"},
-    {id:"1205-blog1", d:"2026-12-09", t:"블로그 1편 발행 확인 (12-05 예정분 미발행)", n:"muso0523 RSS 최신 글 12/01 · 다낭 준비물 총정리 원고로 발행하거나 발행일 재조정"},
-    {id:"1209-neje", d:"2026-12-09", t:"녹원네이처 넥스트엔진 월 이용료 22,000원 결제 + 수입산 4종 스마트스토어 등록", n:"점심 이후(15:10~17:00) · 등록 계좌로 결제 · 수입산 4종(15 수입산 목이버섯·16 건표고·17 건표고 동고·18 건고사리) 원가·임시 판매가 4,800원·국가명·수입원 정리해 등록 · 국산 14종은 12-07 완료"},
-    {id:"1210-geonnamul", d:"2026-12-10", t:"건나물 18종 등록 마감 (연장) → 넥스트엔진 전송·다채널 세팅까지", n:"국산 14종(01~14) 완료 · 12-09 수입산 4종 등록 → 12-10 09:00~11:00 넥스트엔진으로 전송(불러오기)해 11번가·토스·롯데ON·ESM Plus 세팅 · 캘린더 표기도 17종 → 18종으로 정정"},
-    {id:"1211-gukchwi", d:"2026-12-11", t:"국민취업지원 월별 소득신고 서류 제출 (2026.11.12~12.11 회차)", n:"항목명 배당소득·사업소득(소득발생확인서)·시간제근로 + 애드포스트 3종 증빙 · 출국 전에 끝내야 함"},
-    {id:"1210-blog2", d:"2026-12-10", t:"블로그 2편 발행 — 대구발 다낭 16만 원 실전", n:"07:30 · muso0523 · 검증 수치·실패담 포함"},
-    {id:"1210-partners", d:"2026-12-10", t:"파트너스(피클) 관련 글 1편 발행", n:"12/10 이전 · 늦어도 출국 전 — 주제 정하면 루비가 원고·썸네일"},
-    {id:"1210-kb", d:"2026-12-10", t:"KB국민카드 약관 확인", n:"12-10까지 처리"},
-    {id:"1211-checkin", d:"2026-12-11", t:"웹체크인 · 탑승권 모바일 저장", n:"18:55 오픈 ~ 12/12 17:55 마감 · 예약번호 1400831674647724 · 해수다 송년회(18:00~21:00) 자리에서 스마트폰으로 처리"},
+    {id:"1210-pai", d:"2026-12-10", t:"베트남 입국신고(PAI) 제출", n:"준비물: 여권 사진/스캔(자동 입력용) · 숙소 영문 주소(Star City Riverside Hotel, 147 Tran Hung Dao, Son Tra, Da Nang) · 편명 TW029 | 22:00 제출 · QR 캡처 저장(04탭 08번) · 창은 12/09 22:00부터 열림 · 무료", links:[L.pai]},
+    {id:"1205-blog1", d:"2026-12-09", t:"블로그 1편 발행 확인 (12-05 예정분 미발행)", n:"muso0523 RSS 최신 글 12/01 · 다낭 준비물 총정리 원고로 발행하거나 발행일 재조정", links:[L.write, L.blog, L.sched, L.da3]},
+    {id:"1209-neje", d:"2026-12-09", t:"녹원네이처 넥스트엔진 월 이용료 22,000원 결제 + 수입산 4종 스마트스토어 등록", n:"점심 이후(15:10~17:00) · 등록 계좌로 결제 · 수입산 4종(15 수입산 목이버섯·16 건표고·17 건표고 동고·18 건고사리) 원가·임시 판매가 4,800원·국가명·수입원 정리해 등록 · 국산 14종은 12-07 완료", links:[L.sseReg, L.nextEngine]},
+    {id:"1210-geonnamul", d:"2026-12-10", t:"건나물 18종 등록 마감 (연장) → 넥스트엔진 전송·다채널 세팅까지", n:"국산 14종(01~14) 완료 · 12-09 수입산 4종 등록 → 12-10 09:00~11:00 넥스트엔진으로 전송(불러오기)해 11번가·토스·롯데ON·ESM Plus 세팅 · 캘린더 표기도 17종 → 18종으로 정정", links:[L.sseReg, L.nextEngine]},
+    {id:"1211-gukchwi", d:"2026-12-11", t:"국민취업지원 월별 소득신고 서류 제출 (2026.11.12~12.11 회차)", n:"항목명 배당소득·사업소득(소득발생확인서)·시간제근로 + 애드포스트 3종 증빙 · 출국 전에 끝내야 함", links:[L.work24]},
+    {id:"1210-blog2", d:"2026-12-10", t:"블로그 2편 발행 — 대구발 다낭 16만 원 실전", n:"07:30 · muso0523 · 검증 수치·실패담 포함", links:[L.write, L.blog, L.sched]},
+    {id:"1210-partners", d:"2026-12-10", t:"파트너스(피클) 관련 글 1편 발행", n:"12/10 이전 · 늦어도 출국 전 — 주제 정하면 루비가 원고·썸네일", links:[L.write, L.blog]},
+    {id:"1211-checkin", d:"2026-12-11", t:"웹체크인 · 탑승권 모바일 저장", n:"18:55 오픈 ~ 12/12 17:55 마감 · 예약번호 1400831674647724 · 해수다 송년회(18:00~21:00) 자리에서 스마트폰으로 처리", links:[L.tway]},
     {id:"1211-haenam", d:"2026-12-11", t:"해남 명랑농원 동선 — 13:00 출발 · 15:00 세팅 · 16:30 쇼핑라이브 · 18:00 해수다 송년회", n:"능주→문내면 122.6km·104분 · 방송은 유기농 양배추즙 · 17:30 종료 뒤 해남읍 교육청길 50까지 32.6km·36분이라 18:10~18:20 합류(19:00 권장) · '케이츠비' 장소 미확인 · 출국 D-1이라 짐은 미리 싸 두고 다녀오기"},
-    {id:"1212-depart", d:"2026-12-12", t:"출국일 동선 — 버스 13:25 · 공항 17:00 · TW029 18:55", n:"여권·전자항공권·PAI QR 오프라인 저장분 지참"},
+    {id:"1212-depart", d:"2026-12-12", t:"출국일 동선 — 버스 13:25 · 공항 17:00 · TW029 18:55", n:"여권·전자항공권·PAI QR 오프라인 저장분 지참", links:[L.route3, L.danangSheet]},
     {id:"1214-usim30", d:"2026-12-14", t:"다낭 비엣텔 직영점에서 30일 유심(5G150T) 개통", n:"675 Ngô Quyền(08~20시, 스타시티에서 그랩 5분) · 여권 원본 · 5G150T 약 15만 동(10,300~10,800원) · 핫스팟으로 노트북 연결"},
-    {id:"1214-blog3", d:"2026-12-14", t:"블로그 3편 발행 — 다낭 3일 살아보기", n:"21:00 · 현지 작성 · 02탭 실지출 숫자 그대로"},
-    {id:"1215-okb", d:"2026-12-15", t:"옥빈관 플레이스 3곳 '1안' 온라인 컨펌 확인", n:"조원갑 대표 12-14 귀국 → 카톡·통화 온라인 코칭 전환 · 인숙 님과 적용분 점검 · 12-15 10:00 일정 등록됨"},
+    {id:"1214-blog3", d:"2026-12-14", t:"블로그 3편 발행 — 다낭 3일 살아보기", n:"21:00 · 현지 작성 · 02탭 실지출 숫자 그대로", links:[L.write, L.blog, L.danangSheet]},
+    {id:"1215-okb", d:"2026-12-15", t:"옥빈관 플레이스 3곳 '1안' 온라인 컨펌 확인", n:"조원갑 대표 12-14 귀국 → 카톡·통화 온라인 코칭 전환 · 인숙 님과 적용분 점검 · 12-15 10:00 일정 등록됨", links:[L.okbDoc]},
     {id:"1209-tiktok", d:"2026-12-09", t:"문형식 DJ — 틱톡 계정 통일·송출 프로그램 결정", n:"PC(Gmail)와 폰(아이디) 계정 중 메인 1개로 통일 · 틱톡 단독은 TikTok LIVE Studio, 멀티는 OBS, LP 저작권은 트위치 DJ 프로그램 방향"},
-    {id:"1215-checkout", d:"2026-12-15", t:"스타 시티 체크아웃(12:00까지) · 다음 이동지로 이동 (후에 후보)", n:"11:00 출발 준비 · 숙소 확정 1400831361014842 · 7박 숙소 정해지면 시트 01탭 26번 행 수정"}
+    {id:"1215-checkout", d:"2026-12-15", t:"스타 시티 체크아웃(12:00까지) · 다음 이동지로 이동 (후에 후보)", n:"11:00 출발 준비 · 숙소 확정 1400831361014842 · 7박 숙소 정해지면 시트 01탭 26번 행 수정", links:[L.danangSheet]}
   ];
 
   var CHK_KEY = "desk.checks.v1";
   var saved = {};
   try{ saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}") || {}; }catch(e){ saved = {}; }
 
-  function chkItem(c, withDue){
-    var n = diffDays(c.d);
-    var isDone = Object.prototype.hasOwnProperty.call(saved, c.id) ? !!saved[c.id] : !!c.done;
-    var cls = isDone ? "due done" : (n === 0 ? "due d0" : (n > 0 && n <= 2 ? "due d1" : (n < 0 ? "due past" : "due")));
-    var txt = isDone ? "완료" : (n === 0 ? "오늘" : (n === 1 ? "D-1" : (n < 0 ? "지남" : "D-" + n)));
-    return '<label class="chk-item" for="' + c.id + '">' +
-             '<input type="checkbox" id="' + c.id + '"' + (isDone ? " checked" : "") + '>' +
-             '<span class="box" aria-hidden="true">✓</span>' +
-             '<span class="chk-body"><span class="chk-t">' + c.t + '</span>' +
-               '<span class="chk-n">' + c.n + '</span></span>' +
-             (withDue ? '<span class="' + cls + '">' + txt + '</span>' : '') +
-           '</label>';
+  function chkDone(c, st){
+    return Object.prototype.hasOwnProperty.call(st, c.id) ? !!st[c.id] : !!c.done;
+  }
+  function chkWhen(n){
+    if(n === 0){ return "오늘"; }
+    if(n === 1){ return "내일"; }
+    if(n === 2){ return "모레"; }
+    if(n < 0){ return "지남"; }
+    return n + "일 뒤";
+  }
+  function chkRow(c, isDone){
+    var n = c.d ? diffDays(c.d) : null;
+    var txt = isDone ? "완료" : (n === null ? (c.s || "할 일") : chkWhen(n));
+    var cls = isDone ? "due done" : (n === null ? "due" : (n === 0 ? "due d0" : ((n > 0 && n <= 2) ? "due d1" : (n < 0 ? "due past" : "due"))));
+    var links = "";
+    if(c.links && c.links.length){
+      links = '<div class="chk-links">' + c.links.map(function(l){
+        return '<a class="chk-link" href="' + l.u + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">' + l.l + ' <span class="go" aria-hidden="true">↗</span></a>';
+      }).join("") + '</div>';
+    }
+    return '<div class="chk-row">' +
+             '<label class="chk-item">' +
+               '<input type="checkbox" id="' + c.id + '"' + (isDone ? " checked" : "") + '>' +
+               '<span class="box" aria-hidden="true">✓</span>' +
+               '<span class="chk-body"><span class="chk-t">' + c.t + '</span>' +
+                 (c.n ? '<span class="chk-n">' + c.n + '</span>' : '') + '</span>' +
+               '<span class="' + cls + '">' + txt + '</span>' +
+             '</label>' + links +
+           '</div>';
   }
 
   function renderChecks(){
-    var done = 0;
-    var sorted = CHECKS.slice().sort(function(a,b){ return a.d < b.d ? -1 : 1; });
-    var groups = [], map = {};
-    sorted.forEach(function(c){
-      var isDone = Object.prototype.hasOwnProperty.call(saved, c.id) ? !!saved[c.id] : !!c.done;
-      if(isDone){ done++; }
-      if(!map[c.d]){ map[c.d] = { d:c.d, items:[] }; groups.push(map[c.d]); }
-      map[c.d].items.push(chkItem(c, true));
+    var done = 0, open = [], closed = [];
+    CHECKS.forEach(function(c){
+      if(chkDone(c, saved)){ done++; closed.push(c); } else { open.push(c); }
     });
-    var html = "";
+    var byDate = function(a,b){ return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); };
+    open.sort(byDate); closed.sort(byDate);
+
+    var htmlOpen = "", groups = [], map = {};
+    open.forEach(function(c){
+      if(!map[c.d]){ map[c.d] = { d:c.d, items:[] }; groups.push(map[c.d]); }
+      map[c.d].items.push(c);
+    });
     groups.forEach(function(g){
       var dt = parseYmd(g.d);
       var n = diffDays(g.d);
       var lab = (dt.getMonth()+1) + "월 " + dt.getDate() + "일 (" + WD[dt.getDay()] + ")";
-      var sub = n === 0 ? '<span class="cd-today">오늘</span>' : (n > 0 ? "D-" + n : "지난 항목");
-      html += '<div class="chk-group"><div class="chk-date">' + lab + ' · ' + sub + '</div>' + g.items.join('') + '</div>';
+      var sub = n < 0 ? "기한 지남" : chkWhen(n);
+      htmlOpen += '<div class="chk-group"><div class="chk-date">' + lab + ' · ' + sub + '</div>' +
+        g.items.map(function(c){ return chkRow(c, false); }).join("") + '</div>';
     });
-    fill("homeChkList", html);
-    fill("chkList", html);
+    if(!htmlOpen){
+      htmlOpen = '<div class="empty">지금 남은 마감이 없습니다. 다음 일정은 ‘다가오는 일정’에서 보세요.</div>';
+    }
+
+    var htmlDone = "";
+    if(closed.length){
+      htmlDone = '<div class="chk-group chk-done-group"><div class="chk-date">✅ 완료된 항목 <span class="cd-n">' + closed.length + '건</span></div>' +
+        closed.map(function(c){ return chkRow(c, true); }).join("") + '</div>';
+    }
+
+    fill("homeChkList", htmlOpen + (closed.length ? '<button type="button" class="chk-done-note" data-nav="deadline">✅ 완료된 항목 ' + closed.length + '건은 ‘마감 체크리스트’ 탭에 있습니다 →</button>' : ""));
+    fill("chkList", htmlOpen + htmlDone);
     setText("homeChkCount", done + " / " + CHECKS.length);
     setText("chkCount", done + " / " + CHECKS.length);
   }
@@ -2185,6 +2455,96 @@
     if(el){ el.addEventListener("change", onChkChange); }
   });
   renderChecks();
+
+  /* ---------- 5-1) 블로그 발행 · 교재·출판 체크리스트 ---------- */
+  function mountList(cfg){
+    var st = {};
+    try{ st = JSON.parse(localStorage.getItem(cfg.key) || "{}") || {}; }catch(e){ st = {}; }
+    function paint(){
+      var open = [], closed = [];
+      cfg.items.forEach(function(c){ if(chkDone(c, st)){ closed.push(c); } else { open.push(c); } });
+      var byDate = function(a,b){
+        var x = a.d || "9999-99-99", y = b.d || "9999-99-99";
+        return x < y ? -1 : (x > y ? 1 : 0);
+      };
+      open.sort(byDate); closed.sort(byDate);
+      var html = open.map(function(c){ return chkRow(c, false); }).join("");
+      if(!html){ html = '<div class="empty">' + cfg.emptyTxt + '</div>'; }
+      if(closed.length){
+        html += '<div class="chk-group chk-done-group"><div class="chk-date">✅ 완료된 항목 <span class="cd-n">' + closed.length + '건</span></div>' +
+          closed.map(function(c){ return chkRow(c, true); }).join("") + '</div>';
+      }
+      fill(cfg.listId, html);
+      if(cfg.cntId){ setText(cfg.cntId, closed.length + " / " + cfg.items.length); }
+    }
+    var el = document.getElementById(cfg.listId);
+    if(el){
+      el.addEventListener("change", function(e){
+        var id = e.target.id;
+        if(!id || e.target.type !== "checkbox"){ return; }
+        st[id] = !!e.target.checked;
+        try{ localStorage.setItem(cfg.key, JSON.stringify(st)); }catch(err){}
+        paint();
+        if(cfg.after){ cfg.after(); }
+      });
+    }
+    paint();
+    return paint;
+  }
+
+  var BLOG = [
+    {id:"bl-1205", d:"2026-12-05", t:"[국취] 다낭 한 달 살기 준비물·출국 준비 총정리", n:"12/05(토) 07:30 예정분 · 아직 발행 안 됨 — RSS 최신 글 12/01 · 지금 올리거나 발행일을 다시 잡습니다", links:[L.write, L.blog, L.sched, L.da3]},
+    {id:"bl-1210a", d:"2026-12-10", t:"[국취] 대구발 다낭 편도 16만 원 실전", n:"12/10(목) 07:30 · muso0523(최디터) · 검증 수치·실패담 포함", links:[L.write, L.blog, L.sched]},
+    {id:"bl-1210b", d:"2026-12-10", t:"파트너스(피클) 관련 글 1편", n:"출국 전까지 · 주제·원고 정하면 루비가 바로 씁니다", links:[L.write, L.blog]},
+    {id:"bl-1214", d:"2026-12-14", t:"[국취] 다낭 3일 살아보니 — 비용·동선", n:"12/14(월) 21:00 · 현지 작성 · 02탭 실지출 숫자를 그대로", links:[L.write, L.blog, L.danangSheet]}
+  ];
+  var BLOG_KEY = "desk.blog.v1";
+
+  function blogState(){
+    var st = {};
+    try{ st = JSON.parse(localStorage.getItem(BLOG_KEY) || "{}") || {}; }catch(e){ st = {}; }
+    return st;
+  }
+  function refreshBlogBadge(){
+    var st = blogState();
+    var left = BLOG.filter(function(c){ return !chkDone(c, st); });
+    var up = left.filter(function(c){ return diffDays(c.d) >= 0; }).sort(function(a,b){ return a.d < b.d ? -1 : 1; });
+    var next = up.length ? up[0] : left.sort(function(a,b){ return a.d < b.d ? -1 : 1; })[0];
+    var elN = document.getElementById("blogNext");
+    var elD = document.getElementById("blogD");
+    if(!next){
+      if(elN){ elN.textContent = "예정된 발행 없음"; }
+      if(elD){ elD.textContent = "완료"; elD.classList.add("past"); }
+      return;
+    }
+    var dt = parseYmd(next.d);
+    var n = diffDays(next.d);
+    if(elN){ elN.textContent = "다음 발행 " + (dt.getMonth()+1) + "/" + dt.getDate() + "(" + WD[dt.getDay()] + ")"; }
+    if(elD){ elD.textContent = chkWhen(n); elD.classList.toggle("past", n < 0); }
+  }
+
+  var BOOKS = [
+    {id:"bk-dn1", s:"다낭", t:"다낭 체류 중 5부 15장 원고 완성", n:"12/12~01월 · 매일 1~2시간, 블로그 연재분을 그대로 원고로 옮기기 · 2027 폴더 원고 파일에 바로 적기"},
+    {id:"bk-dn2", s:"다낭", t:"다낭 연재 3편을 책 2~3장으로 재편집", n:"12/10·12/14 발행분 + 현지 메모를 장 단위로 묶기 · 실지출 숫자는 그대로"},
+    {id:"bk-1bu", s:"원고", t:"교재 1부 초안을 단행본 문체로 다듬기", n:"[교재 1부] 피클 AI 실전 안전 세팅 · 수업 말투·예시를 책 기준으로"},
+    {id:"bk-style", s:"조판", t:"책 판형·조판 매뉴얼대로 본문 스타일 적용", n:"A4 아님(책 판형) · 첫 줄 한 자 들여쓰기 · 양쪽 정렬 · 줄간격 1.28~1.32 · 문단 뒤 10~12pt"},
+    {id:"bk-cover", s:"표지", t:"표지·뒤표지 카피 확정", n:"제목·부제·한 줄 소개·저자 소개 · 부크크 표지 규격 확인"},
+    {id:"bk-workbook", s:"부속", t:"2027 워크북(구글 시트 템플릿) 제작", n:"수강생이 따라 채우는 시트 · 5부 15장 실습에 1:1 대응"},
+    {id:"bk-bookk", s:"출판", t:"부크크 자가출판 등록 (전자책 → 종이책)", n:"원고 PDF·표지 파일 준비 · 판매가·유통 설정"},
+    {id:"bk-pitch", s:"출판", t:"출판사 투고 리스트 만들기", n:"실용·자기계발 출판사 5~8곳 · 투고 규격과 기획서 요약본"},
+    {id:"bk-lecture", s:"강의", t:"2027 정규강의 교재 목차 확정", n:"'AI 에이전트 비즈니스 자동화' 2027.2 개강 · 5부 15장을 주차와 맞추기"},
+    {id:"bk-auto", s:"교재", t:"AI 통합 콘텐츠 자동화 설계서를 5단계 실습 교재로", n:"소재 수집 → 원고·이미지 생성 → 검수 → 발행 → 기록"},
+    {id:"bk-ss-core", s:"스스", t:"2026 전북 교안에서 두 트랙에 쓸 핵심만 발췌", n:"PDF·hwpx 30여 개 대조 · 중복과 구버전 화면 걸러내기 · 원드라이브 원본은 그대로"},
+    {id:"bk-ss-ui", s:"스스", t:"바뀐 최신 스마트스토어 UI·신규 메뉴 반영", n:"상품등록·배송·혜택·광고 메뉴를 2026 화면 기준으로 다시 캡처"},
+    {id:"bk-ss-ai", s:"스스", t:"AI 실무 파트 집필 (상품명·상세페이지·마케팅·운영)", n:"상품명 SEO·상세페이지 초안·썸네일 문구·CS 응대 템플릿"},
+    {id:"bk-ss-one", s:"스스", t:"① 1일 집중 특강(원데이) 강의안 완성", n:"그날 자기 상품 1개 등록이 목표 · 실습 시트·체크포인트·시간표"},
+    {id:"bk-ss-three", s:"스스", t:"② 3일 실전 마스터 강의안 완성", n:"1일 개설·등록 / 2일 상세·SEO·마케팅 / 3일 운영·CS·AI 자동화 + 과제·피드백"},
+    {id:"bk-ss-ex", s:"스스", t:"실습 예시 1개 끝까지 (호박고구마 3kg·5kg)", n:"옵션가 50% 룰 · 원데이·3일 두 트랙 모두 같은 예시로 따라가기"}
+  ];
+
+  mountList({key:BLOG_KEY, listId:"blogList", cntId:"blogCount", items:BLOG, emptyTxt:"예정된 발행이 없습니다.", after:refreshBlogBadge});
+  refreshBlogBadge();
+  mountList({key:"desk.books.v1", listId:"bookChkList", cntId:"bookChkCount", items:BOOKS, emptyTxt:"남은 항목이 없습니다."});
 
   /* ---------- 6) 옥빈관 현장 코칭 ---------- */
   var COACH = [
@@ -2243,11 +2603,11 @@
   });
 
   /* ---------- 7) 다낭·블로그 D-day ---------- */
-  [["dngD","2026-12-12"],["blogD","2026-12-10"]].forEach(function(p){
+  [["dngD","2026-12-12"]].forEach(function(p){
     var el = document.getElementById(p[0]);
     if(!el){ return; }
     var n = diffDays(p[1]);
-    el.textContent = n === 0 ? "오늘" : (n > 0 ? "D-" + n : "지남");
+    el.textContent = chkWhen(n);
     if(n < 0){ el.classList.add("past"); }
   });
 
