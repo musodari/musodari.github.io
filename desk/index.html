@@ -441,6 +441,9 @@
   }
   .hub-label::after{content:"";flex:1 1 auto;height:1px;background:var(--line);}
   .hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+  .hub-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  @media (max-width:1180px){ .hub-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:760px){ .hub-grid.g4{grid-template-columns:minmax(0,1fr);gap:9px;} }
   .lnk{
     display:flex;gap:12px;align-items:center;padding:14px 15px;border:1px solid var(--line);
     border-radius:14px;background:#fff;transition:.14s;min-height:74px;
@@ -1483,7 +1486,7 @@
             <div class="mrow"><span class="mt" aria-hidden="true">🅃</span><span class="mb"><b>② 티스토리 (Tistory)</b><i>HTML 직접 발행으로 서식·링크를 내 마음대로 · 일일 발행 리스트를 자동으로 돌려 매일 한 편씩 쌓기</i></span></div>
             <div class="mrow"><span class="mt" aria-hidden="true">Ⓑ</span><span class="mb"><b>③ 구글 블로거 (Blogger)</b><i>기존·신규 블로그를 개설해 핵심 분야별 5편 이상을 집중 공략 → 애드센스 승인 목표</i></span></div>
             <div class="mrow"><span class="mt" aria-hidden="true">🌐</span><span class="mb"><b>④ 워드프레스 (WordPress)</b><i>자체 도메인(worklablog.kr 등) 기반으로 애드센스 수익화 · 장기 자산은 내 서버에 쌓기</i></span></div>
-            <div class="hub-grid" style="margin-top:14px">
+            <div class="hub-grid g4" style="margin-top:14px">
               <a class="lnk g-site" href="https://brandconnect.naver.com/" target="_blank" rel="noopener noreferrer">
                 <span class="ic" aria-hidden="true">🤝</span>
                 <span class="tx"><span class="tt">네이버 브랜드 커넥트</span><span class="ss">2채널 · 제안·협업 관리</span></span>
@@ -1729,7 +1732,7 @@
             <div class="mrow"><span class="mt" aria-hidden="true">🏛️</span><span class="mb"><b>① 12-15 '모두의 AI' 연계 — 공문용 강의계획서</b><i>전 국민 무료 '모두의 AI'(SKT 에이닷올 · 카카오 톡톡박사 · KT 이음큐브) 출시에 맞춰 지자체·농업기술센터·소상공인 대상 특강 과정을 기획하고, 12-15까지 공문에 붙일 강의계획서로 정리합니다. 함께 페이스북·강사 프로필 브랜딩도 개편합니다.</i></span></div>
             <div class="mrow"><span class="mt" aria-hidden="true">💳</span><span class="mb"><b>② 출판·수익화 2트랙</b><i>정식 트랙은 유페이퍼·부크크 기반 PDF·단행본(ISBN 등록, 강의 교재 겸용), 입문 트랙은 크몽 등에서 3,000~5,000원 축약형 PDF로 먼저 팔아 반응을 봅니다.</i></span></div>
             <div class="mrow"><span class="mt" aria-hidden="true">🤖</span><span class="mb"><b>③ 다중 AI 협업 구조</b><i>루비(총괄·자동화) + 뮤즈 + 제미나이 + 챗GPT + 구글 플로우의 역할을 나누고, 이 파트너스 대시보드 원페이지 안에서 통합 관리합니다.</i></span></div>
-            <div class="hub-grid" style="margin-top:14px">
+            <div class="hub-grid g4" style="margin-top:14px">
               <a class="lnk g-site" href="https://www.upaper.co.kr/" target="_blank" rel="noopener noreferrer">
                 <span class="ic" aria-hidden="true">📘</span>
                 <span class="tx"><span class="tt">유페이퍼</span><span class="ss">정식 전자책·PDF 유통</span></span>
