@@ -713,6 +713,60 @@
     .motto-list{display:grid !important;}
     .card,.hero,.metric{box-shadow:none;}
   }
+
+  /* ---------- 다낭 출국 출력 서류함 ---------- */
+  .docshub{
+    border:2px solid var(--teal-line);
+    background:linear-gradient(180deg,#F5FCFA 0%,#FFFFFF 44%);
+    box-shadow:0 10px 26px rgba(15,118,110,.10);
+  }
+  .docshub .card-h h2{color:#0B5F58;}
+  .docshub .card-h .cnt{background:#E6FFFA;border-color:var(--teal-line);color:#0B5F58;}
+  .docshub.mini{padding:20px 20px 18px;}
+  .doc-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+  .doc-legend span{font-size:13px;font-weight:900;padding:5px 11px;border-radius:999px;}
+  .lg-req{background:#FEE4E2;color:#B42318;border:1px solid #FDA29B;}
+  .lg-opt{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+  .doc-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;}
+  @media (max-width:980px){ .doc-list{grid-template-columns:minmax(0,1fr);gap:10px;} }
+  .doc-item{
+    background:#fff;border:1px solid var(--line);border-left:5px solid #E2E8F0;
+    border-radius:16px;padding:13px 14px 14px;
+  }
+  .doc-item.req{border-left-color:#D92D20;}
+  .doc-item.opt{border-left-color:#2563EB;}
+  .di-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .di-no{font-size:12.5px;font-weight:900;color:#fff;background:var(--teal);border-radius:8px;padding:1px 8px;line-height:1.7;}
+  .di-name{font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:-.015em;word-break:keep-all;line-height:1.35;}
+  .di-badge{margin-left:auto;font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.3;}
+  .b-req{background:#FEE4E2;color:#B42318;border:1px solid #FDA29B;}
+  .b-opt{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+  .di-tip{margin-top:7px;font-size:13.5px;color:var(--sub);line-height:1.52;word-break:keep-all;}
+  .di-tip b{color:#0B5F58;font-weight:900;}
+  .di-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;}
+  .dbtn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:54px;border-radius:14px;font-size:16px;font-weight:900;
+    letter-spacing:-.01em;text-align:center;transition:.14s;white-space:nowrap;
+  }
+  .dbtn span{font-size:17px;line-height:1;}
+  .dbtn:active{transform:scale(.97);}
+  .dbtn.view{background:linear-gradient(135deg,#0F766E,#059669);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.25);}
+  .dbtn.print{background:#fff;color:#0B5F58;border:2px solid var(--teal-line);}
+  @media (hover:hover){ .dbtn.print:hover{background:var(--teal-soft);border-color:#8FD3C7;} }
+  @media (max-width:420px){ .dbtn{font-size:15px;min-height:52px;gap:4px;} .dbtn span{font-size:16px;} }
+  .doc-foot{
+    margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;
+    padding:11px 14px;font-size:13.5px;color:#92400E;line-height:1.55;word-break:keep-all;
+  }
+  .doc-foot b{color:#78350F;}
+  .doc-foot + .doc-foot{margin-top:8px;}
+  .doc-nav-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:14px;min-height:50px;border-radius:14px;
+    background:#0F172A;color:#fff;font-size:15.5px;font-weight:900;
+  }
+  .doc-nav-btn:active{transform:scale(.99);}
 </style>
 </head>
 <body class="locked">
@@ -833,6 +887,79 @@
               </div>
               <p class="card-sub">오늘 일정과 그 자리에서 바로 열 자료입니다. 지난 일정은 아래 일정 목록에서 자동으로 빠집니다.</p>
               <div class="ev-list" id="todayList"></div>
+            </section>
+
+            <section class="card docshub mini" aria-label="다낭 출국 출력 서류함">
+              <div class="card-h">
+                <span class="ico" aria-hidden="true">🖨️</span>
+                <h2>다낭 출국 출력 서류함</h2>
+                <span class="cnt">필수 3 · 선택 2</span>
+              </div>
+              <p class="card-sub">공항·호텔에서 폰으로 바로 보여 주거나 PC에서 인쇄하세요. <b>필수 3종은 1부씩 출력</b>해 두면 됩니다.</p>
+              <ul class="doc-list">
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">①</span>
+                    <span class="di-name">베트남 사전입국신고(PAI) 확인증</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">입국심사에서 여권과 함께 제시 — <b>출력 1부</b> + 폰 저장. QR과 번호 <b>54Z92LCH</b>가 함께 인쇄됩니다.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">②</span>
+                    <span class="di-name">귀국 항공권 VJ926 e티켓</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">입국 때 출국 증빙(리턴 티켓) 확인용 — <b>출력 1부</b>. PNR S5SRWX · 2027-01-19 23:45 하이퐁 → 01-20 06:00 인천.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">③</span>
+                    <span class="di-name">DB 여행자보험 가입증명서</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">긴급연락처·증권 확인용 — <b>출력 1부</b>. 24시간 긴급지원 <b>+82-2-3011-5200</b> · 증권번호 120261625083-0 · 12/12 19:00~2027-01-22 06:00.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/13xOgfkg3vorjhxFAR7CxhNyuL2FWGI6I/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/13xOgfkg3vorjhxFAR7CxhNyuL2FWGI6I/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item opt">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">④</span>
+                    <span class="di-name">스타 시티 리버사이드 호텔 바우처</span>
+                    <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
+                  </div>
+                  <p class="di-tip">폰 제시로 체크인됩니다 — <b>예비 1부 출력 권장</b>. 예약번호 1400831361008526 · 12/12 14:00 이후 ~ 12/15 12:00.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item opt">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">⑤</span>
+                    <span class="di-name">출국편 TW029 예약확인서</span>
+                    <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
+                  </div>
+                  <p class="di-tip">대구공항은 <b>모바일 탑승권</b>으로 수속합니다 — 예비 1부만. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+              </ul>
+              <p class="doc-foot">📎 <b>여권 사본 1부</b>도 함께 출력해 여권과 따로 보관하세요.</p>
+              <button type="button" class="doc-nav-btn" data-nav="danang">✈️ 다낭 탭에서 서류함 전체 보기 (출력 팁·번호) →</button>
             </section>
 
             <section class="coach" aria-label="옥빈관 방문 코칭">
@@ -1281,6 +1408,83 @@
               <span class="cb-d" id="dngD">D-6</span>
             </div>
           </div>
+
+          <section class="card docshub" id="danangDocs" aria-label="다낭 출국 출력 서류함">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🖨️</span>
+              <h2>다낭 출국 출력 서류함</h2>
+              <span class="cnt">5종 · 필수 3 / 선택 2</span>
+            </div>
+            <p class="card-sub">출국 전에 <b>출력할 것과 폰에만 담아 둘 것</b>을 나눠 두었습니다. 각 서류에 <b>📱 바로 보기</b>(폰에서 즉시 제시)와 <b>🖨️ 인쇄 열기</b>(PC에서 Ctrl+P) 두 버튼이 있습니다.</p>
+            <div class="doc-legend">
+              <span class="lg-req">필수 출력 1부 — ①②③</span>
+              <span class="lg-opt">선택/모바일 저장 — ④⑤</span>
+            </div>
+            <ul class="doc-list">
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">①</span>
+                    <span class="di-name">베트남 사전입국신고(PAI) 확인증</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">입국심사에서 여권과 함께 제시 — <b>출력 1부</b> + 폰 저장. QR과 번호 <b>54Z92LCH</b>가 함께 인쇄됩니다.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">②</span>
+                    <span class="di-name">귀국 항공권 VJ926 e티켓</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">입국 때 출국 증빙(리턴 티켓) 확인용 — <b>출력 1부</b>. PNR S5SRWX · 2027-01-19 23:45 하이퐁 → 01-20 06:00 인천.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">③</span>
+                    <span class="di-name">DB 여행자보험 가입증명서</span>
+                    <span class="di-badge b-req">필수 출력 1부</span>
+                  </div>
+                  <p class="di-tip">긴급연락처·증권 확인용 — <b>출력 1부</b>. 24시간 긴급지원 <b>+82-2-3011-5200</b> · 증권번호 120261625083-0 · 12/12 19:00~2027-01-22 06:00.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/13xOgfkg3vorjhxFAR7CxhNyuL2FWGI6I/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/13xOgfkg3vorjhxFAR7CxhNyuL2FWGI6I/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item opt">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">④</span>
+                    <span class="di-name">스타 시티 리버사이드 호텔 바우처</span>
+                    <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
+                  </div>
+                  <p class="di-tip">폰 제시로 체크인됩니다 — <b>예비 1부 출력 권장</b>. 예약번호 1400831361008526 · 12/12 14:00 이후 ~ 12/15 12:00.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+                <li class="doc-item opt">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">⑤</span>
+                    <span class="di-name">출국편 TW029 예약확인서</span>
+                    <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
+                  </div>
+                  <p class="di-tip">대구공항은 <b>모바일 탑승권</b>으로 수속합니다 — 예비 1부만. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
+                  </div>
+                </li>
+            </ul>
+            <p class="doc-foot">📎 <b>여권 사본 1부</b>도 함께 출력해 여권과 <b>따로</b> 보관하세요 — 분실·도난 때 신분 확인용입니다.</p>
+            <p class="doc-foot">🖥️ PC 인쇄 — <b>🖨️ 인쇄 열기</b> → 드라이브 미리보기에서 <b>Ctrl+P</b>.　📱 폰 제시 — <b>📱 바로 보기</b> → 화면 그대로 직원에게 보여 주세요.</p>
+          </section>
 
           <div class="metrics">
             <div class="metric"><span class="m-l">출국</span><span class="m-v">12/12</span><span class="m-s">토 18:55 대구발 · 22:00 다낭</span></div>
