@@ -714,6 +714,21 @@
     .card,.hero,.metric{box-shadow:none;}
   }
 
+  /* 진행 타임라인 강조 */
+  .tl-done{
+    margin:0 0 14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;
+    padding:10px 13px;font-size:13px;color:#065F46;line-height:1.6;word-break:keep-all;
+  }
+  .tl-done b{color:#047857;font-weight:900;}
+  .tl li.now{background:#FFF9EC;border-radius:12px;box-shadow:inset 3px 0 0 #C2410C;padding-left:10px;}
+  .tl li.now .tt{color:#B91C1C;}
+  .tl-past{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+  .tl-past > summary{cursor:pointer;font-size:13.5px;font-weight:800;color:#6e7c90;list-style:none;}
+  .tl-past > summary::-webkit-details-marker{display:none;}
+  .tl-past > summary::before{content:"▸ ";}
+  .tl-past[open] > summary::before{content:"▾ ";}
+  .tl-past .tl{opacity:.72;}
+
   /* ---------- 서류 바로 보기 (대시보드 안 미리보기) ---------- */
   body.pv-lock{overflow:hidden;}
   .pv-modal{
@@ -795,6 +810,11 @@
   .sq-btns .dbtn.wide{flex:1 1 100%;min-width:0;}
   .sq-btns .dbtn.ghost{background:#fff;color:var(--navy);border:2px solid #DCE6F2;box-shadow:none;}
   @media (hover:hover){ .sq-btns .dbtn.ghost:hover{background:#F4F8FD;border-color:#BFD4EC;} }
+  .seq-done{
+    margin:0 0 14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;
+    padding:10px 13px;font-size:13px;color:#065F46;line-height:1.6;word-break:keep-all;
+  }
+  .seq-done b{color:#047857;font-weight:900;}
   .seq-foot{
     margin-top:13px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;
     padding:10px 13px;font-size:13px;color:#7A5B12;line-height:1.6;
@@ -964,11 +984,12 @@
                 <span class="cnt">5단계</span>
               </div>
               <p class="card-sub">지금 대구공항입니다. <b>1단계부터 차례대로</b> 누르면서 진행하세요. 버튼을 누르면 <b>대시보드 안에서 서류가 바로 열립니다</b>(↗ 새 창으로도 열 수 있음). 위탁 카운터 마감 <b>18:05</b> · 탑승 <b>18:25</b> · 출발 <b>18:55</b>.</p>
+  <p class="seq-done">✅ <b>이미 끝난 것</b> — 12:40 유스퀘어 버스 · 15:40~16:00 동대구 도착 · <b>16:55 대구공항 도착</b> · 모바일 체크인 · PAI 제출 · 여행자보험 · 출력 3종</p>
               <ol class="seq-list">
                 <li class="seq-item" data-from="16:55" data-to="17:15">
                   <span class="sq-no" aria-hidden="true">1</span>
                   <div class="sq-body">
-                    <div class="sq-h"><span class="sq-time">16:55~</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
+                    <div class="sq-h"><span class="sq-time">16:55~ · 지금</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
                     <p class="sq-n">여권과 <b>모바일 탑승권(QR)</b>을 보여 주고 위탁 15kg을 맡깁니다. <b>고프로·보조배터리는 백팩 기내 휴대</b>(위탁 불가).<br><b>탑승권(QR 사진)</b>과 <b>전자항공권 2쪽(PDF)</b>은 다른 파일입니다 — 카운터에는 <b>QR 탑승권</b>을 보여 주세요.</p>
                     <div class="sq-btns">
                       <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> TW029 모바일 탑승권 (QR 코드) 바로 보기 — 14D</a>
@@ -1578,11 +1599,12 @@
               <span class="cnt">5단계</span>
             </div>
             <p class="card-sub">지금 대구공항입니다. <b>1단계부터 차례대로</b> 누르면서 진행하세요. 버튼을 누르면 <b>대시보드 안에서 서류가 바로 열립니다</b>(↗ 새 창으로도 열 수 있음). 위탁 카운터 마감 <b>18:05</b> · 탑승 <b>18:25</b> · 출발 <b>18:55</b>.</p>
+  <p class="seq-done">✅ <b>이미 끝난 것</b> — 12:40 유스퀘어 버스 · 15:40~16:00 동대구 도착 · <b>16:55 대구공항 도착</b> · 모바일 체크인 · PAI 제출 · 여행자보험 · 출력 3종</p>
             <ol class="seq-list">
               <li class="seq-item" data-from="16:55" data-to="17:15">
                 <span class="sq-no" aria-hidden="true">1</span>
                 <div class="sq-body">
-                  <div class="sq-h"><span class="sq-time">16:55~</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
+                  <div class="sq-h"><span class="sq-time">16:55~ · 지금</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
                   <p class="sq-n">여권과 <b>모바일 탑승권(QR)</b>을 보여 주고 위탁 15kg을 맡깁니다. <b>고프로·보조배터리는 백팩 기내 휴대</b>(위탁 불가).<br><b>탑승권(QR 사진)</b>과 <b>전자항공권 2쪽(PDF)</b>은 다른 파일입니다 — 카운터에는 <b>QR 탑승권</b>을 보여 주세요.</p>
                   <div class="sq-btns">
                     <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> TW029 모바일 탑승권 (QR 코드) 바로 보기 — 14D</a>
@@ -1737,16 +1759,15 @@
                 <h2>출국 당일 동선 (12/12 토)</h2>
                 <span class="cnt">PNR BQ8FDR</span>
               </div>
-              <p class="card-sub">카운터 마감 18:05 · <b>모바일 체크인 완료</b>(좌석 14D 복도석 · 게이트 1 · 18:25 탑승). <b>07:00·08:00 모닝콜 → 10:00 전 짐 마무리</b>로 바뀌었습니다.</p>
+              <p class="card-sub">17:10 현재 <b>대구공항 · 수속 대기</b>입니다. 카운터 마감 <b>18:05</b> · <b>모바일 체크인 완료</b>(좌석 14D 복도석 · 게이트 1 · 18:25 탑승).</p>
+              <p class="tl-done"><b>✅ 이미 끝난 단계</b> — 07:00·08:00 모닝콜 · 10:00 짐 마무리 · <b>12:40 유스퀘어 → 동대구</b>(24,900원, 15:40~16:00 도착) · <b>16:55 대구공항 도착</b> · 모바일 체크인 · PAI 제출 · 여행자보험 · 출력 3종</p>
               <ul class="tl">
-                <li><span class="t">07:00</span><span><span class="tt">기상 모닝콜 1차 (08:00 2차)</span><span class="ts">12-12 03:35 예약 완료 · 두 번 모두 전화로 걸립니다</span></span></li>
-                <li><span class="t">10:00</span><span><span class="tt">짐·서류 마무리 → 집 출발</span><span class="ts">12:40 버스 확정 — 차로 광천동까지 50분~1시간: 11:00~11:15 출발 / 218번 버스는 1시간 35분~45분: 10:25~10:35 출발이면 12:00~12:20 도착 · 사모님 배웅 여부는 아침에 확인</span></span></li>
-                <li><span class="t">12:40</span><span><span class="tt">유스퀘어 → 동대구 (우등)</span><span class="ts">24,900원 결제 완료(20261212NP2476758187) · 기존 13:25 프리미엄 32,300원은 08:03 취소 완료 · 서대구 경유로 3시간~3시간 20분 · 15:40~16:00 도착</span></span></li>
-                <li><span class="t">17:00</span><span><span class="tt">동대구 → 대구공항</span><span class="ts">급행1번 30분 · 1,950원 / 막히면 택시 22분 · 7,000~8,500원</span></span></li>
-                <li><span class="t">17:30</span><span><span class="tt">공항 도착·수속</span><span class="ts">국제선 카운터 18:05 마감 · 위탁 15kg 접수</span></span></li>
-                <li><span class="t">18:25</span><span><span class="tt">TW029 탑승 — 게이트 1번</span><span class="ts">모바일 체크인 완료(12-12 10:04) · 좌석 14D 복도석(ZONE B) · 위탁수하물 카운터 18:05 마감</span></span></li>
-                <li><span class="t">18:55</span><span><span class="tt">TW029 대구 → 다낭</span><span class="ts">좌석 14D · 게이트 1 · 22:00 다낭 T2 도착</span></span></li>
-                <li><span class="t">22:30</span><span><span class="tt">다낭공항 → 스타 시티 리버사이드 호텔</span><span class="ts">그랩 15~20분 · 체크인 14:00 이후(현장 22:30 입실) · 입국심사에서 PAI QR 제시 · 0365 보조폰에 3~5일 유심 장착 후 핫스팟</span></span></li>
+                <li class="now"><span class="t">16:55~</span><span><span class="tt">1층 15~20번 카운터 — 수하물 위탁 (지금)</span><span class="ts">여권 + 모바일 탑승권(QR) 제시 · 위탁 15kg 접수 · 고프로·보조배터리는 백팩 기내 휴대 · 카운터 18:05 마감</span></span></li>
+                <li><span class="t">17:15~</span><span><span class="tt">2층 국제선 출국장 · 보안검색</span><span class="ts">수하물 검사 5분쯤 기다린 뒤 2층으로 · 노트북·태블릿 꺼내기 · 액체류 100ml</span></span></li>
+                <li><span class="t">18:25</span><span><span class="tt">1번 게이트 탑승 — 좌석 14D (ZONE B)</span><span class="ts">출발 18:55 · 탑승구에서 여권과 탑승권(폰) 제시</span></span></li>
+                <li><span class="t">18:55</span><span><span class="tt">TW029 대구 → 다낭</span><span class="ts">좌석 14D 복도석 · 무비자 45일(2027-01-25까지) · 22:00 다낭 T2 도착</span></span></li>
+                <li><span class="t">22:00</span><span><span class="tt">다낭 T2 도착 — 입국심사</span><span class="ts">여권 + PAI QR 제시 · 출국 증빙으로 귀국편 VJ926 제시 · 숙소 예약 1400831361008526(PIN 5374)</span></span></li>
+                <li><span class="t">22:20~</span><span><span class="tt">짐 찾기 → 비나폰 유심 교체 → 그랩으로 호텔</span><span class="ts">비나폰 5일 유심(12-07 구매 9,900원)으로 교체 후 0365 보조폰 핫스팟 · 그랩 15~20분 → 147 Đ. Trần Hưng Đạo, Sơn Trà · 22:30 입실</span></span></li>
               </ul>
             </section>
           </div>
@@ -1754,10 +1775,21 @@
           <section class="card" aria-label="출국 전 타임라인과 마감">
             <div class="card-h">
               <span class="ico" aria-hidden="true">⏱️</span>
-              <h2>출국 전 타임라인 · 마감</h2>
-              <span class="cnt">오늘 12/12</span>
+              <h2>오늘 진행 · 지난 기록</h2>
+              <span class="cnt">12/12 17:10 기준</span>
             </div>
-            <p class="card-sub">가까운 순서입니다. 마감이 있는 항목은 마감 체크리스트와 함께 보세요.</p>
+            <p class="card-sub">위에서부터 <b>지금 할 일 → 지난 기록</b> 순서입니다. 지난 기록은 접어 두었으니 필요할 때만 펼쳐 보세요.</p>
+            <p class="tl-done"><b>✅ 이미 끝난 것</b> — 12:40 유스퀘어 버스 · 15:40~16:00 동대구 도착 · <b>16:55 대구공항 도착</b> · 모바일 체크인(10:04) · PAI 제출 · 여행자보험 가입 · 서류 3종 출력</p>
+            <ul class="tl">
+              <li class="now"><span class="t">16:55~</span><span><span class="tt">1층 15~20번 카운터 — 수하물 위탁 (지금)</span><span class="ts">여권 + 모바일 탑승권(QR) · 위탁 15kg · 고프로·보조배터리는 기내 휴대 · 카운터 18:05 마감</span></span></li>
+              <li><span class="t">17:15~</span><span><span class="tt">2층 국제선 출국장 · 보안검색</span><span class="ts">수하물 검사 5분 대기 후 2층 · 노트북·태블릿 꺼내기 · 액체류 100ml</span></span></li>
+              <li><span class="t">18:25</span><span><span class="tt">1번 게이트 탑승 — 좌석 14D (ZONE B)</span><span class="ts">출발 18:55</span></span></li>
+              <li><span class="t">18:55</span><span><span class="tt">TW029 대구 → 다낭 (22:00 도착)</span><span class="ts">무비자 45일 · 여권 만료 2027-06-12 이후</span></span></li>
+              <li><span class="t">22:00</span><span><span class="tt">다낭 T2 입국심사 — PAI QR + 귀국편 VJ926</span><span class="ts">숙소 예약 1400831361008526 · PIN 5374</span></span></li>
+              <li><span class="t">22:20~</span><span><span class="tt">짐 찾기 → 비나폰 유심 → 그랩 → 스타 시티 호텔</span><span class="ts">0365 보조폰 핫스팟 · 그랩 15~20분 · 22:30 입실</span></span></li>
+            </ul>
+            <details class="tl-past">
+              <summary>📁 지난 기록 — 12/05 ~ 12/12 오전 (눌러서 펼치기)</summary>
             <ul class="tl">
               <li><span class="t">12/05 토</span><span><span class="tt">영암 촬영(1일차) · 깃발 8건 · M365 결제 완료</span><span class="ts">M365 119,000원은 12-05 22:41 NH 기업체크 2964 승인으로 마무리</span></span></li>
               <li><span class="t">12/06 일</span><span><span class="tt">영암 촬영 패스 · 스타 시티 3박 예약 확정 · 비트엠 포토리뷰 등록</span><span class="ts">영암은 21:19 아예 패스 확정 / 트립닷컴 61,770원 예약·바우처 3종 저장 / 네이버페이 별점 5점 후기로 포인트 150원 적립</span></span></li>
@@ -1794,6 +1826,7 @@
               <li><span class="t">12/15 화</span><span><span class="tt">11:00 스타 시티 체크아웃(12:00까지) → 다음 이동지 7박 (12/15~22)</span><span class="ts">이동지 미정 · 후에 써니 A 호텔 7박 101,409원이 1순위, 휴 포시즌스 112,798원 · 정해지면 시트 01탭 26번 행과 루트 비교 시트를 함께 고칩니다</span></span></li>
               <li><span class="t">1/19~20</span><span><span class="tt">✈️ VJ926 하이퐁 23:45 → 인천 06:00 귀국 (S5SRWX)</span><span class="ts">발권 완료 · Deluxe 위탁 20kg·좌석 12A · 변경 출발 3시간 전까지 수수료 0원(차액만) · 인천공항 → 유스퀘어 직통 리무진 우등 43,500원</span></span></li>
             </ul>
+            </details>
           </section>
 
           <section class="card" aria-label="귀국편 확정">
@@ -2564,6 +2597,61 @@
   </div>
 
 <script>
+/* 서류 바로 보기 — 메인 스크립트와 따로 동작합니다 */
+(function(){
+  function init(){
+    var modal = document.getElementById("pvModal");
+    var frame = document.getElementById("pvFrame");
+    var titleEl = document.getElementById("pvTitle");
+    var newLink = document.getElementById("pvNew");
+    var closeBtn = document.getElementById("pvClose");
+    if(!modal || !frame){ return; }
+
+    function fileId(href){
+      var m = String(href || "").match(/\/d\/([A-Za-z0-9_-]{20,})/);
+      return m ? m[1] : "";
+    }
+    function open(id, label, href){
+      frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+      titleEl.textContent = label || "서류 바로 보기";
+      newLink.href = href || ("https://drive.google.com/file/d/" + id + "/view?usp=drivesdk");
+      modal.hidden = false;
+      modal.className = "pv-modal on";
+      document.body.className += " pv-lock";
+      try{ closeBtn.focus({preventScroll:true}); }catch(e){}
+    }
+    function close(){
+      modal.className = "pv-modal";
+      modal.hidden = true;
+      document.body.className = document.body.className.replace(/\s*pv-lock/g, "");
+      frame.src = "about:blank";
+    }
+    window.pvOpen = function(id, label, href){ open(id, label, href); };
+
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a[data-preview], a.dbtn.view, a.tpass-open") : null;
+      if(!a){ return; }
+      var href = a.getAttribute("href") || "";
+      var id = a.getAttribute("data-preview") || fileId(href);
+      if(!id){ return; }
+      e.preventDefault();
+      var label = (a.getAttribute("data-label") || a.textContent || "").replace(/\s+/g, " ").trim();
+      open(id, label, href);
+    });
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function(e){ if(e.target === modal){ close(); } });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.className.indexOf("on") >= 0){ close(); } });
+  }
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); }
+  else { init(); }
+})();
+</script>
+
+<script>
+/* 오류 표시(진단용, 화면에는 안 보임) */
+window.addEventListener("error", function(e){ try{ document.documentElement.setAttribute("data-js-err", (e.message || "") + " @" + (e.lineno || "")); }catch(_){} });
+</script>
+<script>
 (function(){
   "use strict";
 
@@ -3266,51 +3354,6 @@
       if(mins >= fm && mins < tm){ el.classList.add("now"); }
       else if(mins >= tm){ el.classList.add("done"); }
     }
-  })();
-
-  /* ---------- 8-3) 서류 바로 보기(대시보드 안 미리보기 모달) ---------- */
-  (function(){
-    var modal = document.getElementById("pvModal");
-    var frame = document.getElementById("pvFrame");
-    var titleEl = document.getElementById("pvTitle");
-    var newLink = document.getElementById("pvNew");
-    var closeBtn = document.getElementById("pvClose");
-    if(!modal || !frame){ return; }
-
-    function fileId(href){
-      var m = String(href || "").match(/\/d\/([A-Za-z0-9_-]{20,})/);
-      return m ? m[1] : "";
-    }
-    function open(id, label, href){
-      frame.src = "https://drive.google.com/file/d/" + id + "/preview";
-      titleEl.textContent = label || "서류 바로 보기";
-      newLink.href = href || ("https://drive.google.com/file/d/" + id + "/view?usp=drivesdk");
-      modal.hidden = false;
-      modal.classList.add("on");
-      document.body.classList.add("pv-lock");
-      closeBtn.focus({preventScroll:true});
-    }
-    function close(){
-      modal.classList.remove("on");
-      modal.hidden = true;
-      document.body.classList.remove("pv-lock");
-      frame.src = "about:blank";
-    }
-    window.pvOpen = function(id, label, href){ open(id, label, href); };
-
-    document.addEventListener("click", function(e){
-      var a = e.target.closest ? e.target.closest("a[data-preview], a.dbtn.view") : null;
-      if(!a){ return; }
-      var href = a.getAttribute("href") || "";
-      var id = a.getAttribute("data-preview") || fileId(href);
-      if(!id){ return; }
-      e.preventDefault();
-      var label = (a.getAttribute("data-label") || a.textContent || "").replace(/\s+/g, " ").trim();
-      open(id, label, href);
-    });
-    closeBtn.addEventListener("click", close);
-    modal.addEventListener("click", function(e){ if(e.target === modal){ close(); } });
-    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("on")){ close(); } });
   })();
 
   /* ---------- 9) 시작 ---------- */
