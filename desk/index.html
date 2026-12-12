@@ -714,6 +714,97 @@
     .card,.hero,.metric{box-shadow:none;}
   }
 
+  /* ---------- 서류 바로 보기 (대시보드 안 미리보기) ---------- */
+  body.pv-lock{overflow:hidden;}
+  .pv-modal{
+    position:fixed;inset:0;z-index:400;display:none;
+    background:rgba(10,22,36,.66);padding:10px;
+  }
+  .pv-modal.on{display:flex;align-items:center;justify-content:center;}
+  .pv-box{
+    width:min(940px,100%);height:min(90vh,940px);
+    background:#fff;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 26px 64px rgba(0,0,0,.38);
+  }
+  .pv-head{
+    display:flex;align-items:center;gap:9px;padding:10px 10px 10px 16px;
+    background:linear-gradient(135deg,#0F766E,#0B5F58);color:#fff;
+  }
+  .pv-head .pv-t{flex:1 1 auto;min-width:0;font-size:15px;font-weight:900;line-height:1.35;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pv-new,.pv-x{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    min-height:40px;padding:8px 12px;border-radius:11px;border:0;
+    font-size:13.5px;font-weight:900;color:#fff;background:rgba(255,255,255,.17);
+    white-space:nowrap;
+  }
+  @media (hover:hover){ .pv-new:hover,.pv-x:hover{background:rgba(255,255,255,.3);} }
+  .pv-x{background:#fff;color:#0B5F58;}
+  .pv-frame{flex:1 1 auto;width:100%;border:0;background:#F1F5F9;display:block;}
+  .pv-hint{
+    display:none;padding:9px 14px;font-size:13px;color:#7A5B12;background:#FFFBEB;
+    border-top:1px solid #FDE68A;line-height:1.5;
+  }
+  @media (max-width:560px){
+    .pv-modal{padding:0;}
+    .pv-box{width:100%;height:100%;border-radius:0;}
+    .pv-head{padding:8px 8px 8px 12px;}
+    .pv-head .pv-t{font-size:13.5px;}
+    .pv-new span.lbl{display:none;}
+    .pv-hint{display:block;}
+  }
+
+  /* ---------- 출국~입국 수순 (단계별) ---------- */
+  .seq{
+    border:2px solid #E7D3AC;
+    background:linear-gradient(180deg,#FFFCF4 0%,#FFFFFF 42%);
+    box-shadow:0 12px 30px rgba(138,90,18,.12);
+  }
+  .seq .card-h h2{color:#8A5A12;}
+  .seq .card-h .cnt{background:#FBEED3;border-color:#F0DCB8;color:#8A5A12;}
+  .seq-list{list-style:none;display:grid;gap:11px;margin:0;padding:0;}
+  .seq-item{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#fff;border:1px solid var(--line);border-left:5px solid #D8B26A;
+    border-radius:16px;padding:13px 14px 14px;transition:.16s;
+  }
+  .seq-item.now{background:#FFF9EC;border-color:#F0CB94;border-left-color:#C2410C;box-shadow:0 0 0 3px rgba(194,65,12,.08);}
+  .seq-item.done{background:#F7FBF8;border-left-color:#15A34A;}
+  .sq-no{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:900;color:#fff;line-height:1;
+    background:linear-gradient(135deg,#B45309,#D97706);font-variant-numeric:tabular-nums;
+  }
+  .seq-item.now .sq-no{background:linear-gradient(135deg,#B91C1C,#DC2626);box-shadow:0 4px 10px rgba(185,28,28,.28);}
+  .seq-item.done .sq-no{background:linear-gradient(135deg,#0F766E,#15A34A);}
+  .sq-body{flex:1 1 auto;min-width:0;}
+  .sq-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .sq-time{
+    font-size:13px;font-weight:900;color:#8A5A12;background:#FBEED3;
+    border:1px solid #F0DCB8;border-radius:999px;padding:2px 10px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .seq-item.now .sq-time{color:#B91C1C;background:#FEE4E2;border-color:#FDA29B;}
+  .seq-item.done .sq-time{color:#0F766E;background:#E6FFFA;border-color:#8FD3C7;}
+  .sq-t{font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:-.015em;line-height:1.35;word-break:keep-all;}
+  .sq-n{margin:6px 0 0;font-size:13.5px;color:var(--sub);line-height:1.56;word-break:keep-all;}
+  .sq-n b{color:#0B5F58;font-weight:900;}
+  .sq-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+  .sq-btns .dbtn{flex:1 1 42%;min-width:150px;white-space:normal;line-height:1.25;border-radius:13px;padding:6px 10px;font-size:15px;}
+  .sq-btns .dbtn.wide{flex:1 1 100%;min-width:0;}
+  .sq-btns .dbtn.ghost{background:#fff;color:var(--navy);border:2px solid #DCE6F2;box-shadow:none;}
+  @media (hover:hover){ .sq-btns .dbtn.ghost:hover{background:#F4F8FD;border-color:#BFD4EC;} }
+  .seq-foot{
+    margin-top:13px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;
+    padding:10px 13px;font-size:13px;color:#7A5B12;line-height:1.6;
+  }
+  @media (max-width:520px){
+    .sq-t{font-size:15.5px;}
+    .sq-btns .dbtn{flex:1 1 100%;min-width:0;}
+    .seq-item{padding:12px 12px 13px;gap:10px;}
+  }
+
   /* ---------- 다낭 출국 출력 서류함 ---------- */
   .docshub{
     border:2px solid var(--teal-line);
@@ -755,6 +846,9 @@
   .dbtn.view{background:linear-gradient(135deg,#0F766E,#059669);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.25);}
   .dbtn.print{background:#fff;color:#0B5F58;border:2px solid var(--teal-line);}
   @media (hover:hover){ .dbtn.print:hover{background:var(--teal-soft);border-color:#8FD3C7;} }
+  .dbtn.ghost{background:#fff;color:#0B5F58;border:2px solid #BFDBFE;}
+  .dbtn.wide{grid-column:1 / -1;}
+  @media (hover:hover){ .dbtn.ghost:hover{background:#EFF6FF;border-color:#93B4F8;} }
   @media (max-width:420px){ .dbtn{font-size:15px;min-height:52px;gap:4px;} .dbtn span{font-size:16px;} }
   .doc-foot{
     margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;
@@ -862,6 +956,70 @@
         <section class="view on" id="view-today" aria-label="홈 · 오늘 브리핑">
           <div class="legacy">
 
+            <!-- ===== 출국~입국 수순 (12/12 토) ===== -->
+            <section class="card seq" aria-label="출국에서 입국까지 수순">
+              <div class="card-h">
+                <span class="ico" aria-hidden="true">🧳</span>
+                <h2>출국~입국 수순 · 12/12(토)</h2>
+                <span class="cnt">5단계</span>
+              </div>
+              <p class="card-sub">지금 대구공항입니다. <b>1단계부터 차례대로</b> 누르면서 진행하세요. 버튼을 누르면 <b>대시보드 안에서 서류가 바로 열립니다</b>(↗ 새 창으로도 열 수 있음). 위탁 카운터 마감 <b>18:05</b> · 탑승 <b>18:25</b> · 출발 <b>18:55</b>.</p>
+              <ol class="seq-list">
+                <li class="seq-item" data-from="16:55" data-to="17:15">
+                  <span class="sq-no" aria-hidden="true">1</span>
+                  <div class="sq-body">
+                    <div class="sq-h"><span class="sq-time">16:55~</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
+                    <p class="sq-n">여권과 <b>모바일 탑승권</b>을 보여 주고 위탁 15kg을 맡깁니다. <b>고프로·보조배터리는 백팩 기내 휴대</b>(위탁 불가).</p>
+                    <div class="sq-btns">
+                      <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> TW029 모바일 탑승권 바로 보기 (14D)</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="seq-item" data-from="17:15" data-to="18:20">
+                  <span class="sq-no" aria-hidden="true">2</span>
+                  <div class="sq-body">
+                    <div class="sq-h"><span class="sq-time">17:15~</span><span class="sq-t">수하물 검사 → 2층 국제선 출국장 · 보안검색</span></div>
+                    <p class="sq-n">접수한 짐 검사가 <b>5분쯤</b>이면 끝납니다. 그 뒤 2층으로 올라가 <b>보안검색</b> — 노트북·태블릿은 꺼내고, <b>액체류 100ml</b> 규정만 확인하면 됩니다.</p>
+                  </div>
+                </li>
+                <li class="seq-item" data-from="18:20" data-to="18:55">
+                  <span class="sq-no" aria-hidden="true">3</span>
+                  <div class="sq-body">
+                    <div class="sq-h"><span class="sq-time">18:25 탑승</span><span class="sq-t">1번 게이트 — 좌석 14D (ZONE B)</span></div>
+                    <p class="sq-n">출발 <b>18:55</b> · 게이트는 <b>1번</b>입니다. 탑승구에서 여권과 탑승권(폰 화면)을 보여 주세요.</p>
+                    <div class="sq-btns">
+                      <a class="dbtn view" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 탑승권 바로 보기 (14D)</a>
+                      <a class="dbtn ghost" href="https://www.twayair.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span> 티웨이 웹체크인 확인</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="seq-item" data-from="22:00" data-to="22:20">
+                  <span class="sq-no" aria-hidden="true">4</span>
+                  <div class="sq-body">
+                    <div class="sq-h"><span class="sq-time">22:00</span><span class="sq-t">다낭 T2 도착 — 입국심사</span></div>
+                    <p class="sq-n">여권 + <b>PAI QR</b>을 함께 제시하고, 출국 증빙으로 <b>귀국편 VJ926</b>을 보여 주면 됩니다. 숙소는 <b>예약 1400831361008526 · PIN 5374</b>.</p>
+                    <div class="sq-btns">
+                      <a class="dbtn view" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📄</span> PAI 확인증 바로 보기</a>
+                      <a class="dbtn view" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✈️</span> 귀국편 VJ926 바로 보기</a>
+                      <a class="dbtn ghost wide" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏨</span> 예약확정서 바로 보기 (PIN 5374)</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="seq-item" data-from="22:20" data-to="23:40">
+                  <span class="sq-no" aria-hidden="true">5</span>
+                  <div class="sq-body">
+                    <div class="sq-h"><span class="sq-time">22:20~</span><span class="sq-t">짐 찾기 → 비나폰 유심 교체 → 그랩으로 호텔</span></div>
+                    <p class="sq-n">수하물 찾는 곳에서 짐을 찾고, 도착홀에서 <b>비나폰 5일 유심</b>(12-07 구매 9,900원)으로 교체 뒤 <b>0365 보조폰 핫스팟</b>. 그랩 <b>15~20분</b> → 147 Đ. Trần Hưng Đạo, Sơn Trà.</p>
+                    <div class="sq-btns">
+                      <a class="dbtn ghost wide" href="https://drive.google.com/file/d/1HhwVoxrPIX36reIxTJflq7kuifsGZ0ec/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏨</span> 호텔 영문 바우처 바로 보기</a>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+              <p class="seq-foot">🕒 <b>수속 마감 18:05</b> — 늦으면 탑승이 어렵습니다. 여권·탑승권(폰)은 손에 들고 다니세요. 호텔 직통 <b>+84-236-3961666</b>.</p>
+            </section>
+
+
             <section class="motto" aria-label="대표 모토">
               <div class="eyebrow">MY MOTTO</div>
               <blockquote id="heroQuote"><span class="qm">“</span>AI를 쓰는 법이 아니라, AI와 일을 나누는 법<span class="qm">”</span></blockquote>
@@ -898,9 +1056,22 @@
               </div>
               <p class="card-sub">공항·호텔에서 폰으로 바로 보여 주거나 PC에서 인쇄하세요. <b>필수 3종은 1부씩 출력</b>해 두면 됩니다.</p>
               <ul class="doc-list">
-                <li class="doc-item req">
+                <li class="doc-item opt">
                   <div class="di-top">
                     <span class="di-no" aria-hidden="true">①</span>
+                    <span class="di-name">출국편 TW029 예약확인서 · 모바일 탑승권</span>
+                    <span class="di-badge b-opt">모바일 체크인 완료 · 탑승권 저장</span>
+                  </div>
+                  <p class="di-tip"><b>12-12 10:04 모바일 체크인 완료</b> — 좌석 14D 복도석(ZONE B) · 탑승구 1번 · 탑승시각 18:25(출발 18:55) · 위탁수하물 카운터 18:05 마감. 대구공항은 <b>모바일 탑승권</b>으로 수속하니 <a href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">탑승권 캡처</a>를 폰에 저장해 두세요. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 탑승권 바로 보기 (14D)</a>
+                    <a class="dbtn ghost" href="https://www.twayair.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span> 티웨이 웹체크인 확인</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 예약확인서 인쇄</a>
+                  </div>
+                </li>
+              <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">②</span>
                     <span class="di-name">베트남 사전입국신고(PAI) 확인증</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -912,7 +1083,7 @@
                 </li>
                 <li class="doc-item req">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">②</span>
+                    <span class="di-no" aria-hidden="true">③</span>
                     <span class="di-name">귀국 항공권 VJ926 e티켓</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -924,7 +1095,7 @@
                 </li>
                 <li class="doc-item req">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">③</span>
+                    <span class="di-no" aria-hidden="true">④</span>
                     <span class="di-name">DB 여행자보험 가입증명서</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -936,7 +1107,7 @@
                 </li>
                 <li class="doc-item opt">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">④</span>
+                    <span class="di-no" aria-hidden="true">⑤</span>
                     <span class="di-name">스타 시티 리버사이드 호텔 바우처</span>
                     <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
                   </div>
@@ -946,19 +1117,7 @@
                     <a class="dbtn print" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
                   </div>
                 </li>
-                <li class="doc-item opt">
-                  <div class="di-top">
-                    <span class="di-no" aria-hidden="true">⑤</span>
-                    <span class="di-name">출국편 TW029 예약확인서 · 모바일 탑승권</span>
-                    <span class="di-badge b-opt">모바일 체크인 완료 · 탑승권 저장</span>
-                  </div>
-                  <p class="di-tip"><b>12-12 10:04 모바일 체크인 완료</b> — 좌석 14D 복도석(ZONE B) · 탑승구 1번 · 탑승시각 18:25(출발 18:55) · 위탁수하물 카운터 18:05 마감. 대구공항은 <b>모바일 탑승권</b>으로 수속하니 <a href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">탑승권 캡처</a>를 폰에 저장해 두세요. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
-                  <div class="di-btns">
-                    <a class="dbtn view" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
-                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
-                  </div>
-                </li>
-              </ul>
+                </ul>
               <p class="doc-foot">📎 <b>여권 사본 1부</b>도 함께 출력해 여권과 따로 보관하세요.</p>
               <button type="button" class="doc-nav-btn" data-nav="danang">✈️ 다낭 탭에서 서류함 전체 보기 (출력 팁·번호) →</button>
             </section>
@@ -1410,6 +1569,69 @@
             </div>
           </div>
 
+          <!-- ===== 출국~입국 수순 (12/12 토) ===== -->
+          <section class="card seq" aria-label="출국에서 입국까지 수순">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🧳</span>
+              <h2>출국~입국 수순 · 12/12(토)</h2>
+              <span class="cnt">5단계</span>
+            </div>
+            <p class="card-sub">지금 대구공항입니다. <b>1단계부터 차례대로</b> 누르면서 진행하세요. 버튼을 누르면 <b>대시보드 안에서 서류가 바로 열립니다</b>(↗ 새 창으로도 열 수 있음). 위탁 카운터 마감 <b>18:05</b> · 탑승 <b>18:25</b> · 출발 <b>18:55</b>.</p>
+            <ol class="seq-list">
+              <li class="seq-item" data-from="16:55" data-to="17:15">
+                <span class="sq-no" aria-hidden="true">1</span>
+                <div class="sq-body">
+                  <div class="sq-h"><span class="sq-time">16:55~</span><span class="sq-t">수하물 위탁 — 1층 15~20번 카운터</span></div>
+                  <p class="sq-n">여권과 <b>모바일 탑승권</b>을 보여 주고 위탁 15kg을 맡깁니다. <b>고프로·보조배터리는 백팩 기내 휴대</b>(위탁 불가).</p>
+                  <div class="sq-btns">
+                    <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> TW029 모바일 탑승권 바로 보기 (14D)</a>
+                  </div>
+                </div>
+              </li>
+              <li class="seq-item" data-from="17:15" data-to="18:20">
+                <span class="sq-no" aria-hidden="true">2</span>
+                <div class="sq-body">
+                  <div class="sq-h"><span class="sq-time">17:15~</span><span class="sq-t">수하물 검사 → 2층 국제선 출국장 · 보안검색</span></div>
+                  <p class="sq-n">접수한 짐 검사가 <b>5분쯤</b>이면 끝납니다. 그 뒤 2층으로 올라가 <b>보안검색</b> — 노트북·태블릿은 꺼내고, <b>액체류 100ml</b> 규정만 확인하면 됩니다.</p>
+                </div>
+              </li>
+              <li class="seq-item" data-from="18:20" data-to="18:55">
+                <span class="sq-no" aria-hidden="true">3</span>
+                <div class="sq-body">
+                  <div class="sq-h"><span class="sq-time">18:25 탑승</span><span class="sq-t">1번 게이트 — 좌석 14D (ZONE B)</span></div>
+                  <p class="sq-n">출발 <b>18:55</b> · 게이트는 <b>1번</b>입니다. 탑승구에서 여권과 탑승권(폰 화면)을 보여 주세요.</p>
+                  <div class="sq-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 탑승권 바로 보기 (14D)</a>
+                    <a class="dbtn ghost" href="https://www.twayair.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span> 티웨이 웹체크인 확인</a>
+                  </div>
+                </div>
+              </li>
+              <li class="seq-item" data-from="22:00" data-to="22:20">
+                <span class="sq-no" aria-hidden="true">4</span>
+                <div class="sq-body">
+                  <div class="sq-h"><span class="sq-time">22:00</span><span class="sq-t">다낭 T2 도착 — 입국심사</span></div>
+                  <p class="sq-n">여권 + <b>PAI QR</b>을 함께 제시하고, 출국 증빙으로 <b>귀국편 VJ926</b>을 보여 주면 됩니다. 숙소는 <b>예약 1400831361008526 · PIN 5374</b>.</p>
+                  <div class="sq-btns">
+                    <a class="dbtn view" href="https://drive.google.com/file/d/12SKr759XwNVADXrm1Cfud6doIyG4nf6n/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📄</span> PAI 확인증 바로 보기</a>
+                    <a class="dbtn view" href="https://drive.google.com/file/d/1S162bzKBkfjs3dSGeJm2IJBAFCGDOkh-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✈️</span> 귀국편 VJ926 바로 보기</a>
+                    <a class="dbtn ghost wide" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏨</span> 예약확정서 바로 보기 (PIN 5374)</a>
+                  </div>
+                </div>
+              </li>
+              <li class="seq-item" data-from="22:20" data-to="23:40">
+                <span class="sq-no" aria-hidden="true">5</span>
+                <div class="sq-body">
+                  <div class="sq-h"><span class="sq-time">22:20~</span><span class="sq-t">짐 찾기 → 비나폰 유심 교체 → 그랩으로 호텔</span></div>
+                  <p class="sq-n">수하물 찾는 곳에서 짐을 찾고, 도착홀에서 <b>비나폰 5일 유심</b>(12-07 구매 9,900원)으로 교체 뒤 <b>0365 보조폰 핫스팟</b>. 그랩 <b>15~20분</b> → 147 Đ. Trần Hưng Đạo, Sơn Trà.</p>
+                  <div class="sq-btns">
+                    <a class="dbtn ghost wide" href="https://drive.google.com/file/d/1HhwVoxrPIX36reIxTJflq7kuifsGZ0ec/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏨</span> 호텔 영문 바우처 바로 보기</a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="seq-foot">🕒 <b>수속 마감 18:05</b> — 늦으면 탑승이 어렵습니다. 여권·탑승권(폰)은 손에 들고 다니세요. 호텔 직통 <b>+84-236-3961666</b>.</p>
+          </section>
+
           <section class="card docshub" id="danangDocs" aria-label="다낭 출국 출력 서류함">
             <div class="card-h">
               <span class="ico" aria-hidden="true">🖨️</span>
@@ -1418,13 +1640,26 @@
             </div>
             <p class="card-sub">출국 전에 <b>출력할 것과 폰에만 담아 둘 것</b>을 나눠 두었습니다. 각 서류에 <b>📱 바로 보기</b>(폰에서 즉시 제시)와 <b>🖨️ 인쇄 열기</b>(PC에서 Ctrl+P) 두 버튼이 있습니다.</p>
             <div class="doc-legend">
-              <span class="lg-req">필수 출력 1부 — ①②③</span>
-              <span class="lg-opt">선택/모바일 저장 — ④⑤</span>
+              <span class="lg-req">필수 출력 1부 — ②③④</span>
+              <span class="lg-opt">선택·모바일 저장 — ①⑤ (① 탑승권 먼저)</span>
             </div>
             <ul class="doc-list">
-                <li class="doc-item req">
+                <li class="doc-item opt">
                   <div class="di-top">
                     <span class="di-no" aria-hidden="true">①</span>
+                    <span class="di-name">출국편 TW029 예약확인서 · 모바일 탑승권</span>
+                    <span class="di-badge b-opt">모바일 체크인 완료 · 탑승권 저장</span>
+                  </div>
+                  <p class="di-tip"><b>12-12 10:04 모바일 체크인 완료</b> — 좌석 14D 복도석(ZONE B) · 탑승구 1번 · 탑승시각 18:25(출발 18:55) · 위탁수하물 카운터 18:05 마감. 대구공항은 <b>모바일 탑승권</b>으로 수속하니 <a href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">탑승권 캡처</a>를 폰에 저장해 두세요. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
+                  <div class="di-btns">
+                    <a class="dbtn view wide" href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 탑승권 바로 보기 (14D)</a>
+                    <a class="dbtn ghost" href="https://www.twayair.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span> 티웨이 웹체크인 확인</a>
+                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 예약확인서 인쇄</a>
+                  </div>
+                </li>
+            <li class="doc-item req">
+                  <div class="di-top">
+                    <span class="di-no" aria-hidden="true">②</span>
                     <span class="di-name">베트남 사전입국신고(PAI) 확인증</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -1436,7 +1671,7 @@
                 </li>
                 <li class="doc-item req">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">②</span>
+                    <span class="di-no" aria-hidden="true">③</span>
                     <span class="di-name">귀국 항공권 VJ926 e티켓</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -1448,7 +1683,7 @@
                 </li>
                 <li class="doc-item req">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">③</span>
+                    <span class="di-no" aria-hidden="true">④</span>
                     <span class="di-name">DB 여행자보험 가입증명서</span>
                     <span class="di-badge b-req">필수 출력 1부</span>
                   </div>
@@ -1460,7 +1695,7 @@
                 </li>
                 <li class="doc-item opt">
                   <div class="di-top">
-                    <span class="di-no" aria-hidden="true">④</span>
+                    <span class="di-no" aria-hidden="true">⑤</span>
                     <span class="di-name">스타 시티 리버사이드 호텔 바우처</span>
                     <span class="di-badge b-opt">선택 · 모바일 저장 가능</span>
                   </div>
@@ -1470,19 +1705,7 @@
                     <a class="dbtn print" href="https://drive.google.com/file/d/1spp6k5K-BjOzA0EPG_Uha3sQjbjfkHIN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
                   </div>
                 </li>
-                <li class="doc-item opt">
-                  <div class="di-top">
-                    <span class="di-no" aria-hidden="true">⑤</span>
-                    <span class="di-name">출국편 TW029 예약확인서 · 모바일 탑승권</span>
-                    <span class="di-badge b-opt">모바일 체크인 완료 · 탑승권 저장</span>
-                  </div>
-                  <p class="di-tip"><b>12-12 10:04 모바일 체크인 완료</b> — 좌석 14D 복도석(ZONE B) · 탑승구 1번 · 탑승시각 18:25(출발 18:55) · 위탁수하물 카운터 18:05 마감. 대구공항은 <b>모바일 탑승권</b>으로 수속하니 <a href="https://drive.google.com/file/d/1ZUFg1est6Z0XU4SRCIkTRxvok99_WJr6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">탑승권 캡처</a>를 폰에 저장해 두세요. PNR BQ8FDR · 12/12 18:55 대구 → 22:00 다낭 T2.</p>
-                  <div class="di-btns">
-                    <a class="dbtn view" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/preview?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📱</span> 바로 보기</a>
-                    <a class="dbtn print" href="https://drive.google.com/file/d/1OAtnptwMTXmLNZJ6cspfVlXHho-dXtJL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🖨️</span> 인쇄 열기</a>
-                  </div>
-                </li>
-            </ul>
+                </ul>
             <p class="doc-foot">📎 <b>여권 사본 1부</b>도 함께 출력해 여권과 <b>따로</b> 보관하세요 — 분실·도난 때 신분 확인용입니다.</p>
             <p class="doc-foot">🖥️ PC 인쇄 — <b>🖨️ 인쇄 열기</b> → 드라이브 미리보기에서 <b>Ctrl+P</b>.　📱 폰 제시 — <b>📱 바로 보기</b> → 화면 그대로 직원에게 보여 주세요.</p>
           </section>
@@ -2324,6 +2547,20 @@
   </div>
 </div>
 
+  <!-- ===== 서류 바로 보기 모달 ===== -->
+  <div class="pv-modal" id="pvModal" role="dialog" aria-modal="true" aria-label="서류 바로 보기" hidden>
+    <div class="pv-box">
+      <div class="pv-head">
+        <span aria-hidden="true">📄</span>
+        <span class="pv-t" id="pvTitle">서류 바로 보기</span>
+        <a class="pv-new" id="pvNew" href="#" target="_blank" rel="noopener noreferrer" aria-label="새 창에서 열기"><span aria-hidden="true">↗</span><span class="lbl">새 창</span></a>
+        <button type="button" class="pv-x" id="pvClose" aria-label="미리보기 닫기"><span aria-hidden="true">✕</span><span class="lbl">닫기</span></button>
+      </div>
+      <iframe class="pv-frame" id="pvFrame" title="서류 미리보기" allow="autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="pv-hint">🔎 작게 보이면 두 손가락으로 확대하거나 오른쪽 위 <b>↗ 새 창</b>으로 열어 주세요.</div>
+    </div>
+  </div>
+
 <script>
 (function(){
   "use strict";
@@ -3011,6 +3248,68 @@
     if(tdt){ tdt.textContent = (d.getMonth()+1) + "월 " + d.getDate() + "일(" + WD[d.getDay()] + ")"; }
   }
   tick(); setInterval(tick, 20000);
+
+  /* ---------- 8-2) 출국~입국 수순 진행 표시(12/12 당일) ---------- */
+  (function(){
+    var d = new Date();
+    if(d.getFullYear() !== 2026 || d.getMonth() !== 11 || d.getDate() !== 12){ return; }
+    var mins = d.getHours() * 60 + d.getMinutes();
+    var items = document.querySelectorAll(".seq-item[data-from]");
+    for(var i = 0; i < items.length; i++){
+      var el = items[i];
+      var f = el.getAttribute("data-from").split(":"), t = el.getAttribute("data-to").split(":");
+      var fm = parseInt(f[0],10) * 60 + parseInt(f[1],10);
+      var tm = parseInt(t[0],10) * 60 + parseInt(t[1],10);
+      el.classList.remove("now","done");
+      if(mins >= fm && mins < tm){ el.classList.add("now"); }
+      else if(mins >= tm){ el.classList.add("done"); }
+    }
+  })();
+
+  /* ---------- 8-3) 서류 바로 보기(대시보드 안 미리보기 모달) ---------- */
+  (function(){
+    var modal = document.getElementById("pvModal");
+    var frame = document.getElementById("pvFrame");
+    var titleEl = document.getElementById("pvTitle");
+    var newLink = document.getElementById("pvNew");
+    var closeBtn = document.getElementById("pvClose");
+    if(!modal || !frame){ return; }
+
+    function fileId(href){
+      var m = String(href || "").match(/\/d\/([A-Za-z0-9_-]{20,})/);
+      return m ? m[1] : "";
+    }
+    function open(id, label, href){
+      frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+      titleEl.textContent = label || "서류 바로 보기";
+      newLink.href = href || ("https://drive.google.com/file/d/" + id + "/view?usp=drivesdk");
+      modal.hidden = false;
+      modal.classList.add("on");
+      document.body.classList.add("pv-lock");
+      closeBtn.focus({preventScroll:true});
+    }
+    function close(){
+      modal.classList.remove("on");
+      modal.hidden = true;
+      document.body.classList.remove("pv-lock");
+      frame.src = "about:blank";
+    }
+    window.pvOpen = function(id, label, href){ open(id, label, href); };
+
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a[data-preview], a.dbtn.view") : null;
+      if(!a){ return; }
+      var href = a.getAttribute("href") || "";
+      var id = a.getAttribute("data-preview") || fileId(href);
+      if(!id){ return; }
+      e.preventDefault();
+      var label = (a.getAttribute("data-label") || a.textContent || "").replace(/\s+/g, " ").trim();
+      open(id, label, href);
+    });
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function(e){ if(e.target === modal){ close(); } });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("on")){ close(); } });
+  })();
 
   /* ---------- 9) 시작 ---------- */
   if(remembered()){ unlock(); }
