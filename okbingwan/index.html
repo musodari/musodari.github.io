@@ -235,6 +235,31 @@
   .note{font-size:13px;color:var(--muted);line-height:1.65;padding:0 4px;word-break:keep-all;}
   .note b{color:var(--sub);}
 
+  /* ---------- 12월 잠정안 배너 (최상단) ---------- */
+  .pend{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#FFFDF6 0%,#FDF6E7 100%);
+    border:2px solid #E5C078;border-radius:20px;
+    box-shadow:0 2px 4px rgba(169,123,60,.06),0 12px 28px rgba(169,123,60,.10);
+    padding:24px 26px 20px;
+  }
+  .pend-h{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+  .pend-ico{font-size:22px;line-height:1.2;}
+  .pend-eyebrow{font-size:12.8px;font-weight:900;color:#8A5B18;letter-spacing:.01em;line-height:1.5;}
+  .pend-title{font-size:22px;font-weight:900;color:#5C3B08;letter-spacing:-0.02em;line-height:1.35;margin-top:3px;}
+  .pend-badge{margin-left:auto;font-size:12.5px;font-weight:900;color:#8A5B18;background:#FBE7BE;border:1px solid #E5C078;border-radius:999px;padding:5px 12px;white-space:nowrap;}
+  .pend-sub{margin-top:9px;font-size:14px;color:#7A5A2A;font-weight:700;line-height:1.55;word-break:keep-all;}
+  .pend-grid{display:grid;gap:12px;margin-top:15px;}
+  .pend-box{background:#fff;border:1px solid #EDDBB8;border-radius:14px;padding:14px 16px;}
+  .pend-lab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.2px;font-weight:900;color:#5C3B08;}
+  .pend-lab + .pend-lab{margin-top:12px;}
+  .pend-num{font-size:12px;font-weight:800;color:#8A5B18;background:#FDF3DE;border:1px solid #E8D2A6;border-radius:999px;padding:2px 9px;}
+  .pend-txt{margin-top:8px;font-size:15.5px;line-height:1.68;color:#1F2E3C;word-break:keep-all;}
+  .pend-txt + .pend-txt{margin-top:7px;}
+  .pend-copy{margin-left:auto;font-size:12.5px;font-weight:900;color:#8A5B18;border:1px solid #E5C078;background:#FFFCF4;border-radius:8px;padding:5px 11px;}
+  .pend-copy:active{background:#FBE7BE;}
+  .pend-foot{margin-top:14px;font-size:13px;color:#7A5A2A;font-weight:700;line-height:1.6;word-break:keep-all;}
+
   /* 사실 표 */
   .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .fact{border:1px solid var(--line-2);border-radius:13px;background:#FCFDFF;padding:12px 15px;}
@@ -372,6 +397,10 @@
     .hf{padding:6px 11px;font-size:12.5px;gap:5px;flex:0 0 auto;}
     .hero-when{margin-top:11px;padding-top:10px;font-size:13px;}
     .card{padding:18px 15px 16px;border-radius:16px;}
+    .pend{padding:18px 15px 16px;border-radius:16px;}
+    .pend-title{font-size:19px;}
+    .pend-txt{font-size:14.6px;}
+    .pend-eyebrow{font-size:12px;}
     .card-h h2{font-size:18.5px;}
     .card-sub{font-size:13px;margin:5px 0 13px;}
     .facts{grid-template-columns:minmax(0,1fr);gap:8px;}
@@ -486,13 +515,61 @@
 
       <div class="content">
 
+        <!-- ===== 0. 12월 잠정안 배너 (최상단 고정) ===== -->
+        <section class="pend" aria-label="12월 잠정안 3채널 반영 문구">
+          <div class="pend-h">
+            <span class="pend-ico" aria-hidden="true">🔖</span>
+            <div>
+              <div class="pend-eyebrow">12월 잠정안 · 3채널 반영 문구 — 확정 전 (12-15 코칭에서 최종 확정)</div>
+              <h2 class="pend-title">지금은 이 문구로 반영합니다</h2>
+            </div>
+            <span class="pend-badge">잠정</span>
+          </div>
+          <p class="pend-sub">확정되면 이 카드만 고쳐 쓰면 됩니다. (2026-12-14 정리 · 보고서 1쪽 맨 위 박스와 같은 문구)</p>
+
+          <div class="pend-grid">
+            <div class="pend-box">
+              <div class="pend-lab">① 네이버 스마트플레이스 — 상세설명 1안</div>
+              <p class="pend-txt">보고서 맨 위 <b>수정안 업데이트 중(ChatGPT 수정본)</b> 10문단이 최신 1안입니다. 대표키워드 5개·메뉴 12개·예약 상품명은 보고서 2-2의 복붙 2·3·5를 그대로 씁니다.</p>
+            </div>
+
+            <div class="pend-box">
+              <div class="pend-lab">② 구글 비즈니스 프로필 설명 <span class="pend-num">552자 / 750자 이내</span><button type="button" class="pend-copy" data-copy="cp-google">복사</button></div>
+              <div id="cp-google">
+                <p class="pend-txt">담양 죽녹원과 관방제림 사이에 위치한 떡갈비·대통밥 전문 한정식집, 옥빈관입니다. 2008년 문을 연 뒤 가족이 3대째 이어오며 국내산 한우 암소 떡갈비와 대나무통 대통밥을 선보이고 있습니다. 한우 떡갈비에는 산삼배양근을 고명으로 올리고, 한우·한돈 반반 대통 정식, 한돈 떡갈비 대통 정식, 보리굴비 정식과 다양한 남도 반상을 함께 차립니다.</p>
+                <p class="pend-txt">조원갑 대표(2023년 대한민국 한식조리명인 떡갈비 지정·신지식인)와 박인숙 명인(2025년 대한민국 전통음식 명인 지정) 부부가 함께 운영하며, 담양군 모범음식점(제2026-05호)과 안심식당으로 지정됐습니다. KBS 2TV 생생정보 2531회와 맛부심2에 소개됐습니다.</p>
+                <p class="pend-txt">약 100평, 130석 규모의 일반 홀과 프라이빗 룸을 갖춰 가족 외식, 부모님 식사, 단체 모임에 알맞습니다. 죽녹원에서 향교다리 도보 2~3분, 관방제림·담양읍 공영주차장 도보 1~2분 무료 주차(대형 관광버스 가능)를 이용할 수 있습니다. 매일 10:30~20:30 영업(라스트오더 20:00, 설날·추석 정상 영업)하며, 문의는 061-382-2584입니다.</p>
+              </div>
+            </div>
+
+            <div class="pend-box">
+              <div class="pend-lab">③ 카카오맵 — 한줄소개 <span class="pend-num">54자</span></div>
+              <p class="pend-txt">3대째 이어온 부부 명인의 담양 떡갈비·대통밥 전문 한정식집 옥빈관 (죽녹원·관방제림 도보 2분)</p>
+
+              <div class="pend-lab">카카오맵 — 태그 <span class="pend-num">7개 · 등록 상한 5개라 앞 5개 우선</span><button type="button" class="pend-copy" data-copy="cp-kakao-tag">복사</button></div>
+              <div id="cp-kakao-tag">
+                <p class="pend-txt">담양떡갈비, 대통밥, 죽녹원맛집, 관방제림맛집, 담양한정식, 단체모임, 무료주차</p>
+              </div>
+
+              <div class="pend-lab">카카오맵 — 매장 소개 <span class="pend-num">280자</span><button type="button" class="pend-copy" data-copy="cp-kakao-intro">복사</button></div>
+              <div id="cp-kakao-intro">
+                <p class="pend-txt">담양 죽녹원과 관방제림 사이, 2008년부터 3대째 이어온 떡갈비·대통밥 전문 한정식집 옥빈관입니다.</p>
+                <p class="pend-txt">한식조리명인 조원갑 대표와 전통음식명인 박인숙 부부가 국내산 한우 암소 떡갈비(산삼배양근 고명)와 대통밥, 남도 반상을 선보입니다.</p>
+                <p class="pend-txt">약 100평 130석 규모의 일반 홀과 프라이빗 룸을 갖춰 가족 외식·단체 모임에 좋으며, 도보 1~2분 거리 공영주차장 무료 주차(대형버스 가능)가 편리합니다.</p>
+                <p class="pend-txt">매일 10:30~20:30 영업 (마지막 주문 20:00) · 예약 및 단체 문의 061-382-2584</p>
+              </div>
+            </div>
+          </div>
+          <p class="pend-foot">※ 12/15(화) 한국 10:00(다낭 08:00) 온라인 코칭에서 조원갑 대표님 컨펌 후 이 카드의 '잠정'을 떼고 확정본으로 바꿉니다.</p>
+        </section>
+
         <!-- ===== 1. 종합 진단 요약 ===== -->
         <section class="view on" id="view-diag" aria-label="종합 진단 요약">
 
           <div class="hero">
             <div class="hero-eyebrow" id="heroDate">2026년 12월 2일 수요일</div>
             <h1 class="hero-title">3대째 이어온 담양의 맛을,<br><em>AI 검색이 알아보게</em> 만드는 첫 정리</h1>
-            <p class="hero-sub">담양 옥빈관 플레이스 AI 에이전트 · GEO 진단 요약입니다. <b>1차 브리핑(12-02) 완료 · 미팅 후속 확정 반영(12-03)</b> → 다음 <b>2차 실행 코칭 12-07(월) 20:00</b>에서 설명을 실제 반영으로 넘깁니다.</p>
+            <p class="hero-sub">담양 옥빈관 플레이스 AI 에이전트 · GEO 진단 요약입니다. <b>1차 브리핑(12-02) 완료 · 미팅 후속 확정 반영(12-03) · 2차 실행 코칭(12-07) 완료</b> → 다음 <b>12-15(화) 10:00 온라인 코칭</b>에서 1안을 최종 컨펌합니다.</p>
             <div class="hero-facts">
               <span class="hf">📍 담양읍 죽녹원로 97</span>
               <span class="hf wood">🏅 모범음식점 제2026-05호</span>
@@ -500,7 +577,7 @@
               <span class="hf">📞 061-382-2584</span>
             </div>
             <div class="hero-when">
-              <b>12-07(월) 20:00 – 22:00</b> 2차 실행 코칭 <span class="cb-d" id="dday">D-4</span>
+              <b>12-15(화) 한국 10:00 = 다낭 08:00</b> 온라인 코칭 · 1안 최종 컨펌 <span class="cb-d" id="dday">D-1</span>
             </div>
           </div>
 
@@ -694,8 +771,8 @@
               <p class="v-sub">대표님과 함께 보며 하나씩 눌러 두세요. 1차 때 항목 그대로 이어서 쓰시면 됩니다. 체크는 이 브라우저에만 저장됩니다.</p>
             </div>
             <div class="v-badge">
-              <span class="vb-time">12-07(월) 20:00 – 22:00</span>
-              <span class="cb-d" id="chkCount">0 / 8</span>
+              <span class="vb-time">12-15(화) 10:00 온라인 코칭</span>
+              <span class="cb-d" id="chkCount">0 / 10</span>
             </div>
           </div>
 
@@ -703,7 +780,7 @@
             <div class="chk" id="chkList"></div>
           </section>
 
-          <p class="note">체크 표시는 이 브라우저에만 남습니다. 오늘 정한 내용은 최샘(한지원 실장)이 정리해 다음 단계 자료로 만들어 드립니다.</p>
+          <p class="note"><b>12-14 확인</b> — 현장 체크리스트 6가지 기준으로는 완료 1(신규폰) · 거의 완료 1(3채널 전화·업종) · 진행 중 3(확정 문구·계정·현장 16항목) · 대기 1(대표님 홈페이지 목록)입니다. 체크 표시는 이 브라우저에만 남습니다.</p>
         </section>
 
         <!-- ===== 4. 자료실 ===== -->
@@ -898,16 +975,16 @@
 
   /* ---------- 3) 현장 확인 체크리스트 ---------- */
   var ITEMS = [
-    {id:"c1", t:"매장 입구·간판 사진 촬영", n:"대표 이미지로 쓸 후보를 미리 찍어 둡니다."},
-    {id:"c2", t:"메뉴판 최신본 확인", n:"가격 변동과 오타 4곳(함깨·행복한음식·즐기수·버물러진) 확인"},
-    {id:"c3", t:"룸 · 좌석 · 유아의자 확인", n:"지도에 빠져 있는 시설 정보를 사진과 함께 정리"},
-    {id:"c4", t:"주차 동선 확인", n:"대형 주차 가능 여부와 진입로를 직접 확인"},
-    {id:"c5", t:"3채널 전화번호 · 업종 통일", n:"대표번호 061-382-2584 기준으로 네이버·카카오·구글을 같은 번호·같은 업종으로"},
-    {id:"c6", t:"종료된 [맛지도-20%적립] 정리", n:"지금 운영하는 예약 상품으로 바꿀지 확인"},
-    {id:"c7", t:"소개글 보완 방향 확인", n:"3대째 전통 명가·모범음식점 제2026-05호·남도 반상 등 확정 문구 넣기"},
-    {id:"c8", t:"운영 계정 · 자료 전달 받기", n:"obg97 네이버 계정 명의 이전과 신규폰 010-5191-2584(피클) 정리"},
-    {id:"c9", t:"공식 홈페이지 준비 순서", n:"관리친구들 벤치마킹 · 도메인/호스팅 · 템플릿 8888 · okbinwan.github.io 철자 확인"},
-    {id:"c10", t:"명인·자격증 명칭 대조", n:"한식조리명인·대한민국 전통음식 명인·음식예술장인·외식경영관리사·신지식인 증서 원문과 비교"}
+    {id:"c1", t:"매장 입구·간판 사진 촬영", n:"대표 이미지로 쓸 후보를 미리 찍어 둡니다. (진행 중)"},
+    {id:"c2", t:"메뉴판 최신본 확인", n:"오타 3곳이 남았습니다 — 버무러진→버무린, 공기밥→공깃밥, 새우장 설명 끊김. (진행 중 · 12-07 재점검)"},
+    {id:"c3", t:"룸 · 좌석 · 유아의자 확인", n:"지도에 빠져 있는 시설 정보를 사진과 함께 정리. (진행 중 · 12-15 확인)"},
+    {id:"c4", t:"주차 동선 확인", n:"대형 주차 가능 여부와 진입로를 직접 확인. (진행 중)"},
+    {id:"c5", t:"3채널 전화번호 · 업종 통일", n:"거의 완료 — 카카오 061-382-2584·한정식, 구글 한정식집·7일 모두 10:30~20:30 반영(12-09 확인). 남은 것은 네이버 대표번호 병기입니다."},
+    {id:"c6", t:"종료된 [맛지도-20%적립] 정리", n:"완료 — 네이버 예약 상품명에서 문구가 사라진 것을 12-09 확인했습니다."},
+    {id:"c7", t:"소개글 보완 방향 확인", n:"진행 중 — 12월 잠정안(위 카드)으로 정리했고, 12-15 코칭에서 확정합니다."},
+    {id:"c8", t:"운영 계정 · 자료 전달 받기", n:"진행 중 — 신규폰 010-5191-2584(피클)는 완료, 새 스마트스토어용 네이버 계정 obg4u는 개설, obg97 명의 이전은 미확인입니다."},
+    {id:"c9", t:"공식 홈페이지 준비 순서", n:"대기 — 대표님이 벤치마킹 목록을 모아 오시면 관리친구들 벤치마킹 · 도메인/호스팅 · 템플릿 8888 순서로 착수합니다."},
+    {id:"c10", t:"명인·자격증 명칭 대조", n:"진행 중 — 한식조리명인·대한민국 전통음식 명인·음식예술장인·외식경영관리사·신지식인 증서 원문과 비교."}
   ];
   var CHK_KEY = "okb.checks.v1";
   var saved = {};
@@ -956,13 +1033,43 @@
 
   /* ---------- 5) 오늘까지 남은 날 ---------- */
   (function(){
-    var p = "2026-12-07".split("-");
+    var p = "2026-12-15".split("-");
     var target = new Date(+p[0], +p[1]-1, +p[2]);
     var now = new Date(); now.setHours(0,0,0,0);
     var n = Math.round((target - now) / 86400000);
     var el = document.getElementById("dday");
     el.textContent = n === 0 ? "오늘" : (n > 0 ? "D-" + n : "지남");
     if(n < 0){ el.classList.add("past"); }
+  })();
+
+  /* ---------- 5-1) 잠정안 복사 버튼 ---------- */
+  (function(){
+    var btns = document.querySelectorAll(".pend-copy");
+    function fallbackCopy(txt, done){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) { }
+      document.body.removeChild(ta);
+    }
+    for(var i=0;i<btns.length;i++){
+      (function(btn){
+        btn.addEventListener("click", function(){
+          var box = document.getElementById(btn.getAttribute("data-copy"));
+          if(!box){ return; }
+          var parts = [], ps = box.querySelectorAll(".pend-txt");
+          for(var j=0;j<ps.length;j++){ parts.push(ps[j].innerText.trim()); }
+          var txt = parts.join("\n");
+          var ok = function(){
+            btn.textContent = "복사됨 ✓";
+            setTimeout(function(){ btn.textContent = "복사"; }, 1600);
+          };
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(txt).then(ok, function(){ fallbackCopy(txt, ok); });
+          } else { fallbackCopy(txt, ok); }
+        });
+      })(btns[i]);
+    }
   })();
 
   /* ---------- 6) 시작 ---------- */
