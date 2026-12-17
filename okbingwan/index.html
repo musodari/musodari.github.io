@@ -334,6 +334,30 @@
   .chk-item input:checked ~ .chk-body .chk-t{text-decoration:line-through;color:#95A2B3;}
   .chk-item input:checked ~ .chk-body .chk-n{color:#AAB5C3;}
 
+  /* 3채널 현황 (12-17) */
+  .ch3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+  .chc{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#F8FAFC;}
+  .chc-h{font-size:13px;font-weight:900;color:var(--side);line-height:1.4;word-break:keep-all;}
+  .chc-b{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:800;color:#0F766E;background:#CCFBF1;border-radius:999px;padding:2px 7px;font-variant-numeric:tabular-nums;}
+  .chc-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chc-l a{font-size:12.5px;font-weight:800;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:5px 9px;text-decoration:none;}
+  .chc-l a.adm{color:#9A3412;background:#FFF7ED;border-color:#FDBA74;}
+  .chc-todo{margin:10px 0 9px;padding-left:16px;display:flex;flex-direction:column;gap:3px;}
+  .chc-todo li{font-size:12.8px;line-height:1.5;color:#78350F;word-break:keep-all;}
+  .chc .chk-item{padding:8px 10px;}
+  .chc .chk-t{font-size:13.5px;}
+  .st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+  .st2b{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#FCFDFF;}
+  .st2b.b1{border-color:#CBD5E1;background:#F8FAFC;}
+  .st2b.b2{border-color:#A7D8CF;background:#F4FBF9;}
+  .st2b .tag{display:inline-block;font-size:11.5px;font-weight:900;color:#475569;background:#E2E8F0;border-radius:999px;padding:2px 8px;}
+  .st2b.b2 .tag{color:#0F766E;background:#CCFBF1;}
+  .st2b .nm{font-size:15px;font-weight:800;color:var(--ink);margin-top:7px;line-height:1.4;word-break:keep-all;}
+  .st2b .sub{font-size:12.8px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:keep-all;}
+  .st2b ul{margin:9px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:4px;}
+  .st2b li{font-size:13px;line-height:1.5;color:#334155;word-break:keep-all;}
+  @media (max-width:900px){ .ch3{grid-template-columns:minmax(0,1fr);} .st2{grid-template-columns:minmax(0,1fr);} }
+
   /* 링크 */
   .c-links{display:flex;flex-direction:column;gap:10px;}
   .lnk{
@@ -482,7 +506,7 @@
       <nav class="side-nav">
         <button type="button" class="nav-item on" data-nav="home"><span class="ni" aria-hidden="true">🏠</span><span class="nl">홈 · 전체 보기</span></button>
         <button type="button" class="nav-item" data-nav="diag"><span class="ni" aria-hidden="true">📊</span><span class="nl">종합 진단 요약</span></button>
-        <button type="button" class="nav-item" data-nav="channel"><span class="ni" aria-hidden="true">🔍</span><span class="nl">3채널 불일치 점검</span></button>
+        <button type="button" class="nav-item" data-nav="channel"><span class="ni" aria-hidden="true">🔍</span><span class="nl">3채널 현황 점검</span></button>
         <button type="button" class="nav-item" data-nav="check"><span class="ni" aria-hidden="true">✅</span><span class="nl">현장 확인 체크리스트</span></button>
         <button type="button" class="nav-item" data-nav="files"><span class="ni" aria-hidden="true">📁</span><span class="nl">옥빈관 자료실</span></button>
       </nav>
@@ -525,7 +549,7 @@
             </div>
             <span class="pend-badge">잠정</span>
           </div>
-          <p class="pend-sub">확정되면 이 카드만 고쳐 쓰면 됩니다. (2026-12-14 정리 · 보고서 1쪽 맨 위 박스와 같은 문구)</p>
+          <p class="pend-sub">확정되면 이 카드만 고쳐 쓰면 됩니다. (2026-12-14 정리 · 보고서 1쪽 맨 위 박스와 같은 문구) <b>12-17 19:00 세 채널을 다시 열어 보니 아직 세 곳 모두 적용 전입니다.</b></p>
 
           <div class="pend-grid">
             <div class="pend-box">
@@ -637,7 +661,7 @@
               <li><span class="pn">2</span><span><b>공식 홈페이지가 없습니다.</b> 기존 obg97.modoo.at이 2025-06-26에 닫혀 지금은 링크 모음만 남아 있습니다. AI 검색이 믿고 인용할 공식 정보원이 비어 있는 상태입니다.</span></li>
               <li><span class="pn">3</span><span><b>소개글이 정보보다 키워드 나열에 가깝습니다.</b> 약 1,900자에 관광 키워드가 이어지고, 명인·모범음식점·룸·가격 같은 실제 강점이 빠져 있습니다.</span></li>
               <li><span class="pn">4</span><span><b>세부 정보가 어긋납니다.</b> 메뉴 오타 4곳, 11-30에 종료된 ‘맛지도 20% 적립’ 예약 문구, 룸·주차·유아의자 항목 누락이 확인됐습니다.</span></li>
-              <li><span class="pn">5</span><span><b>지도 3채널의 전화번호와 업종이 서로 다릅니다.</b> 같은 가게인데 AI와 고객에게 다른 가게처럼 보이는 가장 큰 원인입니다.</span></li>
+              <li><span class="pn">5</span><span><b>지도 3채널의 소개·메뉴가 서로 다릅니다.</b> 전화·업종은 맞췄고(12-17 확인), 남은 것은 소개글·설명·메뉴입니다.</span></li>
             </ul>
           </section>
 
@@ -672,15 +696,70 @@
           </div>
         </section>
 
-        <!-- ===== 2. 3채널 불일치 점검 ===== -->
-        <section class="view" id="view-channel" aria-label="3채널 불일치 점검">
+        <!-- ===== 2. 3채널 현황 점검 ===== -->
+        <section class="view" id="view-channel" aria-label="3채널 현황 점검 (2026-12-17 기준)">
           <div class="vhead">
             <div>
-              <div class="v-eyebrow">🔍 3채널 불일치 점검</div>
-              <h1 class="v-title">같은 가게, 세 가지 표기</h1>
-              <p class="v-sub">네이버 · 카카오 · 구글 지도에 등록된 정보를 나란히 놓고 비교했습니다.</p>
+              <div class="v-eyebrow">🔍 3채널 현황 점검 (2026-12-17 기준)</div>
+              <h1 class="v-title">같은 가게, 세 채널 지금 상태</h1>
+              <p class="v-sub">12-17 19:00(KST)에 네이버·카카오·구글 공개 화면을 직접 열어 확인했습니다. 전화·업종·영업시간은 맞았고, 소개글·설명·메뉴·링크가 남았습니다.</p>
+            </div>
+            <div class="v-badge">
+              <span class="vb-time">12-17 19:00 KST 재확인</span>
+              <span class="cb-d" id="chCount">0 / 3</span>
             </div>
           </div>
+
+          <section class="card" aria-label="채널 바로가기와 수정할 내용">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🔗</span>
+              <h2>채널 바로가기 · 수정할 내용</h2>
+            </div>
+            <p class="card-sub">공개는 손님이 보는 화면, 수정은 로그인해 고치는 관리 화면입니다. 끝낸 채널은 체크해 두세요 — 이 브라우저에 저장됩니다.</p>
+            <div class="ch3">
+              <div class="chc">
+                <div class="chc-h">네이버 스마트플레이스 <span class="chc-b">리뷰 6,671 · 4.78</span></div>
+                <div class="chc-l">
+                  <a href="https://map.naver.com/p/entry/place/13145594?placePath=%2Fhome" target="_blank" rel="noopener noreferrer">공개 ↗</a>
+                  <a class="adm" href="https://new.smartplace.naver.com/" target="_blank" rel="noopener noreferrer">수정 ↗</a>
+                </div>
+                <ul class="chc-todo">
+                  <li>대표번호 <b>061-382-2584</b> 병기 (지금은 0507만)</li>
+                  <li>상세 소개 <b>1안 4문단</b>으로 교체</li>
+                  <li>메뉴 오타 3곳 — 버무러진→버무린 · 공기밥→공깃밥 · 새우장 설명 끊김</li>
+                  <li>대표 메뉴에 <b>반반 대통 정식</b> 추가</li>
+                </ul>
+                <label class="chk-item" for="chN"><input type="checkbox" id="chN"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">네이버 수정 끝냄</span></span></label>
+              </div>
+              <div class="chc">
+                <div class="chc-h">카카오맵 <span class="chc-b">후기 211 · 4.4</span></div>
+                <div class="chc-l">
+                  <a href="https://place.map.kakao.com/8486851" target="_blank" rel="noopener noreferrer">공개 ↗</a>
+                  <a class="adm" href="https://business.kakao.com/" target="_blank" rel="noopener noreferrer">수정 ↗</a>
+                </div>
+                <ul class="chc-todo">
+                  <li>한줄소개 <b>54자 최종안</b>으로 교체</li>
+                  <li>태그 <b>8자 이내 5개까지</b> 입력</li>
+                  <li>매장 소개 <b>280자</b> 입력</li>
+                  <li>홈페이지 칸 링크 · 메뉴 28개 갱신(1년 이상 경과)</li>
+                </ul>
+                <label class="chk-item" for="chK"><input type="checkbox" id="chK"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">카카오 수정 끝냄</span></span></label>
+              </div>
+              <div class="chc">
+                <div class="chc-h">구글 지도 <span class="chc-b">리뷰 256 · 4.2</span></div>
+                <div class="chc-l">
+                  <a href="https://maps.google.com/?cid=15936568486486936058" target="_blank" rel="noopener noreferrer">공개 ↗</a>
+                  <a class="adm" href="https://business.google.com/" target="_blank" rel="noopener noreferrer">수정 ↗</a>
+                </div>
+                <ul class="chc-todo">
+                  <li>비즈니스 설명 <b>552자</b> 입력 (지금 없음)</li>
+                  <li>메뉴·웹사이트 정리 (지금 네이버 링크만)</li>
+                  <li>관리 계정 확인 — 시트에는 jwg258484@gmail.com</li>
+                </ul>
+                <label class="chk-item" for="chG"><input type="checkbox" id="chG"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">구글 수정 끝냄</span></span></label>
+              </div>
+            </div>
+          </section>
 
           <section class="card" aria-label="채널 비교표">
             <div class="card-h">
@@ -701,38 +780,50 @@
                 <tbody>
                   <tr>
                     <th scope="row">전화번호</th>
-                    <td class="num">0507-1424-2584</td>
-                    <td class="num">061-381-2583</td>
+                    <td class="num">0507-1424-2584<br><span class="diff">대표번호 병기 필요</span></td>
+                    <td class="num">061-382-2584</td>
                     <td class="num">061-382-2584</td>
                   </tr>
                   <tr>
                     <th scope="row">업종</th>
                     <td>한정식</td>
-                    <td>갈비</td>
-                    <td>한식당</td>
+                    <td>한정식</td>
+                    <td>한정식집</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">영업시간</th>
+                    <td class="num">10:30~20:30<br><span class="same">라스트오더 20:00</span></td>
+                    <td class="num">~20:30</td>
+                    <td class="num">7일 모두 10:30~20:30</td>
                   </tr>
                   <tr>
                     <th scope="row">리뷰</th>
-                    <td class="num">6,620건 · 4.77</td>
+                    <td class="num">6,671건 · 4.78</td>
                     <td class="num">211건 · 4.4</td>
-                    <td class="num">255건 · 4.2</td>
+                    <td class="num">256건 · 4.2</td>
                   </tr>
                   <tr>
-                    <th scope="row">예약 상품</th>
-                    <td><span class="diff">[맛지도-20%적립] 11-30 종료</span></td>
+                    <th scope="row">예약</th>
+                    <td>평일 2~50명<br>단체 10~70명</td>
                     <td><span class="same">해당 없음</span></td>
-                    <td><span class="same">해당 없음</span></td>
+                    <td><span class="same">예약 가능(설정만)</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">역할</th>
-                    <td>대표 채널 · 리뷰 자산</td>
-                    <td>지역 지도 노출</td>
-                    <td>AI · 외국인 검색</td>
+                    <th scope="row">소개글</th>
+                    <td><span class="diff">옛 1,900자 유지</span></td>
+                    <td>한줄 “대통밥과 육즙 가득 떡갈비 한상”</td>
+                    <td><span class="diff">설명 없음</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">홈페이지</th>
+                    <td>smartstore/obingan <span class="same">(① 개인)</span></td>
+                    <td><span class="diff">칸 비어 있음</span></td>
+                    <td>naver.me</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="note" style="margin-top:12px;">표의 전화번호·업종·리뷰는 2026-12-02 기준 각 지도에 표시된 값입니다. 대표번호는 <b>061-382-2584</b>로 확정(12-02) — 세 채널에 같은 번호로 반영합니다. <b>12-09 재확인</b>: 카카오 전화 061-382-2584·업종 한정식, 구글 업종 한정식집·영업시간 7일 모두 10:30~20:30 반영 완료.</p>
+            <p class="note" style="margin-top:12px;">표는 <b>2026-12-17 19:00(KST)</b>에 세 채널 공개 화면에서 직접 확인한 값입니다. 대표번호 <b>061-382-2584</b>는 카카오·구글에 반영됐고, 네이버는 안심번호 0507만 노출돼 <b>대표번호 병기</b>만 남았습니다. 네이버 예약 상품명의 ‘[맛지도-20%적립]’도 사라진 것을 확인했습니다.</p>
           </section>
 
           <div class="cols">
@@ -742,9 +833,9 @@
                 <h2>무엇이 문제인가</h2>
               </div>
               <ul class="plist">
-                <li><span class="pn">1</span><span><b>AI가 한 가게로 묶지 못합니다.</b> 번호와 업종이 다르면 검색 결과에서 서로 다른 가게로 나뉘어 소개됩니다.</span></li>
-                <li><span class="pn">2</span><span><b>전화가 채널마다 다른 곳으로 갑니다.</b> 지도에서 보고 건 고객이 다른 번호로 걸게 됩니다.</span></li>
-                <li><span class="pn">3</span><span><b>업종이 다르면 노출되는 검색어가 갈립니다.</b> 한정식·갈비·한식당은 각각 다른 손님을 부릅니다.</span></li>
+                <li><span class="pn">1</span><span><b>AI가 한 가게로 묶지 못합니다.</b> 소개글·설명이 채널마다 다르면 검색 결과에서 서로 다른 가게처럼 소개됩니다.</span></li>
+                <li><span class="pn">2</span><span><b>네이버는 아직 예약 번호만 보입니다.</b> 지도에서 본 손님이 매장 직통(061-382-2584)을 찾기 어렵습니다.</span></li>
+                <li><span class="pn">3</span><span><b>메뉴·링크가 오래됐습니다.</b> 카카오 메뉴는 1년 이상 그대로고, 구글·카카오 홈페이지 칸은 비었거나 네이버로 돌아갑니다.</span></li>
               </ul>
             </section>
 
@@ -754,12 +845,40 @@
                 <h2>확정된 것 · 남은 것</h2>
               </div>
               <ul class="plist wood">
-                <li><span class="pn">✓</span><span><b>대표 전화번호</b> — 061-382-2584로 확정. 네이버 안심번호와 카카오 번호를 이 번호로 맞춥니다.</span></li>
-                <li><span class="pn">✓</span><span><b>업종 표기</b> — 한정식으로 통일 완료(12-09 확인). 카카오 업종이 갈비에서 한정식으로 반영됐고, 구글도 한정식집입니다.</span></li>
-                <li><span class="pn">✓</span><span><b>종료된 예약 문구 정리</b> — 완료(12-09 확인). 네이버 예약 상품명에서 '[맛지도-20%적립]'이 사라졌습니다.</span></li>
+                <li><span class="pn">✓</span><span><b>전화·업종·영업시간</b> — 카카오·구글 061-382-2584·한정식/한정식집·10:30~20:30 확인(12-17). 네이버 대표번호 병기만 남았습니다.</span></li>
+                <li><span class="pn">✓</span><span><b>종료된 예약 문구</b> — 네이버 예약 상품명에서 ‘[맛지도-20%적립]’ 삭제 확인(12-17).</span></li>
+                <li><span class="pn">4</span><span><b>남은 것</b> — 네이버 소개·메뉴 오타 3곳 / 카카오 한줄소개·태그 5개·매장 소개·홈페이지 칸 / 구글 설명 552자·관리 계정 / <b>12-15 코칭 컨펌 회신</b>.</span></li>
               </ul>
             </section>
           </div>
+
+          <section class="card" aria-label="스마트스토어 2개 구분">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🛒</span>
+              <h2>스마트스토어 2개 — 섞이지 않게</h2>
+            </div>
+            <p class="card-sub">옥빈관 스토어는 <b>두 개</b>입니다. 상품·정산·서류를 다룰 땐 어느 스토어인지 먼저 보세요.</p>
+            <div class="st2">
+              <div class="st2b b1">
+                <span class="tag">① 개인 · 기존</span>
+                <div class="nm">스마트스토어 <b>obingan</b></div>
+                <div class="sub">개인사업자 옥빈관 · 조원갑 대표 · 계정 wongap1@naver.com(시트 기록)</div>
+                <ul>
+                  <li>네이버 플레이스 <b>홈페이지 버튼이 이 스토어</b>를 엽니다</li>
+                  <li>양도·양수가 안 돼 법인 상품은 여기로 옮기지 않음</li>
+                </ul>
+              </div>
+              <div class="st2b b2">
+                <span class="tag">② 법인 · 신규 (12-07 개설)</span>
+                <div class="nm">스마트스토어 <b>obg4u</b> · 스토어명 담양옥빈관</div>
+                <div class="sub">담양별별꼴상회협동조합(406-81-07821) · 떡갈비·새우장 D2C 메인</div>
+                <ul>
+                  <li>서류: 법인인감증명서 · 통신판매업신고증 제2026-전남담양-0130호</li>
+                  <li>남은 것: 네이버 ID 확인(010-5191-2584) · 서류 제출·최종 승인</li>
+                </ul>
+              </div>
+            </div>
+          </section>
         </section>
 
         <!-- ===== 3. 현장 확인 체크리스트 ===== -->
@@ -979,7 +1098,7 @@
     {id:"c2", t:"메뉴판 최신본 확인", n:"오타 3곳이 남았습니다 — 버무러진→버무린, 공기밥→공깃밥, 새우장 설명 끊김. (진행 중 · 12-07 재점검)"},
     {id:"c3", t:"룸 · 좌석 · 유아의자 확인", n:"지도에 빠져 있는 시설 정보를 사진과 함께 정리. (진행 중 · 12-15 확인)"},
     {id:"c4", t:"주차 동선 확인", n:"대형 주차 가능 여부와 진입로를 직접 확인. (진행 중)"},
-    {id:"c5", t:"3채널 전화번호 · 업종 통일", n:"거의 완료 — 카카오 061-382-2584·한정식, 구글 한정식집·7일 모두 10:30~20:30 반영(12-09 확인). 남은 것은 네이버 대표번호 병기입니다."},
+    {id:"c5", t:"3채널 전화번호 · 업종 통일", n:"거의 완료 — 카카오·구글 061-382-2584·한정식/한정식집·7일 10:30~20:30 유지(12-17 재확인). 남은 것은 네이버 대표번호 병기입니다."},
     {id:"c6", t:"종료된 [맛지도-20%적립] 정리", n:"완료 — 네이버 예약 상품명에서 문구가 사라진 것을 12-09 확인했습니다."},
     {id:"c7", t:"소개글 보완 방향 확인", n:"진행 중 — 12월 잠정안(위 카드)으로 정리했고, 12-15 코칭에서 확정합니다."},
     {id:"c8", t:"운영 계정 · 자료 전달 받기", n:"진행 중 — 신규폰 010-5191-2584(피클)는 완료, 새 스마트스토어용 네이버 계정 obg4u는 개설, obg97 명의 이전은 미확인입니다."},
@@ -1014,6 +1133,35 @@
     renderChecks();
   });
   renderChecks();
+
+  /* ---------- 3-1) 3채널 수정 완료 체크 (12-17) ---------- */
+  (function(){
+    var KEY = "okb.chan.v1";
+    var st = {};
+    try{ st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ st = {}; }
+    var IDS = ["chN","chK","chG"];
+    function paint(){
+      var done = 0;
+      IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el){ return; }
+        if(Object.prototype.hasOwnProperty.call(st,id)){ el.checked = !!st[id]; }
+        if(el.checked){ done++; }
+      });
+      var c = document.getElementById("chCount");
+      if(c){ c.textContent = done + " / " + IDS.length; }
+    }
+    IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el){ return; }
+      el.addEventListener("change", function(){
+        st[id] = !!el.checked;
+        try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(err){}
+        paint();
+      });
+    });
+    paint();
+  })();
 
   /* ---------- 4) 날짜 · 시계 ---------- */
   var WD = ["일","월","화","수","목","금","토"];
