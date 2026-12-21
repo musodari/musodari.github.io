@@ -1000,6 +1000,15 @@
   .mp-tbl thead th{background:#0F172A;color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 9px;white-space:nowrap;border-bottom:2px solid #0F766E;vertical-align:bottom;}
   .mp-tbl thead th small{display:block;font-size:11px;font-weight:600;color:#94A3B8;margin-top:2px;letter-spacing:0;}
   .mp-tbl thead th.mp-name-h{position:sticky;left:0;z-index:5;background:#0F172A;box-shadow:2px 0 0 #1E293B;}
+  .mp-tbl thead tr:first-child th{border-bottom:1px solid #334155;}
+  .mp-tbl thead tr.mp-cnt-row th,.mp-tbl thead tr.mp-cnt-row td{background:#1E293B;color:#E2E8F0;font-size:12px;font-weight:800;text-align:left;padding:6px 9px 7px;white-space:nowrap;border-bottom:2px solid #0F766E;border-right:1px solid #334155;vertical-align:middle;}
+  .mp-tbl thead tr.mp-cnt-row th.mp-name-h{background:#1E293B;box-shadow:2px 0 0 #334155;}
+  .mp-tbl thead tr.mp-cnt-row th.mp-name-h small{display:block;font-size:10px;font-weight:600;color:#94A3B8;margin-top:2px;letter-spacing:0;}
+  .mp-cnt-lab{display:block;font-size:12px;font-weight:900;color:#fff;letter-spacing:-.01em;line-height:1.3;}
+  .mp-cnt-val{display:block;font-size:12.5px;font-weight:900;color:#5EEAD4;font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1.3;}
+  .mp-tbl thead tr.mp-cnt-row td.is-zero .mp-cnt-val{color:#94A3B8;}
+  .mp-cnt-note{display:block;font-size:10px;font-weight:700;color:#94A3B8;margin-top:1px;line-height:1.3;letter-spacing:0;}
+  .mp-cnt-note.warn{color:#FCA5A5;}
   .mp-tbl tbody td,.mp-tbl tbody th{padding:9px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #EEF2F7;vertical-align:top;}
   .mp-tbl tbody tr:last-child td,.mp-tbl tbody tr:last-child th{border-bottom:0;}
   .mp-tbl tbody th.mp-name{position:sticky;left:0;z-index:3;width:186px;min-width:186px;max-width:186px;background:#F8FAFC;text-align:left;box-shadow:2px 0 0 #E2E8F0;font-weight:700;}
@@ -1053,6 +1062,10 @@
     .mp-tbl tbody td,.mp-tbl tbody th{padding:8px 6px;}
     .mp-tbl td.mp-cell{width:96px;min-width:96px;}
     .mp-tbl td.col-base{width:112px;min-width:104px;}
+    .mp-tbl thead tr.mp-cnt-row th,.mp-tbl thead tr.mp-cnt-row td{padding:6px 6px 7px;}
+    .mp-cnt-lab{font-size:11.5px;}
+    .mp-cnt-val{font-size:12px;}
+    .mp-cnt-note{font-size:9.5px;}
   }
 </style>
 </head>
@@ -3361,6 +3374,18 @@
                     <th scope="col">롯데온</th>
                     <th scope="col">11번가</th>
                   </tr>
+                  <tr class="mp-cnt-row" aria-label="몰별 등록 건수">
+                    <th scope="row" class="mp-name-h mp-cnt-h"><span class="mp-cnt-lab" id="mpCntLab">등록 건수</span><small id="mpCntSub" title="기본 전체 29종 기준 등록 상품 수">전체 29종 기준</small></th>
+                    <td data-cnt="시트 기준" title="시트 기준 · 전체 29종 중 등록 29종"><span class="mp-cnt-val">29종</span></td>
+                    <td data-cnt="넥스트엔진" title="넥스트엔진 · 전체 29종 중 등록 29건"><span class="mp-cnt-val">29건</span></td>
+                    <td data-cnt="스스" title="스스 · 전체 29종 중 등록 29건 · 품절 1"><span class="mp-cnt-val">29건</span><span class="mp-cnt-note warn">품절 1</span></td>
+                    <td data-cnt="쿠팡" title="쿠팡 · 전체 29종 중 등록 21건 · 미송신 8"><span class="mp-cnt-val">21건</span><span class="mp-cnt-note">✕ 미송신 8</span></td>
+                    <td data-cnt="옥션" title="옥션 · 전체 29종 중 등록 22건 · 미송신 7"><span class="mp-cnt-val">22건</span><span class="mp-cnt-note">✕ 미송신 7</span></td>
+                    <td data-cnt="지마켓" title="지마켓 · 전체 29종 중 등록 22건 · 미송신 7"><span class="mp-cnt-val">22건</span><span class="mp-cnt-note">✕ 미송신 7</span></td>
+                    <td data-cnt="토스" title="토스 · 전체 29종 중 등록 22건 · 미송신 7"><span class="mp-cnt-val">22건</span><span class="mp-cnt-note">✕ 미송신 7</span></td>
+                    <td data-cnt="롯데온" title="롯데온 · 전체 29종 중 등록 22건 · 전원 품절 · 미등록 7"><span class="mp-cnt-val">22건</span><span class="mp-cnt-note warn">전원 품절</span></td>
+                    <td data-cnt="11번가" title="11번가 · 전체 29종 중 등록 22건 · 미송신 7"><span class="mp-cnt-val">22건</span><span class="mp-cnt-note">✕ 미송신 7</span></td>
+                  </tr>
                 </thead>
                 <tbody>
 <tr class="mp-row" data-cat="삶은" data-alert="0" data-lotte="0"><th scope="row" class="mp-name" title="100% 국내산 어린 삶은 죽순 부드러운 데친 손질 깐 죽순 1kg 500g 진공포장 · NE 6557640830"><span class="mp-num">01</span> <span class="mp-pname">삶은죽순</span><span class="mp-code">NE 6557640830</span></th><td class="mp-cell col-base s-ok" data-label="시트 기준"><span class="mp-st">12,500 / 18,500</span><span class="mp-ship">택배비 포함</span></td><td class="mp-cell col-base s-ok" data-label="넥스트엔진"><span class="mp-st">12,500 / 18,500</span><span class="mp-ship">무료배송</span></td><td class="mp-cell s-ok" data-label="스스"><span class="mp-st"><span class="mp-sym sym-ok">○</span> 시트기준 판매</span><span class="mp-ship">NE정가 0</span><span class="mp-ship">택배비 포함</span></td><td class="mp-cell s-check" data-label="쿠팡"><span class="mp-st"><span class="mp-sym sym-check">?</span> 12,500 / 18,500</span><span class="mp-ship">무료배송</span></td><td class="mp-cell s-check" data-label="옥션"><span class="mp-st"><span class="mp-sym sym-check">?</span> 12,500 / 18,500</span><span class="mp-ship">무료배송</span></td><td class="mp-cell s-check" data-label="지마켓"><span class="mp-st"><span class="mp-sym sym-check">?</span> 12,500 / 18,500</span><span class="mp-ship">무료배송</span></td><td class="mp-cell s-check" data-label="토스"><span class="mp-st"><span class="mp-sym sym-check">?</span> 12,500 / 18,500</span><span class="mp-ship">무료배송</span></td><td class="mp-cell s-ok" data-label="롯데온" title="롯데ON LO2841224887 · 판매상태 품절 · 판매가 12,500 · CM할인가 12,010 · 배송비정책 4442212(무료 0원) · 등록 2026-12-17 18:14:44 · NE 저장값 판매중지"><span class="mp-st"><span class="mp-sym sym-soldout">품절</span> 12,500 / 18,500</span><span class="mp-ship">무료 0원</span><span class="mp-lid">LO2841224887</span></td><td class="mp-cell s-check" data-label="11번가"><span class="mp-st"><span class="mp-sym sym-check">?</span> 12,500 / 18,500</span><span class="mp-ship">무료배송</span></td></tr>
@@ -4376,12 +4401,64 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
 </script>
 
 <script id="mp-js">
-/* 7몰 가격·배송비 비교표 — 필터 버튼 */
+/* 7몰 가격·배송비 비교표 — 필터 버튼 + 몰별 등록 건수 재계산 */
 (function(){
   var btns = document.querySelectorAll("[data-mp-filter]");
   var rows = document.querySelectorAll("#mpTable tbody tr.mp-row");
   var shownEl = document.getElementById("mpShown");
+  var cntCells = document.querySelectorAll("#mpTable thead tr.mp-cnt-row td[data-cnt]");
+  var cntLab = document.getElementById("mpCntLab");
+  var cntSub = document.getElementById("mpCntSub");
   if(!btns.length || !rows.length){ return; }
+  var cols = ["시트 기준","넥스트엔진","스스","쿠팡","옥션","지마켓","토스","롯데온","11번가"];
+  function paintCell(td, label, reg, sold, off){
+    var isBase = (label === "시트 기준");
+    var unit = isBase ? "종" : "건";
+    var html = '<span class="mp-cnt-val">' + reg + unit + '</span>';
+    var note = "", cls = "mp-cnt-note";
+    if(label === "롯데온" && reg > 0 && sold === reg){ note = "전원 품절"; cls += " warn"; }
+    else if(sold > 0){ note = "품절 " + sold; cls += " warn"; }
+    else if(off > 0){ note = "✕ " + (label === "롯데온" ? "미등록 " : "미송신 ") + off; }
+    if(note){ html += '<span class="' + cls + '">' + note + '</span>'; }
+    td.innerHTML = html;
+    if(reg === 0){ td.classList.add("is-zero"); } else { td.classList.remove("is-zero"); }
+    td.title = label + " · 표시 " + (reg + off) + unit + " 중 등록 " + reg + unit
+      + (sold > 0 ? " · 품절 " + sold : "")
+      + (off > 0 ? " · " + (label === "롯데온" ? "미등록 " : "미송신 ") + off : "");
+  }
+  function recount(shown){
+    var st = {};
+    for(var c=0;c<cols.length;c++){ st[cols[c]] = {on:0, sold:0, off:0}; }
+    for(var i=0;i<rows.length;i++){
+      var r = rows[i];
+      if(r.style.display === "none"){ continue; }
+      var tds = r.querySelectorAll("td[data-label]");
+      for(var j=0;j<tds.length;j++){
+        var td = tds[j], lab = td.getAttribute("data-label");
+        if(!st[lab]){ continue; }
+        if(td.classList.contains("s-off")){ st[lab].off++; }
+        else {
+          var sym = td.querySelector(".mp-sym");
+          if(sym && sym.textContent.replace(/\s+/g, "") === "품절"){ st[lab].sold++; }
+          else { st[lab].on++; }
+        }
+      }
+    }
+    for(var k=0;k<cntCells.length;k++){
+      var cell = cntCells[k], label = cell.getAttribute("data-cnt"), x = st[label];
+      if(x){ paintCell(cell, label, x.on + x.sold, x.sold, x.off); }
+    }
+    if(cntLab && cntSub){
+      if(shown === rows.length){
+        cntLab.textContent = "등록 건수";
+        cntSub.textContent = "전체 " + rows.length + "종 기준";
+      } else {
+        cntLab.textContent = "표시 건수";
+        cntSub.textContent = "표시 " + shown + "종 기준";
+      }
+      cntSub.title = "기본 전체 " + rows.length + "종 기준 등록 상품 수 · 필터를 누르면 표시된 " + shown + "종 기준으로 다시 계산";
+    }
+  }
   function apply(f){
     var shown = 0;
     for(var i=0;i<rows.length;i++){
@@ -4399,6 +4476,7 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
       btns[j].classList.toggle("on", btns[j].getAttribute("data-mp-filter") === f);
     }
     if(shownEl){ shownEl.textContent = shown + "종 표시 중"; }
+    recount(shown);
   }
   for(var k=0;k<btns.length;k++){
     btns[k].addEventListener("click", function(){
