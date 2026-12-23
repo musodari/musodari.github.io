@@ -1068,6 +1068,134 @@
     .mp-cnt-note{font-size:9.5px;}
   }
 </style>
+<style id="om-css">
+  /* ---------- 옥빈관 3채널 메뉴판 비교 (#okbmenu · 2026-12-23 01:29 KST 공개 화면 점검) ---------- */
+  .om-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:0 0 16px;padding:13px 16px;border:2px solid #B9E6DF;border-radius:14px;background:linear-gradient(135deg,#F0FDFA,#ECFDF5);}
+  .om-cta-t{font-size:15.5px;font-weight:800;color:#0B5F58;line-height:1.5;word-break:keep-all;flex:1 1 280px;}
+  .om-cta .dbtn{flex:0 1 auto;min-height:50px;padding:0 18px;font-size:15.5px;white-space:nowrap;}
+  .om-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+  .om-badge{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:800;line-height:1.35;border:1px solid;word-break:keep-all;font-variant-numeric:tabular-nums;}
+  .om-badge b{font-weight:900;}
+  .om-badge.red{background:#FEF2F2;border-color:#FCA5A5;color:#B42318;}
+  .om-badge.amber{background:#FFFBEB;border-color:#FCD34D;color:#92400E;}
+  .om-badge.green{background:#ECFDF5;border-color:#6EE7B7;color:#065F46;}
+  .om-badge.blue{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8;}
+  .om-badge.gray{background:#F1F5F9;border-color:#CBD5E1;color:#334155;}
+  .om-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:2px;}
+  .om-sum-b{border:1px solid var(--line);border-radius:13px;background:#F8FAFC;padding:12px 14px;}
+  .om-sum-b.nv{background:#F0FDFA;border-color:#B9E6DF;}
+  .om-sum-b.kk{background:#FFFBEB;border-color:#FCD34D;}
+  .om-sum-b.gg{background:#F8FAFC;border-color:#CBD5E1;}
+  .om-sum-h{font-size:15.5px;font-weight:900;color:var(--side);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35;}
+  .om-sum-b ul{margin:7px 0 0;padding-left:17px;font-size:13.5px;line-height:1.62;color:#334155;}
+  .om-sum-b li{list-style:disc;word-break:keep-all;}
+  .om-sum-b li b{color:#0F172A;font-weight:900;}
+  .om-src{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65;word-break:keep-all;}
+  .om-src a{color:#0B5F58;font-weight:800;text-decoration:underline;text-underline-offset:2px;}
+  .om-scroll{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;max-width:100%;}
+  table.om-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:1280px;font-size:13.5px;line-height:1.5;}
+  .om-tbl thead th{background:#0F172A;color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 9px;white-space:nowrap;border-bottom:2px solid #0F766E;vertical-align:bottom;}
+  .om-tbl thead th small{display:block;font-size:11px;font-weight:600;color:#94A3B8;margin-top:2px;letter-spacing:0;}
+  .om-tbl thead th.om-no-h{width:42px;min-width:42px;}
+  .om-tbl thead th.om-name-h{position:sticky;left:42px;z-index:6;background:#0F172A;box-shadow:2px 0 0 #1E293B;min-width:150px;}
+  .om-tbl tbody td,.om-tbl tbody th{padding:10px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #EEF2F7;vertical-align:top;}
+  .om-tbl tbody tr:last-child td,.om-tbl tbody tr:last-child th{border-bottom:0;}
+  .om-tbl tbody td.om-no{position:sticky;left:0;z-index:4;width:42px;min-width:42px;text-align:center;font-weight:900;color:#0B5F58;background:#F1F5F9;font-variant-numeric:tabular-nums;}
+  .om-tbl tbody th.om-name{position:sticky;left:42px;z-index:3;width:150px;min-width:150px;max-width:150px;background:#F8FAFC;text-align:left;box-shadow:2px 0 0 #E2E8F0;font-weight:700;}
+  .om-mname{display:block;font-size:14.5px;font-weight:900;color:var(--side);letter-spacing:-.02em;line-height:1.35;word-break:keep-all;}
+  .om-mtag{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px;line-height:1.6;white-space:nowrap;}
+  .om-tag-blue{background:#DBEAFE;color:#1D4ED8;border:1px solid #93C5FD;}
+  .om-price{display:inline-block;font-size:14.5px;font-weight:900;color:#0F172A;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .om-cname{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:#334155;line-height:1.4;word-break:keep-all;}
+  .om-cname.diff{color:#B42318;}
+  .om-tagline{display:block;margin-top:3px;font-size:11px;font-weight:800;color:#0B5F58;line-height:1.4;word-break:keep-all;}
+  .om-desc{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:#475569;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;}
+  .om-desc.none{color:#94A3B8;}
+  .om-none{display:inline-block;font-size:12.5px;font-weight:800;color:#94A3B8;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:2px 8px;}
+  .om-tbl td.om-c-naver{background:#F0FDFA;width:20%;min-width:200px;}
+  .om-tbl td.om-c-kakao{background:#FFFBEB;width:17%;min-width:170px;}
+  .om-tbl td.om-c-google{background:#F8FAFC;width:20%;min-width:200px;}
+  .om-tbl td.om-c-print{background:#FAFAF9;width:14%;min-width:140px;}
+  .om-tbl td.om-c-print .om-desc{font-size:12px;}
+  .om-tbl td.om-diff{width:15%;min-width:150px;font-size:12.5px;font-weight:800;color:#334155;line-height:1.5;word-break:keep-all;}
+  .om-tbl tr.lv-danger td.om-diff{background:#FEF2F2;color:#B42318;}
+  .om-tbl tr.lv-warn td.om-diff{background:#FFFBEB;color:#92400E;}
+  .om-tbl tr.lv-danger th.om-name,.om-tbl tr.lv-danger td.om-no{background:#FFF5F4;box-shadow:2px 0 0 #FECDCA;}
+  .om-tbl tr.lv-warn th.om-name,.om-tbl tr.lv-warn td.om-no{background:#FFFDF6;box-shadow:2px 0 0 #FDE68A;}
+  .om-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--sub);}
+  .om-legend i{display:inline-block;width:13px;height:13px;border-radius:4px;border:1px solid rgba(15,23,42,.12);vertical-align:-2px;margin-right:4px;}
+  .om-notes{margin:12px 0 0;padding:12px 14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;font-size:12.8px;color:#475569;line-height:1.65;word-break:keep-all;}
+  .om-notes b{color:var(--side);}
+  .om-notes ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:2px;}
+  .om-notes li{list-style:disc;}
+  /* 체크리스트 3열 */
+  .om-chk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+  .om-chk-col{border:1px solid var(--line);border-radius:14px;padding:13px;background:#FBFCFE;}
+  .om-chk-col.nv{background:#F7FEFC;border-color:#B9E6DF;}
+  .om-chk-col.kk{background:#FFFDF5;border-color:#FCD34D;}
+  .om-chk-col.gg{background:#F8FAFC;border-color:#CBD5E1;}
+  .om-chk-col h3{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:16.5px;font-weight:900;color:var(--side);line-height:1.35;}
+  .om-chk-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:0 0 auto;}
+  .om-chk-dot.nv{background:#059669;}
+  .om-chk-dot.kk{background:#F59E0B;}
+  .om-chk-dot.gg{background:#64748B;}
+  .om-chk-badge{font-size:11.5px;font-weight:800;color:#475569;background:#EEF2F7;border:1px solid #D8E0EA;border-radius:999px;padding:2px 8px;line-height:1.5;word-break:keep-all;}
+  .om-chk-col .chk{margin-top:10px;}
+  .om-chk-col .chk-item{padding:10px 11px;gap:9px;background:#fff;}
+  .om-chk-col .chk-t{font-size:14.5px;line-height:1.45;}
+  .om-chk-col .chk-n{font-size:12.5px;line-height:1.5;}
+  .om-chk-col .box{flex:0 0 21px;width:21px;height:21px;font-size:12px;}
+  /* 복붙 카드 */
+  .om-copy-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:0 0 12px;}
+  .om-copy-info{font-size:13px;font-weight:800;color:var(--muted);}
+  .om-copy-all{min-height:46px;padding:9px 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#0F766E,#059669);color:#fff;font-size:14.5px;font-weight:900;box-shadow:0 4px 12px rgba(5,150,105,.24);cursor:pointer;}
+  .om-copy-all:active{transform:scale(.97);}
+  .om-copy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .om-copy-item{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#FCFDFF;}
+  .om-ci-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .om-ci-no{display:inline-block;font-size:11.5px;font-weight:900;color:#0B5F58;background:#E6FFFA;border:1px solid #99E6DA;border-radius:6px;padding:1px 6px;line-height:1.5;font-variant-numeric:tabular-nums;}
+  .om-copy-nm{font-size:15.5px;font-weight:900;color:var(--side);letter-spacing:-.02em;line-height:1.35;word-break:keep-all;}
+  .om-copy-pr{font-size:13px;font-weight:900;color:#0F766E;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .om-copy-btn{margin-left:auto;min-height:42px;padding:6px 13px;border-radius:10px;border:1.5px solid var(--teal-line);background:#fff;color:#0B5F58;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap;}
+  .om-copy-btn:active{transform:scale(.97);}
+  .om-copy-btn.done{background:#059669;border-color:#059669;color:#fff;}
+  .om-copy-all.done{background:#047857;}
+  .om-ci-tag{display:inline-block;font-size:11px;font-weight:800;color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;border-radius:6px;padding:1px 6px;line-height:1.6;word-break:keep-all;}
+  .om-copy-ds{margin-top:8px;font-size:14px;line-height:1.62;color:#334155;word-break:keep-all;}
+  .om-copy-ds.sug{color:#92400E;background:#FFFBEB;border:1px dashed #FCD34D;border-radius:8px;padding:7px 9px;font-weight:700;}
+  @media (max-width:980px){
+    .om-sum{grid-template-columns:minmax(0,1fr);}
+    .om-chk-grid{grid-template-columns:minmax(0,1fr);}
+    .om-badge{font-size:12.5px;padding:6px 11px;}
+  }
+  /* 휴대폰: 대조표를 메뉴별 카드로 */
+  @media (max-width:760px){
+    .om-cta{padding:12px 13px;}
+    .om-cta .dbtn{flex:1 1 100%;}
+    .om-copy-list{grid-template-columns:minmax(0,1fr);}
+    table.om-tbl{min-width:0;width:100%;display:block;}
+    .om-tbl thead{display:none;}
+    .om-tbl tbody{display:block;}
+    .om-tbl tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+    .om-tbl tbody tr:last-child{margin-bottom:0;}
+    .om-tbl tbody td,.om-tbl tbody th{display:block;position:static;width:auto;min-width:0;max-width:none;border:0;border-bottom:1px solid var(--line-2);box-shadow:none;padding:9px 12px 10px;}
+    .om-tbl tbody td.om-no{position:static;left:auto;z-index:auto;width:auto;min-width:0;background:transparent;text-align:left;padding:10px 12px 0;border:0;box-shadow:none;font-size:12px;}
+    .om-tbl tbody th.om-name{position:static;left:auto;z-index:auto;width:auto;min-width:0;max-width:none;padding:3px 12px 10px;border-bottom:1px solid var(--line);box-shadow:none;}
+    .om-tbl tr.lv-danger th.om-name{background:#FFF5F4;box-shadow:none;}
+    .om-tbl tr.lv-warn th.om-name{background:#FFFDF6;box-shadow:none;}
+    .om-tbl tr.lv-danger td.om-no,.om-tbl tr.lv-warn td.om-no{background:transparent;box-shadow:none;}
+    .om-mname{font-size:17px;}
+    .om-tbl tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:900;color:#64748B;margin-bottom:3px;letter-spacing:.01em;}
+    .om-tbl tbody td:last-child{border-bottom:0;}
+    .om-tbl td.om-c-naver{background:#F0FDFA;}
+    .om-tbl td.om-c-kakao{background:#FFFBEB;}
+    .om-tbl td.om-diff{font-size:13.5px;}
+    .om-price{font-size:15.5px;}
+    .om-desc{font-size:13.5px;}
+    .om-cname{font-size:13px;}
+  }
+</style>
+
 </head>
 <body class="locked">
 
@@ -1118,6 +1246,7 @@
         <button type="button" class="nav-item" data-nav="blog"><span class="ni" aria-hidden="true">✍️</span><span class="nl">블로그 포스팅</span><span class="nb">12/10</span></button>
         <button type="button" class="nav-item" data-nav="books"><span class="ni" aria-hidden="true">📚</span><span class="nl">교재·출판</span><span class="nb">집필</span></button>
         <button type="button" class="nav-item" data-nav="okb"><span class="ni" aria-hidden="true">🍖</span><span class="nl">옥빈관 컨설팅</span><span class="nb">후속</span></button>
+        <button type="button" class="nav-item" data-nav="okbmenu"><span class="ni" aria-hidden="true">🍽️</span><span class="nl">옥빈관 메뉴판 비교</span><span class="nb">14항목</span></button>
         <button type="button" class="nav-item" data-nav="prices"><span class="ni" aria-hidden="true">📊</span><span class="nl">7몰 가격·배송비</span><span class="nb">29종</span></button>
         <button type="button" class="nav-item" data-nav="schedule"><span class="ni" aria-hidden="true">📅</span><span class="nl">다가오는 일정</span></button>
         <button type="button" class="nav-item" data-nav="deadline"><span class="ni" aria-hidden="true">✅</span><span class="nl">마감 체크리스트</span></button>
@@ -1151,6 +1280,7 @@
         <button type="button" class="pill" data-nav="blog">✍️ 블로그</button>
         <button type="button" class="pill" data-nav="books">📚 교재·출판</button>
         <button type="button" class="pill" data-nav="okb">🍖 옥빈관</button>
+        <button type="button" class="pill" data-nav="okbmenu">🍽️ 옥빈관 메뉴판</button>
         <button type="button" class="pill" data-nav="prices">📊 7몰 가격</button>
         <button type="button" class="pill" data-nav="schedule">📅 일정</button>
         <button type="button" class="pill" data-nav="deadline">✅ 마감</button>
@@ -1221,6 +1351,7 @@
           <a class="dbtn ghost" href="https://docs.google.com/document/d/1y73em-Khj_4FGsAjp09YZcNBCAP0XwH8ym8yg9Ixgjg/edit" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📄</span> 60rest 24번 초안</a>
           <a class="dbtn ghost" href="https://docs.google.com/spreadsheets/d/1_Ms_df-Qk7mALiaY25VKLNnQhENO_8E633SWUobU3qI/edit" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📄</span> 20편 포스팅 관리 시트</a>
           <a class="dbtn ghost" href="https://docs.google.com/spreadsheets/d/1PqBGhd-O320EBQIIYDoIyDrp8iLqYm3FfAcPEi-tk8o/edit" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🗂️</span> 옥빈관 통합 관리시트</a>
+          <button type="button" class="dbtn ghost" data-nav="okbmenu" title="옥빈관 3채널 메뉴판 비교표 열기"><span aria-hidden="true">🍽️</span> 옥빈관 3채널 메뉴판 비교표</button>
         </div>
       </div>
     </li>
@@ -1723,6 +1854,10 @@
               <span class="cnt" id="chanCnt">0 / 3</span>
             </div>
             <p class="card-sub">12-17 19:00(KST)에 세 채널 <b>공개 화면을 직접 열어</b> 확인했습니다. 전화·업종·영업시간은 맞았습니다. 남은 것은 <b>소개글·설명·메뉴·링크</b>입니다. 각 박스의 <b>공개</b>는 손님이 보는 화면, <b>수정</b>은 로그인해 고치는 관리 화면입니다.</p>
+            <div class="om-cta">
+              <div class="om-cta-t">🍽️ <b>3채널 메뉴판 비교표 (12-22 점검)</b> — 메뉴 14항목의 이름·가격·설명 대조 · 바로 고칠 체크리스트 · 복붙용 통일 문구 13종</div>
+              <button type="button" class="dbtn view" data-nav="okbmenu" title="옥빈관 3채널 메뉴판 비교표 열기"><span aria-hidden="true">🍽️</span> 메뉴판 비교표 열기 →</button>
+            </div>
             <div class="chan-grid">
               <div class="chan">
                 <div class="cn">네이버 스마트플레이스 <span class="ch-badge">리뷰 6,671 · 4.78</span></div>
@@ -1905,6 +2040,167 @@
           </div>
 
           <p class="note">체크 표시는 이 브라우저에만 저장됩니다. 출발 전 <b>3채널 AI 최적화 보고서</b>와 <b>GEO 체크리스트</b>를 태블릿에 열어 두세요.</p>
+        </section>
+
+        <!-- ===== 2-1. 옥빈관 3채널 메뉴판 비교 (12-22 점검) ===== -->
+        <section class="view" id="view-okbmenu" aria-label="옥빈관 3채널 메뉴판 비교표">
+          <span id="okbingwan-menu" aria-hidden="true"></span>
+          <div class="vhead">
+            <div>
+              <div class="v-eyebrow">🍽️ 옥빈관 3채널 메뉴판 비교</div>
+              <h1 class="v-title">네이버 · 카카오 · 구글 메뉴판 한눈에 비교</h1>
+              <p class="v-sub">2026-12-23 01:29~01:35(KST)에 세 채널 <b>공개 화면만</b> 열어 확인한 메뉴 14항목입니다. 메뉴 이름·가격·설명을 같은 줄에 놓았고, <b>인쇄 메뉴판</b>(네이버 이미지 1 = 구글 1번 사진)과 다른 점, 바로 고칠 체크리스트, 복붙용 통일 문구 13종을 함께 담았습니다.</p>
+            </div>
+            <div class="v-badge">
+              <span class="vb-time">12-23 01:29 KST 공개 화면 확인</span>
+              <span class="cb-d">14항목</span>
+            </div>
+          </div>
+
+          <section class="card" aria-label="옥빈관 3채널 메뉴판 요약">
+            <div class="om-badges">
+              <span class="om-badge red">🚨 구글에만 있는 <b>대통보리굴비정식 ₩33,000</b> — 실제 판매 확인 필요</span>
+              <span class="om-badge red">❌ 구글 이름 불일치 4개</span>
+              <span class="om-badge red">❌ 카카오 누락 6종 (+ 반반떡갈비 16,000)</span>
+              <span class="om-badge amber">📄 인쇄 메뉴판 반반떡갈비 16,000 — 네이버 텍스트 누락</span>
+              <span class="om-badge green">✅ 공통 6개 가격은 3채널 모두 일치</span>
+              <span class="om-badge gray">📅 2026-12-23 01:29 KST · 비로그인 공개 화면</span>
+            </div>
+            <div class="om-sum">
+              <div class="om-sum-b nv">
+                <div class="om-sum-h">🟢 네이버 플레이스</div>
+                <ul>
+                  <li>텍스트 메뉴 <b>12개</b>(대통정식 3 · 일반정식 4 · 단품 4 · 포장 1) + 추천 메뉴 1(한우대통정식 중복)</li>
+                  <li>가격 12/12 · 설명 11/12(<b>보리굴비 추가</b> 공란)</li>
+                  <li>최근 업데이트 <b>26.12.17</b> — 12-07 잔여 오타 3곳 해소</li>
+                  <li>메뉴판 이미지 1장(현행 인쇄 메뉴판) · 리뷰 6,695 · 4.78</li>
+                </ul>
+              </div>
+              <div class="om-sum-b kk">
+                <div class="om-sum-h">🟡 카카오맵</div>
+                <ul>
+                  <li>메뉴 <b>6개</b> + 메뉴판 사진 26장</li>
+                  <li>가격 6/6 · 설명 6/6(4개는 재료 나열만)</li>
+                  <li><b>마지막 업데이트 1년 이상 경과</b></li>
+                  <li>사장님 추천 한우대통정식(1인) · AI 추천 2개</li>
+                </ul>
+              </div>
+              <div class="om-sum-b gg">
+                <div class="om-sum-h">🔵 구글 지도</div>
+                <ul>
+                  <li>구조화 메뉴 <b>8개</b>(대통정식 4 · 정식메뉴 4) + 사진 12장</li>
+                  <li>가격 8/8 · 설명 8/8(전부 네이버와 다른 문구)</li>
+                  <li>갱신일 표시 없음 · 메뉴 사진 12장 중 <b>1번만 현행</b>, 2~12번은 2020~2023년 옛 메뉴판</li>
+                  <li>리뷰 254 · 4.2 · 메뉴 링크는 네이버 메뉴 탭</li>
+                </ul>
+              </div>
+            </div>
+            <p class="om-src">원본 공개 화면 — <a href="https://map.naver.com/p/entry/place/13145594" target="_blank" rel="noopener noreferrer">네이버 플레이스 13145594</a> · <a href="https://place.map.kakao.com/8486851" target="_blank" rel="noopener noreferrer">카카오맵 8486851</a> · <a href="https://maps.google.com/?cid=15936568486486936058" target="_blank" rel="noopener noreferrer">구글 지도 cid=15936568486486936058</a> (메뉴 탭) · 로그인·수정 없이 공개 화면만 확인했습니다.</p>
+          </section>
+
+          <section class="card" aria-label="메뉴별 3채널 대조표">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">📋</span>
+              <h2>메뉴별 3채널 대조표 (14항목)</h2>
+              <span class="cnt">네이버 표기 기준</span>
+            </div>
+            <p class="card-sub">한 줄에 메뉴 하나씩, <b>네이버 · 카카오 · 구글 · 인쇄 메뉴판</b>의 이름·가격·설명을 나란히 놓았습니다. PC에서는 표를, 휴대폰에서는 메뉴별 카드로 보입니다. 표 오른쪽 <b>불일치</b> 열이 빨간 줄은 손볼 곳이 있는 메뉴입니다.</p>
+            <div class="om-scroll" role="region" aria-label="메뉴별 3채널 대조표" tabindex="0">
+              <table class="om-tbl">
+                <thead>
+                  <tr>
+                    <th scope="col" class="om-no-h">#</th>
+                    <th scope="col" class="om-name-h">메뉴<small>네이버 표기 기준</small></th>
+                    <th scope="col">네이버 플레이스<small>가격 · 설명</small></th>
+                    <th scope="col">카카오맵<small>가격 · 설명</small></th>
+                    <th scope="col">구글 지도<small>가격 · 설명</small></th>
+                    <th scope="col">인쇄 메뉴판<small>네이버 이미지 1 = 구글 1번</small></th>
+                    <th scope="col">불일치<small>바로 고칠 곳</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+<tr class="lv-warn"><td class="om-no">1</td><th scope="row" class="om-name"><span class="om-mname">한우대통정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">33,000원</span><span class="om-tagline">[대표] · 추천 메뉴에도 표시</span><span class="om-desc">최고급 한우 떡갈비와 전통의 맛, 풍성한 한식 상차림에 대통밥을 가족과 함께 즐기세요</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">33,000원</span><span class="om-cname">한우대통정식(1인)</span><span class="om-tagline">사장님 추천 · AI 추천</span><span class="om-desc">한우떡갈비+대통밥 / 지글지글 따뜻한 떡갈비 / 향긋하고 쫀득한 대통밥</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩33,000</span><span class="om-desc">100% 한우 떡갈비와 대나무 향을 담은 대통밥, 정갈한 남도식 반찬을 함께 즐기는 옥빈관 대표 메뉴입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">33,000</span><span class="om-cname">한우대통정식</span><span class="om-desc">한우떡갈비+대통밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. 카카오만 “(1인)” 붙음</td></tr>
+<tr class="lv-warn"><td class="om-no">2</td><th scope="row" class="om-name"><span class="om-mname">반반대통정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">29,000원</span><span class="om-desc">한우와 한돈 떡갈비 각 1개, 대통밥, 다양한 리필 가능한 밑반찬이 포함된 메뉴입니다.</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">29,000원</span><span class="om-cname">반반대통정식(1인)</span><span class="om-tagline">AI 추천</span><span class="om-desc">한우/한돈떡갈비+대통밥 / 한우와 돼지고기 조화로운 맛 / 대통밥과 다양한 반찬 구성</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩29,000</span><span class="om-desc">한우 떡갈비와 한돈 떡갈비를 각각 맛볼 수 있는 대통밥 정식입니다. 두 가지 떡갈비를 모두 즐기고 싶은 분께 추천합니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">29,000</span><span class="om-cname">반반대통정식</span><span class="om-desc">한우/한돈떡갈비+대통밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. 카카오만 “(1인)” 붙음</td></tr>
+<tr class="lv-danger"><td class="om-no">3</td><th scope="row" class="om-name"><span class="om-mname">한돈대통정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">25,000원</span><span class="om-desc">옥빈관의 풍성한 차림에 쫀득한 식감의 돼지떡갈비와 대통밥을 함께 즐길 수 있는 행복한 음식</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">25,000원</span><span class="om-cname">한돈대통정식(1인)</span><span class="om-desc">한돈떡갈비+대통밥</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩25,000</span><span class="om-cname diff">돼지대통정식</span><span class="om-desc">부드럽고 촉촉한 한돈 떡갈비와 대통밥, 남도식 반찬으로 구성한 든든한 정식입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">25,000</span><span class="om-cname">한돈대통정식</span><span class="om-desc">한돈떡갈비+대통밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. <b>구글 이름 “돼지대통정식”</b></td></tr>
+<tr class="lv-danger"><td class="om-no">4</td><th scope="row" class="om-name"><span class="om-mname">한우 정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">28,000원</span><span class="om-desc">부드럽고 고소한 한우떡갈비와 전통의 맛과 풍성한 한식 상차림이 행복한 밥상</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">28,000원</span><span class="om-cname diff">한우정식(1인)</span><span class="om-desc">한우떡갈비+공기밥</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩28,000</span><span class="om-cname diff">한우 떡갈비 정식</span><span class="om-desc">100% 한우로 만든 촉촉한 떡갈비에 밥과 다양한 남도식 반찬을 함께 차려내는 정식입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">28,000</span><span class="om-cname">한우 정식</span><span class="om-desc">한우떡갈비+공기밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. 구글 이름 다름, 카카오 띄어쓰기 다름</td></tr>
+<tr class="lv-warn"><td class="om-no">5</td><th scope="row" class="om-name"><span class="om-mname">반반 정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">24,000원</span><span class="om-desc">한우떡갈비와 한돈떡갈비를 함께 즐길 수 있는 정식메뉴입니다.</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">24,000원</span><span class="om-cname diff">반반정식(1인)</span><span class="om-desc">한우/한돈떡갈비+공기밥</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩24,000</span><span class="om-cname diff">반반정식</span><span class="om-desc">한우 떡갈비와 한돈 떡갈비를 한 번에 즐길 수 있는 정식입니다. 밥과 정갈한 남도식 반찬이 함께 제공됩니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">24,000</span><span class="om-cname">반반 정식</span><span class="om-desc">한우/한돈떡갈비+공기밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. 카카오 띄어쓰기 다름</td></tr>
+<tr class="lv-danger"><td class="om-no">6</td><th scope="row" class="om-name"><span class="om-mname">한돈 정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">20,000원</span><span class="om-desc">돼지떡갈비(220g)+기본상차림1+공깃밥</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-price">20,000원</span><span class="om-cname diff">한돈정식(1인)</span><span class="om-desc">한돈떡갈비+공기밥</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩20,000</span><span class="om-cname diff">돼지 떡갈비 정식</span><span class="om-desc">국내산 돼지고기로 만든 부드럽고 풍성한 떡갈비에 밥과 남도식 반찬을 곁들인 가성비 좋은 정식입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">20,000</span><span class="om-cname">한돈 정식</span><span class="om-desc">한돈떡갈비+공기밥 · (1인)</span></td><td class="om-diff" data-label="불일치">가격 일치. <b>구글 이름 다름</b>, 카카오 띄어쓰기 다름</td></tr>
+<tr class="lv-danger"><td class="om-no">7</td><th scope="row" class="om-name"><span class="om-mname">보리굴비 정식</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">28,000원</span><span class="om-desc">2인 이상 주문 가능</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩28,000</span><span class="om-cname diff">보리굴비정식</span><span class="om-desc">깊은 감칠맛을 살린 보리굴비에 밥과 정갈한 남도식 반찬을 곁들인 정식입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-none">없음</span></td><td class="om-diff" data-label="불일치">카카오 누락. 구글 띄어쓰기 다름(보리굴비정식)</td></tr>
+<tr class="lv-danger"><td class="om-no">8</td><th scope="row" class="om-name"><span class="om-mname">[별미]우렁죽순초무침</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">15,000원</span><span class="om-desc">담양의 죽순을 우렁과 옥빈관의 특제소스로 버무린 죽순초무침을 떡갈비와 함께 드시면 좋아요</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-none">없음</span></td><td class="om-diff" data-label="불일치">카카오·구글 누락</td></tr>
+<tr class="lv-danger"><td class="om-no">9</td><th scope="row" class="om-name"><span class="om-mname">보리굴비 추가</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">18,000원</span><span class="om-desc none">(설명 없음)</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-none">없음</span></td><td class="om-diff" data-label="불일치">카카오·구글 누락, 네이버 설명 공란</td></tr>
+<tr class="lv-danger"><td class="om-no">10</td><th scope="row" class="om-name"><span class="om-mname">한돈 떡갈비 추가</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">13,000원</span><span class="om-desc">220g 떡갈비 추가메뉴</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">13,000</span><span class="om-cname">한돈떡갈비</span><span class="om-desc">한돈 2쪽 · 포장 판매</span></td><td class="om-diff" data-label="불일치">카카오·구글 누락. 인쇄는 “추가”가 아니라 “포장 판매”로 표기</td></tr>
+<tr class="lv-danger"><td class="om-no">11</td><th scope="row" class="om-name"><span class="om-mname">한우 떡갈비 추가</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">20,000원</span><span class="om-desc">1인분(220g) 추가메뉴</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">20,000</span><span class="om-cname">한우떡갈비</span><span class="om-desc">한우 2쪽 · 포장 판매</span></td><td class="om-diff" data-label="불일치">카카오·구글 누락. 인쇄는 “추가”가 아니라 “포장 판매”로 표기</td></tr>
+<tr class="lv-danger"><td class="om-no">12</td><th scope="row" class="om-name"><span class="om-mname">새우장(포장판매)</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-price">18,000원</span><span class="om-desc">담양 죽녹원 맛집 옥빈관의 인기 포장 메뉴입니다. 탱글탱글한 타이거새우로 만들어 짜지 않고 감칠맛이 살아있는 수제 간장새우장입니다. 떡갈비·대통밥 정식의 인기 밑반찬을 집에서도 즐길 수 있도록 깔끔하게 포장해 드리며, 담양 여행 선물이나 가족 반찬으로 추천합니다.</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-none">없음</span></td><td class="om-diff" data-label="불일치">카카오·구글 누락</td></tr>
+<tr class="lv-danger"><td class="om-no">13</td><th scope="row" class="om-name"><span class="om-mname">반반떡갈비</span><span class="om-mtag om-tag-blue">인쇄에만</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-none">없음</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-none">없음</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-price">16,000</span><span class="om-cname">반반떡갈비</span><span class="om-desc">한우 1쪽, 한돈 1쪽 · 포장 판매</span></td><td class="om-diff" data-label="불일치">네이버 텍스트 메뉴에 16,000원 항목 없음</td></tr>
+<tr class="lv-danger"><td class="om-no">14</td><th scope="row" class="om-name"><span class="om-mname">대통보리굴비정식</span><span class="om-mtag om-tag-blue">구글에만</span></th><td class="om-c-naver" data-label="네이버 플레이스"><span class="om-none">없음</span></td><td class="om-c-kakao" data-label="카카오맵"><span class="om-none">없음</span></td><td class="om-c-google" data-label="구글 지도"><span class="om-price">₩33,000</span><span class="om-desc">쫀득하고 감칠맛 깊은 대잎 보리굴비에 대나무 향을 담은 대통밥과 정갈한 남도식 반찬을 함께 차려낸 특별 정식입니다.</span></td><td class="om-c-print" data-label="인쇄 메뉴판"><span class="om-none">없음</span></td><td class="om-diff" data-label="불일치">구글에만 있는 메뉴. 네이버 “보리굴비 정식 28,000”과 이름·가격 모두 다름 → 실제 판매 여부 확인 필요</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="om-legend">
+              <span><i style="background:#FEF2F2;border-color:#FCA5A5"></i>빨강 = 이름·누락 등 불일치</span>
+              <span><i style="background:#FFFBEB;border-color:#FCD34D"></i>노랑 = 표기만 다름(가격 일치)</span>
+              <span><i style="background:#EFF6FF;border-color:#93C5FD"></i>파랑 = 한 채널에만 있는 메뉴</span>
+              <span><i style="background:#F1F5F9;border-color:#CBD5E1"></i>회색 “없음” = 그 채널에 항목 없음</span>
+            </div>
+            <div class="om-notes">
+              <ul>
+                <li>공통 6개(1~6번) 가격은 <b>네이버 = 카카오 = 구글 모두 일치</b>합니다. 네이버 ↔ 구글 가격까지 맞는 항목은 1~7번(보리굴비 28,000) 7개이고, 14번 대통보리굴비정식 33,000은 네이버에 대응 항목이 없습니다.</li>
+                <li>인쇄 메뉴판의 정식 6개 가격은 세 채널과 모두 일치합니다. 인쇄 메뉴판에는 보리굴비 정식·보리굴비 추가·우렁죽순초무침·새우장이 없습니다.</li>
+                <li>구글 설명 8개는 전부 네이버와 다른 문구이지만 내용이 모순되지는 않습니다.</li>
+                <li>사진 2~12번의 옛 가격은 2·3·4번 사진만 화면에서 직접 읽었고, 5~12번은 사진 날짜만 확인했습니다.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card" aria-label="채널별 바로 고칠 항목 체크리스트">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🛠️</span>
+              <h2>채널별 바로 고칠 항목 체크리스트</h2>
+            </div>
+            <p class="card-sub">각 채널 관리 화면에서 고칠 것만 모았습니다. 체크 표시는 이 브라우저에만 저장됩니다.</p>
+            <div class="om-chk-grid">
+<div class="om-chk-col gg"><h3><span class="om-chk-dot gg" aria-hidden="true"></span>구글 지도 <span class="om-chk-badge">이름 4개 · 대통보리굴비정식 · 옛 사진 2~12번</span></h3><div class="chk"><label class="chk-item" for="om-gg-1"><input type="checkbox" id="om-gg-1" data-om-chk="om-gg-1"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">이름 4개를 네이버 표기로 수정 (가격은 일치)</span><span class="chk-n">돼지대통정식 → 한돈대통정식 · 돼지 떡갈비 정식 → 한돈 정식 · 한우 떡갈비 정식 → 한우 정식 · 보리굴비정식 → 보리굴비 정식</span></span></label><label class="chk-item" for="om-gg-2"><input type="checkbox" id="om-gg-2" data-om-chk="om-gg-2"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">대통보리굴비정식 ₩33,000 — 실제 판매 여부 확인</span><span class="chk-n">네이버 “보리굴비 정식 28,000”과 이름·가격 모두 다름. 대표님께 확인해 판매 안 하면 삭제, 판매하면 세 채널에 같은 이름·가격으로 등록</span></span></label><label class="chk-item" for="om-gg-3"><input type="checkbox" id="om-gg-3" data-om-chk="om-gg-3"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">옛 메뉴판 사진 2~12번 정리</span><span class="chk-n">1번(2026-12 업체 업로드)만 현행. 2~12번은 2020~2023년 옛 메뉴판 사진으로 옛 가격이 그대로 노출(2·3·4번 가격 직접 확인)</span></span></label><label class="chk-item" for="om-gg-4"><input type="checkbox" id="om-gg-4" data-om-chk="om-gg-4"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">메뉴 링크 확인</span><span class="chk-n">지금 “메뉴” 버튼은 네이버 플레이스 메뉴 탭으로 연결됨 — 구조화 메뉴 8개를 정리한 뒤에도 링크 유지</span></span></label></div></div>
+<div class="om-chk-col kk"><h3><span class="om-chk-dot kk" aria-hidden="true"></span>카카오맵 <span class="om-chk-badge">1년 이상 방치 · 6종 누락 · “(1인)” · 공기밥</span></h3><div class="chk"><label class="chk-item" for="om-kk-1"><input type="checkbox" id="om-kk-1" data-om-chk="om-kk-1"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">이름 뒤 “(1인)” 6개 떼기</span><span class="chk-n">한우대통정식(1인) · 반반대통정식(1인) · 한돈대통정식(1인) · 한우정식(1인) · 반반정식(1인) · 한돈정식(1인)</span></span></label><label class="chk-item" for="om-kk-2"><input type="checkbox" id="om-kk-2" data-om-chk="om-kk-2"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">일반정식 3개 띄어쓰기 맞추기</span><span class="chk-n">한우정식 → 한우 정식 · 반반정식 → 반반 정식 · 한돈정식 → 한돈 정식</span></span></label><label class="chk-item" for="om-kk-3"><input type="checkbox" id="om-kk-3" data-om-chk="om-kk-3"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">“공기밥” → “공깃밥” 3곳</span><span class="chk-n">한우정식 · 반반정식 · 한돈정식 설명 (네이버는 “공깃밥”으로 수정 완료)</span></span></label><label class="chk-item" for="om-kk-4"><input type="checkbox" id="om-kk-4" data-om-chk="om-kk-4"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">누락 6종 + 1종 추가</span><span class="chk-n">보리굴비 정식 28,000 · [별미]우렁죽순초무침 15,000 · 보리굴비 추가 18,000 · 한우 떡갈비 추가 20,000 · 한돈 떡갈비 추가 13,000 · 새우장(포장판매) 18,000 · 그리고 인쇄 메뉴판의 반반떡갈비 포장 16,000</span></span></label><label class="chk-item" for="om-kk-5"><input type="checkbox" id="om-kk-5" data-om-chk="om-kk-5"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">설명 4개를 표준 설명으로 교체</span><span class="chk-n">한돈대통정식 · 한우정식 · 반반정식 · 한돈정식은 “한돈떡갈비+대통밥” 같은 재료 나열만 있음 → 아래 복붙용 문구로</span></span></label><label class="chk-item" for="om-kk-6"><input type="checkbox" id="om-kk-6" data-om-chk="om-kk-6"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">마지막 업데이트 1년 이상 경과</span><span class="chk-n">전체 메뉴를 최신 가격·설명으로 한 번에 갱신</span></span></label></div></div>
+<div class="om-chk-col nv"><h3><span class="om-chk-dot nv" aria-hidden="true"></span>네이버 플레이스 <span class="om-chk-badge">보리굴비 추가 설명 · 반반떡갈비 16,000 · 예약 인원</span></h3><div class="chk"><label class="chk-item" for="om-nv-1"><input type="checkbox" id="om-nv-1" data-om-chk="om-nv-1"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">보리굴비 추가 18,000 — 설명 공란 채우기</span><span class="chk-n">다른 메뉴처럼 한 줄 설명 넣기 · 아래 복붙용 문구에 설명 제안을 넣어 둠</span></span></label><label class="chk-item" for="om-nv-2"><input type="checkbox" id="om-nv-2" data-om-chk="om-nv-2"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">반반떡갈비 16,000 — 인쇄 메뉴판과 불일치</span><span class="chk-n">인쇄 메뉴판 포장 판매에는 있는데 네이버 텍스트 메뉴에는 없음 → 텍스트 메뉴에 추가하거나 인쇄 메뉴판을 정리</span></span></label><label class="chk-item" for="om-nv-3"><input type="checkbox" id="om-nv-3" data-om-chk="om-nv-3"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">예약 인원 표시 정리 — 2~50명 vs 2~9인</span><span class="chk-n">상품명 “담양 현지인맛집 옥빈관 평일예약”은 2~50명, 안내문은 “최소 2인 ~ 최대 9인까지 이용이 가능합니다” → 한 기준으로 맞추기</span></span></label><label class="chk-item" for="om-nv-4"><input type="checkbox" id="om-nv-4" data-om-chk="om-nv-4"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">12-07 잔여 오타 3곳은 해소 확인</span><span class="chk-n">버무러진→버무린 · 공기밥→공깃밥(한돈 정식) · 새우장 설명 끊김 → 26.12.17 업데이트로 모두 정리됨</span></span></label><label class="chk-item" for="om-nv-5"><input type="checkbox" id="om-nv-5" data-om-chk="om-nv-5"><span class="box" aria-hidden="true">✓</span><span class="chk-body"><span class="chk-t">문장 다듬기 후보 (원문 유지 중)</span><span class="chk-n">한돈대통정식 설명 끝 “행복한 음식”(다른 정식은 “행복한 밥상”) · 한돈 정식 설명 “돼지떡갈비(220g)+기본상차림1+공깃밥” · “정식메뉴입니다”·“추가메뉴” 붙여쓰기</span></span></label></div></div>
+            </div>
+            <p class="om-src">※ 관리자 화면(구글 비즈니스 프로필 · 네이버 스마트플레이스 · 카카오 비즈니스)에는 들어가지 않았습니다. 구글 구조화 메뉴 8개의 등록·수정 시점과 소유 계정은 공개 화면에서 확인할 수 없습니다(기존 기록상 jwg258484@gmail.com 확인 필요).</p>
+          </section>
+
+          <section class="card" aria-label="복붙용 통일 메뉴·설명 13종">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">📋</span>
+              <h2>복붙용 통일 메뉴·설명 (네이버 기준 13종)</h2>
+              <span class="cnt" id="omCopyCnt">13종</span>
+            </div>
+            <p class="card-sub">세 채널 메뉴 관리 화면에 그대로 붙여넣을 수 있게 <b>메뉴 이름 · 가격 · 설명</b>을 한 벌로 정리했습니다. 카드마다 <b>복사</b>를 누르면 “이름 / 가격 / 설명” 세 줄이 클립보드에 복사됩니다. 노란 점선 카드는 현재 비어 있거나 어긋나서 <b>문구 제안</b>을 넣은 항목입니다.</p>
+            <div class="om-copy-tools">
+              <span class="om-copy-info">네이버 원문 그대로 · 마크다운 기호 없음</span>
+              <button type="button" class="om-copy-all" data-om-copy="all">13종 전체 복사</button>
+            </div>
+            <div class="om-copy-list">
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">01</span><span class="om-copy-nm">한우대통정식</span><span class="om-copy-pr">33,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한우대통정식 복사">복사</button></div><p class="om-copy-ds">최고급 한우 떡갈비와 전통의 맛, 풍성한 한식 상차림에 대통밥을 가족과 함께 즐기세요</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">02</span><span class="om-copy-nm">반반대통정식</span><span class="om-copy-pr">29,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="반반대통정식 복사">복사</button></div><p class="om-copy-ds">한우와 한돈 떡갈비 각 1개, 대통밥, 다양한 리필 가능한 밑반찬이 포함된 메뉴입니다.</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">03</span><span class="om-copy-nm">한돈대통정식</span><span class="om-copy-pr">25,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한돈대통정식 복사">복사</button></div><p class="om-copy-ds">옥빈관의 풍성한 차림에 쫀득한 식감의 돼지떡갈비와 대통밥을 함께 즐길 수 있는 행복한 음식</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">04</span><span class="om-copy-nm">한우 정식</span><span class="om-copy-pr">28,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한우 정식 복사">복사</button></div><p class="om-copy-ds">부드럽고 고소한 한우떡갈비와 전통의 맛과 풍성한 한식 상차림이 행복한 밥상</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">05</span><span class="om-copy-nm">반반 정식</span><span class="om-copy-pr">24,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="반반 정식 복사">복사</button></div><p class="om-copy-ds">한우떡갈비와 한돈떡갈비를 함께 즐길 수 있는 정식메뉴입니다.</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">06</span><span class="om-copy-nm">한돈 정식</span><span class="om-copy-pr">20,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한돈 정식 복사">복사</button></div><p class="om-copy-ds">돼지떡갈비(220g)+기본상차림1+공깃밥</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">07</span><span class="om-copy-nm">보리굴비 정식</span><span class="om-copy-pr">28,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="보리굴비 정식 복사">복사</button></div><p class="om-copy-ds">2인 이상 주문 가능</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">08</span><span class="om-copy-nm">[별미]우렁죽순초무침</span><span class="om-copy-pr">15,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="[별미]우렁죽순초무침 복사">복사</button></div><p class="om-copy-ds">담양의 죽순을 우렁과 옥빈관의 특제소스로 버무린 죽순초무침을 떡갈비와 함께 드시면 좋아요</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">09</span><span class="om-copy-nm">보리굴비 추가</span><span class="om-copy-pr">18,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="보리굴비 추가 복사">복사</button></div><span class="om-ci-tag">설명 제안 · 네이버 현재 공란</span><p class="om-copy-ds sug">보리굴비를 추가로 주문할 수 있는 메뉴입니다.</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">10</span><span class="om-copy-nm">한돈 떡갈비 추가</span><span class="om-copy-pr">13,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한돈 떡갈비 추가 복사">복사</button></div><p class="om-copy-ds">220g 떡갈비 추가메뉴</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">11</span><span class="om-copy-nm">한우 떡갈비 추가</span><span class="om-copy-pr">20,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="한우 떡갈비 추가 복사">복사</button></div><p class="om-copy-ds">1인분(220g) 추가메뉴</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">12</span><span class="om-copy-nm">새우장(포장판매)</span><span class="om-copy-pr">18,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="새우장(포장판매) 복사">복사</button></div><p class="om-copy-ds">담양 죽녹원 맛집 옥빈관의 인기 포장 메뉴입니다. 탱글탱글한 타이거새우로 만들어 짜지 않고 감칠맛이 살아있는 수제 간장새우장입니다. 떡갈비·대통밥 정식의 인기 밑반찬을 집에서도 즐길 수 있도록 깔끔하게 포장해 드리며, 담양 여행 선물이나 가족 반찬으로 추천합니다.</p></div>
+<div class="om-copy-item"><div class="om-ci-head"><span class="om-ci-no">13</span><span class="om-copy-nm">반반떡갈비</span><span class="om-copy-pr">16,000원</span><button type="button" class="om-copy-btn" data-om-copy="one" aria-label="반반떡갈비 복사">복사</button></div><span class="om-ci-tag">설명 제안 · 인쇄 메뉴판 기준 · 네이버 텍스트 메뉴에 추가 필요</span><p class="om-copy-ds sug">한우 떡갈비 1쪽과 한돈 떡갈비 1쪽을 함께 담아 포장해 드리는 떡갈비입니다.</p></div>
+            </div>
+            <div class="om-notes">
+              <ul>
+                <li><b>9 보리굴비 추가</b> — 네이버 설명이 공란이라 “보리굴비를 추가로 주문할 수 있는 메뉴입니다.”로 제안했습니다. 대표님 확인 후 확정해 주세요.</li>
+                <li><b>13 반반떡갈비 16,000</b> — 인쇄 메뉴판에만 있는 포장 판매 항목입니다. 네이버 텍스트 메뉴에 추가할지, 인쇄 메뉴판을 고칠지 먼저 정합니다.</li>
+                <li><b>14 대통보리굴비정식 33,000</b> — 구글에만 있어서 이 목록에 넣지 않았습니다. 실제 판매하면 이 목록에 추가합니다.</li>
+                <li>3 한돈대통정식 설명 끝 “행복한 음식”, 6 한돈 정식의 기호 나열 설명 등은 네이버 원문 그대로 두었습니다. 다듬을지 함께 정하면 좋겠습니다.</li>
+              </ul>
+            </div>
+          </section>
         </section>
 
         <!-- ===== 3. 다낭 한 달 살기 ===== -->
@@ -3646,7 +3942,7 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
   if(lockBtn2){ lockBtn2.addEventListener("click", lock); }
 
   /* ---------- 2) 화면 전환 ---------- */
-  var VIEWS = ["today","danang","blog","books","okb","prices","schedule","deadline","links"];
+  var VIEWS = ["today","danang","blog","books","okb","okbmenu","prices","schedule","deadline","links"];
 
   function fromHash(){
     var h = (location.hash || "").replace("#","");
@@ -4538,5 +4834,66 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
 })();
 </script>
 
+<script>
+/* 옥빈관 3채널 메뉴판 비교(#okbmenu) — 복사 버튼 + 체크 저장 */
+(function(){
+  "use strict";
+  function fallbackCopy(txt, done){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyTxt(txt, btn){
+    var ok=function(){
+      if(!btn.getAttribute("data-old")){ btn.setAttribute("data-old", btn.textContent); }
+      btn.textContent="복사됨 ✓"; btn.classList.add("done");
+      setTimeout(function(){ btn.textContent=btn.getAttribute("data-old"); btn.classList.remove("done"); }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fallbackCopy(txt, ok); });
+    } else { fallbackCopy(txt, ok); }
+  }
+  function itemText(card){
+    var nm=card.querySelector(".om-copy-nm"), pr=card.querySelector(".om-copy-pr"), ds=card.querySelector(".om-copy-ds");
+    var lines=[];
+    if(nm){ lines.push(nm.innerText.trim()); }
+    if(pr){ lines.push(pr.innerText.trim()); }
+    if(ds){ lines.push(ds.innerText.trim()); }
+    return lines.join("\n");
+  }
+  document.addEventListener("click", function(e){
+    var b=e.target.closest ? e.target.closest("[data-om-copy]") : null;
+    if(!b){ return; }
+    var mode=b.getAttribute("data-om-copy"), txt="";
+    if(mode==="all"){
+      var cards=document.querySelectorAll(".om-copy-item"), arr=[];
+      for(var i=0;i<cards.length;i++){ arr.push(itemText(cards[i])); }
+      txt=arr.join("\n\n");
+    } else {
+      var card=b.closest ? b.closest(".om-copy-item") : null;
+      if(card){ txt=itemText(card); }
+    }
+    if(txt){ copyTxt(txt, b); }
+  });
+
+  /* 체크리스트 저장 */
+  var KEY="desk.okbmenu.chk.v1";
+  var st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ st={}; }
+  var els=document.querySelectorAll("[data-om-chk]");
+  for(var j=0;j<els.length;j++){
+    (function(el){
+      var id=el.getAttribute("data-om-chk");
+      if(Object.prototype.hasOwnProperty.call(st,id)){ el.checked=!!st[id]; }
+      el.addEventListener("change", function(){
+        st[id]=!!el.checked;
+        try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+      });
+    })(els[j]);
+  }
+})();
+</script>
 </body>
 </html>
