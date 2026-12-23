@@ -1093,15 +1093,20 @@
   .om-src{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65;word-break:keep-all;}
   .om-src a{color:#0B5F58;font-weight:800;text-decoration:underline;text-underline-offset:2px;}
   .om-scroll{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;max-width:100%;}
-  table.om-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:1280px;font-size:13.5px;line-height:1.5;}
-  .om-tbl thead th{background:#0F172A;color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 9px;white-space:nowrap;border-bottom:2px solid #0F766E;vertical-align:bottom;}
+  table.om-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;font-size:13px;line-height:1.48;table-layout:fixed;}
+  .om-tbl thead th{background:#0F172A;color:#fff;font-size:13px;font-weight:800;text-align:left;padding:10px 8px;border-bottom:2px solid #0F766E;vertical-align:bottom;}
   .om-tbl thead th small{display:block;font-size:11px;font-weight:600;color:#94A3B8;margin-top:2px;letter-spacing:0;}
-  .om-tbl thead th.om-no-h{width:42px;min-width:42px;}
-  .om-tbl thead th.om-name-h{position:sticky;left:42px;z-index:6;background:#0F172A;box-shadow:2px 0 0 #1E293B;min-width:150px;}
-  .om-tbl tbody td,.om-tbl tbody th{padding:10px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #EEF2F7;vertical-align:top;}
+  .om-tbl thead th.om-no-h{width:38px;}
+  .om-tbl thead th.om-name-h{position:sticky;left:38px;z-index:6;background:#0F172A;box-shadow:2px 0 0 #1E293B;width:118px;}
+  .om-tbl thead th.om-c-naver{width:19%;}
+  .om-tbl thead th.om-c-kakao{width:16%;}
+  .om-tbl thead th.om-c-google{width:19%;}
+  .om-tbl thead th.om-c-print{width:13%;}
+  .om-tbl thead th.om-diff-h{width:17%;}
+  .om-tbl tbody td,.om-tbl tbody th{padding:9px 7px;border-bottom:1px solid #E2E8F0;border-right:1px solid #EEF2F7;vertical-align:top;}
   .om-tbl tbody tr:last-child td,.om-tbl tbody tr:last-child th{border-bottom:0;}
-  .om-tbl tbody td.om-no{position:sticky;left:0;z-index:4;width:42px;min-width:42px;text-align:center;font-weight:900;color:#0B5F58;background:#F1F5F9;font-variant-numeric:tabular-nums;}
-  .om-tbl tbody th.om-name{position:sticky;left:42px;z-index:3;width:150px;min-width:150px;max-width:150px;background:#F8FAFC;text-align:left;box-shadow:2px 0 0 #E2E8F0;font-weight:700;}
+  .om-tbl tbody td.om-no{position:sticky;left:0;z-index:4;width:38px;text-align:center;font-weight:900;color:#0B5F58;background:#F1F5F9;font-variant-numeric:tabular-nums;padding:9px 2px;}
+  .om-tbl tbody th.om-name{position:sticky;left:38px;z-index:3;width:118px;background:#F8FAFC;text-align:left;box-shadow:2px 0 0 #E2E8F0;font-weight:700;}
   .om-mname{display:block;font-size:14.5px;font-weight:900;color:var(--side);letter-spacing:-.02em;line-height:1.35;word-break:keep-all;}
   .om-mtag{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px;line-height:1.6;white-space:nowrap;}
   .om-tag-blue{background:#DBEAFE;color:#1D4ED8;border:1px solid #93C5FD;}
@@ -1112,12 +1117,12 @@
   .om-desc{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:#475569;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;}
   .om-desc.none{color:#94A3B8;}
   .om-none{display:inline-block;font-size:12.5px;font-weight:800;color:#94A3B8;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:2px 8px;}
-  .om-tbl td.om-c-naver{background:#F0FDFA;width:20%;min-width:200px;}
-  .om-tbl td.om-c-kakao{background:#FFFBEB;width:17%;min-width:170px;}
-  .om-tbl td.om-c-google{background:#F8FAFC;width:20%;min-width:200px;}
-  .om-tbl td.om-c-print{background:#FAFAF9;width:14%;min-width:140px;}
-  .om-tbl td.om-c-print .om-desc{font-size:12px;}
-  .om-tbl td.om-diff{width:15%;min-width:150px;font-size:12.5px;font-weight:800;color:#334155;line-height:1.5;word-break:keep-all;}
+  .om-tbl td.om-c-naver{background:#F0FDFA;}
+  .om-tbl td.om-c-kakao{background:#FFFBEB;}
+  .om-tbl td.om-c-google{background:#F8FAFC;}
+  .om-tbl td.om-c-print{background:#FAFAF9;}
+  .om-tbl td.om-c-print .om-desc{font-size:11.5px;}
+  .om-tbl td.om-diff{font-size:12px;font-weight:800;color:#334155;line-height:1.5;word-break:keep-all;}
   .om-tbl tr.lv-danger td.om-diff{background:#FEF2F2;color:#B42318;}
   .om-tbl tr.lv-warn td.om-diff{background:#FFFBEB;color:#92400E;}
   .om-tbl tr.lv-danger th.om-name,.om-tbl tr.lv-danger td.om-no{background:#FFF5F4;box-shadow:2px 0 0 #FECDCA;}
@@ -2111,11 +2116,11 @@
                   <tr>
                     <th scope="col" class="om-no-h">#</th>
                     <th scope="col" class="om-name-h">메뉴<small>네이버 표기 기준</small></th>
-                    <th scope="col">네이버 플레이스<small>가격 · 설명</small></th>
-                    <th scope="col">카카오맵<small>가격 · 설명</small></th>
-                    <th scope="col">구글 지도<small>가격 · 설명</small></th>
-                    <th scope="col">인쇄 메뉴판<small>네이버 이미지 1 = 구글 1번</small></th>
-                    <th scope="col">불일치<small>바로 고칠 곳</small></th>
+                    <th scope="col" class="om-c-naver">네이버 플레이스<small>가격 · 설명</small></th>
+                    <th scope="col" class="om-c-kakao">카카오맵<small>가격 · 설명</small></th>
+                    <th scope="col" class="om-c-google">구글 지도<small>가격 · 설명</small></th>
+                    <th scope="col" class="om-c-print">인쇄 메뉴판<small>네이버 이미지 1 = 구글 1번</small></th>
+                    <th scope="col" class="om-diff-h">불일치<small>바로 고칠 곳</small></th>
                   </tr>
                 </thead>
                 <tbody>
