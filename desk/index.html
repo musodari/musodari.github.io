@@ -1366,6 +1366,39 @@
     .om-atbl tbody th.om-at-nm{padding:2px 12px 9px;font-size:16px;}
     .om-atbl .om-at-n{display:inline;margin-left:5px;}
   }
+
+  /* ---------- 후에 황성 촬영 가이드 바로가기 카드 (2026-12-26 토 오전) ---------- */
+  .hue-guide{
+    display:flex;align-items:center;gap:13px;padding:16px 18px;
+    border-radius:18px;border:1px solid #E8CF9F;
+    background:
+      radial-gradient(420px 130px at 92% -30%, rgba(196,137,55,.30), transparent 70%),
+      linear-gradient(135deg,#0F172A 0%,#172A45 58%,#22405F 100%);
+    color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.16);
+    transition:transform .14s, box-shadow .14s;
+  }
+  .hue-guide:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(15,23,42,.22);}
+  .hue-guide:active{transform:scale(.99);}
+  .hue-guide .hg-ico{
+    flex:0 0 46px;width:46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:linear-gradient(145deg,#C48937,#E0B266);box-shadow:0 6px 14px rgba(196,137,55,.35);
+  }
+  .hue-guide .hg-body{flex:1 1 auto;min-width:0;}
+  .hue-guide .hg-t{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.32;color:#fff;}
+  .hue-guide .hg-s{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#C7D2E3;line-height:1.45;}
+  .hue-guide .hg-go{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    background:#F2C879;color:#1F180D;font-size:13.5px;font-weight:900;
+    border-radius:999px;padding:8px 13px;white-space:nowrap;
+  }
+  @media (max-width:760px){
+    .hue-guide{padding:14px 14px;gap:11px;border-radius:16px;}
+    .hue-guide .hg-ico{flex:0 0 42px;width:42px;height:42px;font-size:22px;}
+    .hue-guide .hg-t{font-size:16.5px;}
+    .hue-guide .hg-s{font-size:12.5px;}
+    .hue-guide .hg-go{padding:7px 10px;font-size:12.5px;}
+  }
 </style>
 
 </head>
@@ -1464,6 +1497,16 @@
         <!-- ===== 홈 (개편 이전 원페이지 박스 화면) ===== -->
         <section class="view on" id="view-today" aria-label="홈 · 오늘 브리핑">
           <div class="legacy">
+
+            <!-- ===== 후에 황성 촬영 가이드 바로가기 (2026-12-26 토 오전) ===== -->
+            <a class="hue-guide" href="./hue/" aria-label="후에 황성 촬영 가이드 — 지도·요약·0~8번 실전 대본 열기">
+              <span class="hg-ico" aria-hidden="true">👑</span>
+              <span class="hg-body">
+                <b class="hg-t">후에 황성 촬영 가이드 (지도·대본)</b>
+                <span class="hg-s">2026-12-26(토) 오전 · 확대 지도 + 요약 + 0~8번 실전 대본 — 내일 아침 들고 걸으며 보기</span>
+              </span>
+              <span class="hg-go" aria-hidden="true">열기 →</span>
+            </a>
 
             <!-- ===== 다낭 체류 수순 (12/25 금~) ===== -->
             <section class="card seq" aria-label="다낭 체류 수순">

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ko" data-eye="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F172A">
+<title>후에 황성 촬영 가이드 (지도·요약·0~8번 대본) | AI 에이전트 파트너스</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<style>
+  :root{
+    --side:#0F172A;
+    --side-2:#152238;
+    --teal:#0F766E;
+    --teal-2:#059669;
+    --teal-soft:#F0FDFA;
+    --teal-line:#B9E6DF;
+    --gold:#C48937;
+    --gold-soft:#FBF1DF;
+    --gold-line:#EBD6B0;
+    --bg:#F4F6FA;
+    --card:#FFFFFF;
+    --ink:#0F172A;
+    --sub:#475569;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --line-2:#EEF2F7;
+    --red:#B42318;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 22px rgba(15,23,42,.06);
+    --barh:52px;
+    --sf:20px;
+  }
+  html[data-eye="1"]{
+    --bg:#F6ECD6;
+    --card:#FFF9EA;
+    --ink:#221A10;
+    --sub:#4A3B26;
+    --muted:#77684F;
+    --line:#E3D5B5;
+    --line-2:#EDE2C8;
+    --teal:#0B5F58;
+    --teal-2:#0F766E;
+    --teal-soft:#F1EAD5;
+    --teal-line:#D6C498;
+    --side:#1F180D;
+    --gold:#9A6A22;
+    --gold-soft:#F5E8CD;
+    --gold-line:#DDC694;
+    --shadow:none;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Segoe UI',Roboto,sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-size:16px; line-height:1.62; letter-spacing:-0.01em;
+    word-break:keep-all; overflow-wrap:anywhere;
+    min-height:100vh;
+    padding-bottom:40px;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left;}
+  b{font-weight:900;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px;}
+
+  /* ---------- 상단 고정 바 (탭 + 글자 크기 + 눈 편한 색) ---------- */
+  .bar{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,.94); border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:saturate(1.4) blur(10px); backdrop-filter:saturate(1.4) blur(10px);
+  }
+  html[data-eye="1"] .bar{background:rgba(255,249,234,.96);}
+  .bar-in{
+    max-width:860px;margin:0 auto;min-height:var(--barh);
+    display:flex;align-items:center;gap:8px;padding:6px 12px;
+  }
+  .tabs{display:flex;gap:4px;flex:1 1 auto;min-width:0;background:var(--line-2);border-radius:999px;padding:3px;}
+  .tab{
+    flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;
+    border-radius:999px;padding:8px 6px;font-size:15px;font-weight:800;color:var(--sub);
+    transition:background .15s,color .15s;
+  }
+  .tab.on{background:var(--side);color:#fff;}
+  .tools{display:flex;gap:4px;flex:0 0 auto;}
+  .tool{
+    width:38px;height:38px;border-radius:11px;border:1px solid var(--line);
+    background:var(--card);color:var(--side);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:900;line-height:1;
+  }
+  .tool:active{transform:scale(.95);}
+  .tool[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    background:
+      radial-gradient(700px 240px at 88% -20%, rgba(196,137,55,.38), transparent 62%),
+      linear-gradient(160deg,#0F172A 0%,#14233B 62%,#1B304F 100%);
+    color:#fff;padding:24px 0 20px;border-bottom:3px solid var(--gold);
+  }
+  .hero .eyebrow{font-size:13.5px;font-weight:800;color:#F2C879;letter-spacing:.01em;}
+  .hero h1{font-size:clamp(25px,6.4vw,33px);font-weight:900;letter-spacing:-.03em;line-height:1.26;margin-top:6px;}
+  .hero .sub{margin-top:6px;font-size:14.5px;font-weight:600;color:#C7D2E3;line-height:1.5;}
+  .hero .back{
+    display:inline-flex;align-items:center;gap:5px;margin-top:13px;
+    font-size:13px;font-weight:700;color:#9FB0C8;
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;
+  }
+  .hero .back:active{background:rgba(255,255,255,.08);}
+
+  /* ---------- 패널 ---------- */
+  .panel{display:none;}
+  .panel.on{display:block;}
+
+  /* ---------- 요약·지도 ---------- */
+  .block{padding:18px 0 2px;}
+  .bh{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:19px;font-weight:900;color:var(--side);letter-spacing:-.02em;
+    margin-bottom:10px;
+  }
+  .bh .bs{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;}
+
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .fact{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 13px 12px;box-shadow:var(--shadow);
+  }
+  .fact.wide{grid-column:1 / -1;}
+  .fact .fl{display:block;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;}
+  .fact .fv{
+    display:block;font-size:18px;font-weight:900;color:var(--ink);
+    line-height:1.34;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .fact .fv small{font-size:13.5px;font-weight:800;color:var(--sub);}
+  .fact .fs{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.48;}
+  .fact.weather{border-color:#BFD8F2;background:#F3F8FE;}
+  html[data-eye="1"] .fact.weather{background:#F3EAD3;border-color:var(--gold-line);}
+  .fact.weather .fv{color:#1C4E8A;}
+  html[data-eye="1"] .fact.weather .fv{color:#3D2C10;}
+  .fact.walk{border-color:var(--teal-line);background:var(--teal-soft);}
+
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;
+    padding:9px 14px;border-radius:12px;border:1px solid var(--teal-line);
+    background:var(--card);color:var(--teal);font-size:14.5px;font-weight:800;line-height:1.3;
+  }
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .btn:active{transform:scale(.985);}
+
+  .map{margin:0 0 14px;}
+  .map a{
+    display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:var(--card);box-shadow:var(--shadow);
+  }
+  .map img{display:block;width:100%;height:auto;}
+  .map figcaption{margin-top:7px;font-size:13.5px;color:var(--sub);line-height:1.52;}
+  .map figcaption b{color:var(--ink);}
+  .map .tap{color:var(--teal);font-weight:800;white-space:nowrap;}
+
+  /* 코스 순서 (0~8) */
+  .rtable{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
+  .rrow{
+    display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;
+    width:100%;padding:11px 12px;border-top:1px solid var(--line-2);transition:background .12s;
+  }
+  .rrow:first-child{border-top:0;}
+  .rrow:active{background:var(--teal-soft);}
+  .rn{
+    width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
+    font-variant-numeric:tabular-nums;
+  }
+  .rrow.is-start .rn{background:var(--gold);}
+  .rt{display:block;font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.02em;}
+  .rm{display:block;font-size:12.5px;font-weight:800;color:var(--teal);margin-top:1px;font-variant-numeric:tabular-nums;}
+  .rd{display:block;font-size:13.5px;color:var(--sub);margin-top:2px;line-height:1.45;}
+  .rgo{font-size:12.5px;font-weight:800;color:var(--teal);white-space:nowrap;}
+  .rfoot{padding:9px 13px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--muted);line-height:1.5;background:var(--line-2);}
+
+  /* 한국 궁궐 비교 */
+  .cmp{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .cmp li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;}
+  .cmp .pair{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.4;letter-spacing:-.02em;
+  }
+  .cmp .pair .x{color:var(--gold);font-weight:900;}
+  .cmp .pair .kr{color:var(--teal);}
+  .cmp .note{display:block;font-size:13px;color:var(--sub);margin-top:3px;line-height:1.5;}
+  .cmp li.dyn{border-left:5px solid var(--gold);}
+  .cmp li.dyn .pair{font-size:16.5px;}
+  .cmp .dyn-n{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--gold);border-radius:999px;padding:2px 9px;margin-bottom:4px;}
+
+  /* 걷기·촬영 팁 */
+  .tips{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .tip{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;}
+  .tip .te{flex:0 0 auto;font-size:19px;line-height:1.35;}
+  .tip b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.42;letter-spacing:-.015em;}
+  .tip span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.5;}
+
+  /* 쉬는 곳 */
+  .cafes{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .cafes li{
+    display:flex;gap:10px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--gold-line);border-radius:14px;padding:11px 13px;
+  }
+  .cafes .ce{flex:0 0 auto;font-size:19px;line-height:1.35;}
+  .cafes b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.4;}
+  .cafes span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.5;}
+
+  /* ---------- 실전 대본 ---------- */
+  .chips{
+    position:sticky;top:var(--barh);z-index:90;
+    background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  html[data-eye="1"] .chips{background:var(--bg);}
+  .chips-in{
+    max-width:860px;margin:0 auto;padding:7px 10px;
+    display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+  }
+  .chips-in::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;min-width:36px;height:38px;padding:0 4px;border-radius:11px;
+    background:var(--card);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .chip.top{margin-left:auto;font-size:15px;color:var(--teal);background:var(--teal-soft);border-color:var(--teal-line);}
+
+  .legend{
+    margin-top:14px;padding:11px 13px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);
+    font-size:13.5px;color:var(--sub);line-height:1.7;
+  }
+  .legend b{color:var(--ink);}
+  .legend .lg + .lg{margin-top:5px;padding-top:6px;border-top:1px dashed var(--line);}
+
+  .cue{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;}
+  .cue-b{
+    display:inline-flex;align-items:center;white-space:nowrap;
+    font-size:12.5px;font-weight:900;letter-spacing:.02em;
+    border-radius:8px;padding:3px 8px;line-height:1.4;
+  }
+  .cue-b.stop{background:#FDE8E4;color:#B42318;border:1px solid #F5C4BC;}
+  .cue-b.walk{background:#E4F5EC;color:#1B6B45;border:1px solid #B7E2CC;}
+  .cue-b.rest{background:#FEF1D9;color:#8A5208;border:1px solid #EFD3A2;}
+  .cue-l{font-size:13.5px;font-weight:700;color:var(--muted);}
+
+  .cut{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:15px 15px 11px;margin-top:14px;
+    scroll-margin-top:calc(var(--barh) + 66px);
+  }
+  .cut-h{display:flex;align-items:center;gap:11px;padding-bottom:10px;border-bottom:2px solid var(--line-2);}
+  .cut-n{
+    flex:0 0 46px;width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(145deg,#0F766E,#059669);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:23px;font-weight:900;line-height:1;
+  }
+  .cut-t{min-width:0;}
+  .cut-t h2{font-size:19.5px;font-weight:900;color:var(--side);letter-spacing:-.02em;line-height:1.3;}
+  .cut-d{
+    display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--teal);
+    background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:999px;padding:2px 9px;
+  }
+  .cut-note{font-size:13.5px;font-weight:700;color:var(--sub);margin:10px 0 0;line-height:1.55;}
+  .cut-rest{margin-top:7px;}
+  .seg{padding-top:13px;}
+  .seg p{
+    font-size:var(--sf);line-height:1.8;font-weight:600;color:var(--ink);
+    letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .seg p b{font-weight:900;color:var(--ink);}
+  .cut-foot{display:flex;justify-content:flex-end;margin-top:12px;border-top:1px dashed var(--line);padding-top:9px;}
+  .next{
+    font-size:14px;font-weight:800;color:var(--teal);
+    background:var(--teal-soft);border:1px solid var(--teal-line);
+    border-radius:10px;padding:7px 11px;line-height:1.35;
+  }
+  .next:active{background:var(--teal-line);}
+
+  /* ---------- 푸터 ---------- */
+  footer.foot{margin-top:26px;padding:16px 0 8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7;}
+  footer.foot a{display:inline-flex;align-items:center;min-height:36px;padding:4px 11px;margin-bottom:8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:800;color:var(--teal);}
+  footer.foot p{font-size:12.5px;}
+
+  @media (max-width:400px){
+    .fact .fv{font-size:16.5px;}
+    .tab{font-size:14px;padding:8px 4px;}
+    .tool{width:36px;height:36px;}
+  }
+  @media (min-width:761px){
+    .facts{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .fact.wide{grid-column:span 2;}
+    .cut{padding:20px 22px 14px;}
+    .seg p{line-height:1.85;}
+  }
+  @media print{
+    .bar,.chips,.hero .back,.tools{display:none !important;}
+    .panel{display:block !important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body data-tab="summary">
+
+<!-- ===== 상단 고정 바 ===== -->
+<div class="bar">
+  <div class="bar-in">
+    <div class="tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" class="tab on" id="tab-summary" role="tab" data-tab="summary" aria-selected="true" aria-controls="panel-summary">📍 요약·지도</button>
+      <button type="button" class="tab" id="tab-script" role="tab" data-tab="script" aria-selected="false" aria-controls="panel-script">🎬 실전 대본 0~8</button>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="fsDown" aria-label="대본 글자 작게" title="글자 작게">A−</button>
+      <button type="button" class="tool" id="fsUp" aria-label="대본 글자 크게" title="글자 크게">A+</button>
+      <button type="button" class="tool" id="eyeBtn" aria-label="눈 편한 색으로 바꾸기" aria-pressed="false" title="눈 편한 색">🌙</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 히어로 ===== -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2026-12-26 (토) 오전 · 후에 황성 Đại Nội Huế</p>
+    <h1>👑 후에 황성 촬영 가이드</h1>
+    <p class="sub">지도 · 요약 · 0~8번 실전 대본 — 들고 걸으며 보는 모바일용</p>
+    <a class="back" href="../">← AI 에이전트 파트너스 홈으로</a>
+  </div>
+</header>
+
+<!-- ===== 패널 1: 요약·지도 ===== -->
+<section class="panel on" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+  <div class="wrap">
+
+    <section class="block" aria-label="오늘 한눈에">
+      <h2 class="bh">🧭 오늘 한눈에</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="fl">날짜</span>
+          <span class="fv">2026-12-26 (토) 오전</span>
+          <span class="fs">후에 둘째 날 · 센츄리 리버사이드 호텔 휴</span>
+        </div>
+        <div class="fact">
+          <span class="fl">체크아웃</span>
+          <span class="fv">12:00</span>
+          <span class="fs">10:05 그랩 → 호텔 10:25 도착 · 짐 정리</span>
+        </div>
+        <div class="fact">
+          <span class="fl">개장 (겨울)</span>
+          <span class="fv">07:00~17:30</span>
+          <span class="fs">매표 17:00까지 · 응오몬 문 입장</span>
+        </div>
+        <div class="fact">
+          <span class="fl">입장료</span>
+          <span class="fv">성인 200,000동</span>
+          <span class="fs">어린이 7~12세 40,000동</span>
+        </div>
+        <div class="fact wide weather">
+          <span class="fl">날씨</span>
+          <span class="fv">🌧 비 / 이슬비 95%</span>
+          <span class="fs">18~21℃ · 오전 07~10시 42~53% → 우산·우비, 미끄럼 주의</span>
+        </div>
+        <div class="fact wide walk">
+          <span class="fl">호텔 → 응오몬 문</span>
+          <span class="fv">🚶 도보 2.3km · 31분&nbsp; / &nbsp;🛵 그랩 2.5km · 7분</span>
+          <span class="fs">도보=트어엉띠엔 다리 경유 · 그랩=푸쑤언 다리 경유 · 07:00 출발 → 07:30 도착 (그랩은 07:20 출발)</span>
+        </div>
+        <div class="fact">
+          <span class="fl">출구</span>
+          <span class="fv">히엔년 문 (동문)</span>
+          <span class="fs">문 밖 도안 티 디엠 거리에서 그랩 · 호텔까지 7분</span>
+        </div>
+        <div class="fact">
+          <span class="fl">옷차림</span>
+          <span class="fv">어깨·무릎 가리는 옷</span>
+          <span class="fs">2026년 단속 강화 · 비 오는 날 팬츠·외투</span>
+        </div>
+      </div>
+      <div class="btnrow">
+        <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Century+Riverside+Hotel+Hue&amp;destination=Ng%E1%BB%8D+M%C3%B4n%2C+Hu%E1%BA%BF&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">🚶 도보 길찾기</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Century+Riverside+Hotel+Hue&amp;destination=Ng%E1%BB%8D+M%C3%B4n%2C+Hu%E1%BA%BF&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">🛵 그랩·오토바이</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ng%E1%BB%8D+M%C3%B4n+Hu%E1%BA%BF" target="_blank" rel="noopener noreferrer">📍 응오몬 문</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%E1%BA%A1i+N%E1%BB%99i+Hu%E1%BA%BF" target="_blank" rel="noopener noreferrer">🏯 후에 황성</a>
+      </div>
+    </section>
+
+    <section class="block" aria-label="지도">
+      <h2 class="bh">🗺️ 지도 <span class="bs">그림을 탭하면 원본 크기로 크게 열립니다</span></h2>
+      <figure class="map">
+        <a href="./hue-citadel-zoomed-map.png" target="_blank" rel="noopener" aria-label="후에 황성 내부 상세 코스 확대 지도 크게 보기">
+          <img src="./hue-citadel-zoomed-map.png" width="1680" height="2394" alt="후에 황성 내부 상세 코스 확대 지도 — 입구 ① 응오몬 문에서 ⑧ 히엔년 문 출구까지 시계방향 점선 코스, 촬영 스팟 ★, 휴식 카페 표시">
+        </a>
+        <figcaption><b>① 확대 상세 코스 지도</b> — ①~⑧ 번호·점선 코스·★ 촬영 스팟·휴식 카페. <span class="tap">탭해서 크게 보기 ↗</span></figcaption>
+      </figure>
+      <figure class="map">
+        <a href="./hue-hotel-to-gate-map.png" target="_blank" rel="noopener" aria-label="호텔에서 응오몬 문까지 노선 지도 크게 보기">
+          <img src="./hue-hotel-to-gate-map.png" width="1500" height="844" loading="lazy" alt="센츄리 리버사이드 호텔에서 트어엉띠엔 다리를 지나 응오몬 문까지 가는 도보 노선 지도 — 히엔년 문 출구·호아빈 문 표시">
+        </a>
+        <figcaption><b>② 호텔 → 응오몬 문 노선 지도</b> — 호텔 출발 ① → 트어엉띠엔 다리 → 응오몬 문 도착 ②. 히엔년 문(출구)·호아빈 문(어제 간 북문) 표시. <span class="tap">탭해서 크게 보기 ↗</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="block" aria-label="0~8번 코스 순서">
+      <h2 class="bh">🧭 0~8번 코스 순서 <span class="bs">누르면 그 대본으로 바로 갑니다</span></h2>
+      <div class="rtable">
+        <button type="button" class="rrow is-start" data-jump="c0">
+          <span class="rn" aria-hidden="true">0</span>
+          <span>
+            <span class="rt">입장 전 오프닝</span>
+            <span class="rm">07:30 입장 전 · 응오몬 문 광장 앞</span>
+            <span class="rd">어제 하이반 고개 21km · 베트남의 경복궁, 후에 황성</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c1">
+          <span class="rn" aria-hidden="true">1</span>
+          <span>
+            <span class="rt">응오몬 문 Ngọ Môn</span>
+            <span class="rm">07:30~07:50 · 정문 입장</span>
+            <span class="rd">★ 대표 샷 · 연못(호 타이딕) 반영 · 5개 문</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c2">
+          <span class="rn" aria-hidden="true">2</span>
+          <span>
+            <span class="rt">태화전 Điện Thái Hòa</span>
+            <span class="rm">07:50~08:10 · 정전</span>
+            <span class="rd">★ 금빛 용좌 · 80개 붉은 기둥 · 2024년 복원 개장</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c3">
+          <span class="rn" aria-hidden="true">3</span>
+          <span>
+            <span class="rt">대궁문 · 자금성 회랑</span>
+            <span class="rm">08:10~08:25 · 복원 공사(울타리 밖)</span>
+            <span class="rd">★ 빨간 회랑 · 비 피하는 1순위 장소</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c4">
+          <span class="rn" aria-hidden="true">4</span>
+          <span>
+            <span class="rt">세조묘 · 현임각 · 구정</span>
+            <span class="rm">08:25~08:50 · 사당</span>
+            <span class="rd">★ 청동 솥 9개(구정) · 17m 3층 누각 현임각</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c5">
+          <span class="rn" aria-hidden="true">5</span>
+          <span>
+            <span class="rt">디엔토궁 Cung Diên Thọ</span>
+            <span class="rm">08:50~09:10 · ☕ 휴식 1 (15~30분)</span>
+            <span class="rd">★ 연못 위 정자 · 연못 정자 카페에서 차 한 잔</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c6">
+          <span class="rn" aria-hidden="true">6</span>
+          <span>
+            <span class="rt">건정전 Điện Kiến Trung</span>
+            <span class="rm">09:10~09:35 · 가는 길에 쯔엉산 궁</span>
+            <span class="rd">★ 모자이크 외관 2층 전각 · 1923년 · 2024년 복원</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c7">
+          <span class="rn" aria-hidden="true">7</span>
+          <span>
+            <span class="rt">태평루 · 열시당</span>
+            <span class="rm">09:35~10:00 · ☕ 휴식 2 (필요하면)</span>
+            <span class="rd">★ 연못 반영 · 황제의 독서루 · 전통 극장 열시당</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <button type="button" class="rrow" data-jump="c8">
+          <span class="rn" aria-hidden="true">8</span>
+          <span>
+            <span class="rt">히엔년 문 Hiển Nhơn</span>
+            <span class="rm">10:00~10:05 · 동문 출구 · 엔딩</span>
+            <span class="rd">★ 성벽·해자 · 문 맞은편 Palm Coffee</span>
+          </span>
+          <span class="rgo">대본 →</span>
+        </button>
+        <div class="rfoot">시간은 사진 포함 여유 기준 · 안쪽 코스 약 2.8km · 사진 포함 2시간~2시간 30분 · 빨리 보려면 ④⑤를 줄여 07:30~09:40.</div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="한국 궁궐과 비교">
+      <h2 class="bh">🏯 한국 궁궐과 나란히</h2>
+      <ul class="cmp">
+        <li class="dyn">
+          <span class="dyn-n">왕조</span>
+          <div class="pair">응우옌 왕조 <span class="x">1802 ~ 1945</span></div>
+          <span class="note">조선 순조 때 시작해서 우리나라 광복 보름 뒤에 끝난 143년 왕조. 1945년 8월 30일, 마지막 황제 바오다이가 응오몬 문 위에서 옥새를 넘기고 끝났습니다.</span>
+        </li>
+        <li>
+          <div class="pair">응오몬 문 <span class="x">↔</span> <span class="kr">경복궁 광화문</span></div>
+          <span class="note">정문. 문이 다섯 개 — 가운데는 황제만, 양옆은 문무백관, 바깥은 군사와 말이 다녔습니다.</span>
+        </li>
+        <li>
+          <div class="pair">태화전 <span class="x">↔</span> <span class="kr">경복궁 근정전</span></div>
+          <span class="note">정전. 왕이 즉위하고 조회를 열고 외국 사신을 맞던 중심 공간. 13대 황제 전부가 이 안 옥좌에서 즉위.</span>
+        </li>
+        <li>
+          <div class="pair">세조묘 <span class="x">↔</span> <span class="kr">종묘</span></div>
+          <span class="note">역대 황제 위패를 모신 사당. 서울 종묘 같은 자리입니다.</span>
+        </li>
+        <li>
+          <div class="pair">건정전 <span class="x">↔</span> <span class="kr">덕수궁 석조전</span></div>
+          <span class="note">1923년 카이딘 황제 때 프랑스·이탈리아·베트남 양식을 섞어 지은 2층 전각. 마지막 황제 바오다이와 남프엉 황후 가족이 살던 집.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="걷기 촬영 팁">
+      <h2 class="bh">🎥 걷기 · 촬영 팁</h2>
+      <ul class="tips">
+        <li class="tip"><span class="te" aria-hidden="true">⏱</span><div><b>서서 20초 → 걷기 20초 → 디테일 15초</b><span>한 구간을 멈춰 서서 얘기하고, 걸으며 이어 가고, 마지막에 가까이 디테일 한 컷.</span></div></li>
+        <li class="tip"><span class="te" aria-hidden="true">🔇</span><div><b>멘트 후 5~10초 무음 풍경 촬영</b><span>말을 멈추고 빗방울·처마 낙수·연못 반영을 조용히 담습니다. 편집할 때 숨 쉴 틈이 됩니다.</span></div></li>
+        <li class="tip"><span class="te" aria-hidden="true">😊</span><div><b>더듬어도 웃으며 이어가기</b><span>틀리면 끊지 말고 “어, 잠깐만요. 쉽게 말하면요~” 하고 다음 줄로. 그게 진짜 현장감입니다.</span></div></li>
+        <li class="tip"><span class="te" aria-hidden="true">🎬</span><div><b>실제 녹화 16~18분 → 편집본 10~12분 / 9편 쇼츠</b><span>컷당 1분 30초~2분 30초 · 체류 2시간 30분~3시간 · 컷 시작은 손가락 숫자 0~8 → 3초 쉬고 출발.</span></div></li>
+        <li class="tip"><span class="te" aria-hidden="true">☔</span><div><b>비 피하는 1순위 = ③ 자금성 회랑</b><span>열시당 실내, 태화전 처마, 각 전각 회랑도 좋습니다. 돌·벽돌 바닥은 미끄럼 주의 — 밑창 마모 적은 운동화.</span></div></li>
+        <li class="tip"><span class="te" aria-hidden="true">📷</span><div><b>흐린 날 노출 · 빈 화면</b><span>밝기 +, HDR, 하늘은 빼고 지붕·처마·기둥 위주. 07:30~08:30은 사람이 적어 응오몬·태화전을 사람 없이 담기 좋습니다. 우산은 투명·검정 단색.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="쉬는 곳">
+      <h2 class="bh">☕ 쉬는 곳 · 카페</h2>
+      <ul class="cafes">
+        <li><span class="ce" aria-hidden="true">☕</span><div><b>⑤ 디엔토궁 연못 정자 카페</b><span>휴식 1 · 15~30분 · 연못 위 정자(쯔엉주따 Trường Du Tạ) 안 카페. 차 한 잔 시켜 놓고 앉기.</span></div></li>
+        <li><span class="ce" aria-hidden="true">☕</span><div><b>⑦ 태평루 · 꼬하 정원 매점</b><span>휴식 2 · 필요하면 차·음료 한 잔. 태평루 앞 연못과 정원 곁.</span></div></li>
+        <li><span class="ce" aria-hidden="true">☕</span><div><b>출구 맞은편 Palm Coffee</b><span>히엔년 문 밖 · 엔딩 뒤 따뜻한 커피 한 잔 마시고 그랩 호출.</span></div></li>
+      </ul>
+    </section>
+
+    <div class="btnrow" style="margin-top:18px">
+      <button type="button" class="btn primary" data-jump="c0">🎬 실전 대본 0번부터 보기 →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 패널 2: 실전 대본 0~8 ===== -->
+<section class="panel" id="panel-script" role="tabpanel" aria-labelledby="tab-script">
+  <div class="chips" id="chips">
+    <div class="chips-in" aria-label="컷 번호 빨리 가기">
+      <button type="button" class="chip" data-jump="c0">0</button>
+      <button type="button" class="chip" data-jump="c1">1</button>
+      <button type="button" class="chip" data-jump="c2">2</button>
+      <button type="button" class="chip" data-jump="c3">3</button>
+      <button type="button" class="chip" data-jump="c4">4</button>
+      <button type="button" class="chip" data-jump="c5">5</button>
+      <button type="button" class="chip" data-jump="c6">6</button>
+      <button type="button" class="chip" data-jump="c7">7</button>
+      <button type="button" class="chip" data-jump="c8">8</button>
+      <button type="button" class="chip top" id="toTop" aria-label="맨 위로">↑</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="legend">
+      <div class="lg"><span class="cue-b stop">멈춤</span> 발밑 안전하게 세우고 천천히 읽기 &nbsp; <span class="cue-b walk">걷기</span> 짧게 말하며 주변 비추기 &nbsp; <span class="cue-b rest">휴식</span> 카메라 끄고 차·커피 마시며 쉬기</div>
+      <div class="lg"><b>틀려도 OK</b> — 끊지 말고 웃으면서 <b>“어, 잠깐만요. 쉽게 말하면요~”</b> 하고 다음 줄로. 화면 오른쪽 <b>A− / A+</b>로 글자 크기, <b>🌙</b>로 눈 편한 색.</div>
+    </div>
+
+    <div class="script-cards">
+    <article class="cut" id="c0" aria-label="0번 대본 · 입장 전 오프닝">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">0</span>
+        <div class="cut-t">
+          <h2>입장 전 오프닝</h2>
+          <span class="cut-d">0번 · 약 1분 20초</span>
+        </div>
+      </header>
+      <p class="cut-note">🎬 녹화 시작 → 손가락 숫자 0 → 3초 쉬고 출발!</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">응오몬 문 광장 앞</span></div>
+        <p>안녕하세요. 최디터입니다.<br>
+오늘은 12월 26일 토요일 아침이고요.<br>
+어제 오토바이로 하이반 고개 21킬로미터를 넘어서,<br>
+여기 베트남 후에까지 왔습니다.</p>
+        <p>지금 제 뒤에 보이는 곳이<br>
+베트남의 경복궁, <b>후에 황성</b>입니다.<br>
+비도 조금씩 오고, 공기도 촉촉하네요.</p>
+        <p>오늘 체크아웃이 낮 12시라서요.<br>
+아침 일찍 들어와서<br>
+한 바퀴 쭉 돌면서 담아 보려고 합니다.</p>
+        <p>1802년부터 1945년까지.<br>
+조선 순조 때 시작해서,<br>
+우리나라 광복 보름 뒤에 끝난 왕조 이야기.<br>
+저랑 같이 천천히 걸어 보실까요?</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c1">다음 → 1번 · 응오몬 문 · 정문 입구</button>
+      </footer>
+    </article>
+    <article class="cut" id="c1" aria-label="1번 대본 · 응오몬 문 · 정문 입구">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">1</span>
+        <div class="cut-t">
+          <h2>응오몬 문 · 정문 입구</h2>
+          <span class="cut-d">1번 · 약 1분 50초</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 1 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">문 앞 연못(호 타이딕) 바라보며</span></div>
+        <p>여기가 정문, <b>응오몬 문</b>입니다.<br>
+우리 경복궁 광화문 같은 자리죠.</p>
+        <p>아래를 보면 문이 다섯 개예요.<br>
+가운데 문은 오직 황제만 다녔습니다.<br>
+양옆은 문무백관, 바깥은 군사와 말이죠.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">문 쪽으로 천천히 이동</span></div>
+        <p>잠깐, 이 문을 잘 기억해 두세요.<br>
+이 문이 시작이자, 마지막이거든요.</p>
+        <p>1945년 8월 30일.<br>
+우리나라가 광복되고 딱 보름 뒤에요.<br>
+마지막 황제 바오다이가<br>
+이 문 위에서 옥새를 넘겨줬습니다.</p>
+        <p>5만 명 앞에서요.<br>
+그날로 143년 왕조가 끝난 거죠.<br>
+아, 비 오니까 바닥이 좀 미끄럽네요.<br>
+조심조심 들어가 보겠습니다.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c2">다음 → 2번 · 태화전</button>
+      </footer>
+    </article>
+    <article class="cut" id="c2" aria-label="2번 대본 · 태화전">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">2</span>
+        <div class="cut-t">
+          <h2>태화전</h2>
+          <span class="cut-d">2번 · 약 2분</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 2 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">태화전 정면 계단 앞</span></div>
+        <p>들어오자마자 딱 보이는 정전.<br>
+여기가 <b>태화전</b>입니다.<br>
+우리 경복궁 <b>근정전</b>이랑 똑같은 자리예요.</p>
+        <p>왕이 즉위하고, 조회를 열고,<br>
+외국 사신을 맞던 중심 공간이죠.</p>
+        <p>재밌는 건요.<br>
+초대 자롱 황제부터 마지막 바오다이까지,<br>
+<b>13대 황제 전부</b>가 이 안의 옥좌에서 즉위했대요.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">안쪽 금빛 기둥·용좌 비추기</span></div>
+        <p>와, 색감 한번 보세요.<br>
+우리 조선 궁궐이 단청의 단아한 맛이라면,<br>
+여긴 붉은 기둥에 황금빛 용이 번쩍입니다.</p>
+        <p>전쟁으로 망가졌던 걸<br>
+2024년 11월에 다시 복원해서 열었다네요.<br>
+새로 칠해서 그런지 눈이 번쩍 뜨입니다.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c3">다음 → 3번 · 대궁문 · 자금성 회랑</button>
+      </footer>
+    </article>
+    <article class="cut" id="c3" aria-label="3번 대본 · 대궁문 · 자금성 회랑">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">3</span>
+        <div class="cut-t">
+          <h2>대궁문 · 자금성 회랑</h2>
+          <span class="cut-d">3번 · 약 1분 40초</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 3 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">붉은 회랑 아래로 들어가며</span></div>
+        <p>자, 비가 제법 오니까<br>
+이 붉은 회랑 아래로 쓱 들어왔습니다.</p>
+        <p>여기 <b>대궁문</b>이랑 안쪽 <b>자금성</b> 구역은요,<br>
+지금 복원 공사가 한창이에요.<br>
+울타리 밖에서만 볼 수 있습니다.</p>
+        <p>원래 160개가 넘는 건물이 있었는데요.<br>
+1947년, 1968년 전쟁을 겪으면서<br>
+겨우 10개 남짓만 살아남았대요.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">회랑 끝까지 비추며</span></div>
+        <p>그런데 비 오는 날 이 붉은 기둥 사이를 걸으니,<br>
+오히려 더 고요하고 운치 있네요.<br>
+여기가 딱, 무편집 롱테이크 명장면 같습니다.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c4">다음 → 4번 · 세조묘 · 현임각 · 구정</button>
+      </footer>
+    </article>
+    <article class="cut" id="c4" aria-label="4번 대본 · 세조묘 · 현임각 · 구정">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">4</span>
+        <div class="cut-t">
+          <h2>세조묘 · 현임각 · 구정</h2>
+          <span class="cut-d">4번 · 약 2분</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 4 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">구정 청동 솥 9개 앞</span></div>
+        <p>여긴 <b>세조묘</b>와 <b>현임각</b>, 그리고 <b>구정</b>입니다.<br>
+우리 서울 <b>종묘</b> 같은 곳이에요.<br>
+역대 황제 위패를 모시는 사당이죠.</p>
+        <p>신기한 규칙이 하나 있었대요.<br>
+여기엔 <b>황후도 못 들어갔다고</b> 합니다.<br>
+유교 예법이 정말 엄격했나 봐요.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">청동 솥 9개를 천천히 훑으며</span></div>
+        <p>지금 보시는 솥 아홉 개가 <b>구정</b>입니다.<br>
+제일 무거운 게 2.5톤이나 된대요.</p>
+        <p>여기에 베트남의 산, 강, 새, 특산물이<br>
+17가지씩 새겨져 있습니다.<br>
+옛날엔 이게 통일 국가의 보물 목록이었던 거죠.</p>
+        <p>전쟁 때도 단 하나도 안 깨지고<br>
+이 자리 그대로 버텼다고 합니다.</p>
+        <p>참고로 위패 중엔요.<br>
+폐위된 왕 두 명하고, 프랑스로 떠난 바오다이 위패는<br>
+여기 없다고 하네요.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c5">다음 → 5번 · 디엔토궁 · 연못 정자 휴식</button>
+      </footer>
+    </article>
+    <article class="cut" id="c5" aria-label="5번 대본 · 디엔토궁 · 연못 정자 휴식">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">5</span>
+        <div class="cut-t">
+          <h2>디엔토궁 · 연못 정자 휴식</h2>
+          <span class="cut-d">5번 · 약 2분 30초</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 5 → 3초 쉬고 시작</p>
+      <p class="cut-rest"><span class="cue-b rest">휴식 1</span> <span class="cue-l">15~30분 쉬었다 가세요!</span></p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">연못 위 정자 카페에 앉아서</span></div>
+        <p>휴, 절반쯤 왔습니다.<br>
+여긴 황태후들이 사시던 <b>디엔토궁</b>이에요.<br>
+전쟁 속에서도 거의 온전히 살아남은 궁입니다.</p>
+        <p>마침 안에 이렇게 <b>연못 정자 카페</b>가 있어서요.<br>
+차 한 잔 시켜 놓고 잠깐 앉았습니다.</p>
+        <p>아, 여행 와서 촬영하시는 분들께<br>
+어제 겪은 소소한 팁 하나 드릴까요?</p>
+        <p>어제 고프로 배터리가 가방 안에서 뜨거워지면서<br>
+살짝 부풀어 올랐거든요.<br>
+정말 깜짝 놀랐습니다.<br>
+부푼 배터리는 절대 충전하지 마시고,<br>
+비행기에도 실으시면 안 됩니다.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">정자 주변 연못과 정원 비추기</span></div>
+        <p>어쨌든 이렇게 15분쯤 쉬고 나니까<br>
+다리도 좀 풀리고 좋네요.<br>
+자, 이제 후반부 보러 가겠습니다.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c6">다음 → 6번 · 건정전</button>
+      </footer>
+    </article>
+    <article class="cut" id="c6" aria-label="6번 대본 · 건정전">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">6</span>
+        <div class="cut-t">
+          <h2>건정전</h2>
+          <span class="cut-d">6번 · 약 2분</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 6 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">건정전 화려한 정면 앞</span></div>
+        <p>우와, 분위기가 확 바뀌죠?<br>
+여기가 <b>건정전</b>입니다.</p>
+        <p>아까 말씀드렸던 것처럼,<br>
+우리 서울 <b>덕수궁 석조전</b>을 떠올리시면 딱 맞아요.</p>
+        <p>1923년 카이딘 황제가요.<br>
+프랑스풍, 이탈리아풍, 베트남 전통을<br>
+한꺼번에 섞어서 지은 궁전입니다.</p>
+        <p>서양 문물이 밀려오던 시기.<br>
+조선도, 베트남도 비슷한 선택을 했네요.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">도자기 모자이크 클로즈업</span></div>
+        <p>1947년 전쟁으로 완전히 무너졌던 걸,<br>
+2024년에 다시 복원해서 열었습니다.</p>
+        <p>여기가 바로 <b>마지막 황제 바오다이</b>와<br>
+<b>남프엉 황후</b> 가족이 살던 집이고요.<br>
+1945년 퇴위 선언문도 여기서 준비했다고 합니다.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c7">다음 → 7번 · 태평루 · 열시당</button>
+      </footer>
+    </article>
+    <article class="cut" id="c7" aria-label="7번 대본 · 태평루 · 열시당">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">7</span>
+        <div class="cut-t">
+          <h2>태평루 · 열시당</h2>
+          <span class="cut-d">7번 · 약 1분 50초</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 7 → 3초 쉬고 시작</p>
+      <p class="cut-rest"><span class="cue-b rest">휴식 2</span> <span class="cue-l">필요하면 차·음료 한 잔</span></p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">태평루 연못 건너편</span></div>
+        <p>여긴 <b>태평루</b>입니다.<br>
+황제가 복잡한 정무 내려놓고<br>
+책 읽고 시 쓰던 독서 정자예요.</p>
+        <p>지붕이랑 기둥마다 도자기 모자이크가<br>
+참 아기자기합니다.<br>
+연못에 비치는 모습이 예쁘죠?</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">열시당 쪽으로 천천히 이동</span></div>
+        <p>조금 지나면 베트남에서 가장 오래된 왕실 극장<br>
+<b>열시당</b>도 보입니다.<br>
+비가 부슬부슬 내려서 그런지<br>
+사람도 적고 아주 차분하네요.</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c8">다음 → 8번 · 히엔년 문 출구 · 엔딩</button>
+      </footer>
+    </article>
+    <article class="cut" id="c8" aria-label="8번 대본 · 히엔년 문 출구 · 엔딩">
+      <header class="cut-h">
+        <span class="cut-n" aria-hidden="true">8</span>
+        <div class="cut-t">
+          <h2>히엔년 문 출구 · 엔딩</h2>
+          <span class="cut-d">8번 · 약 1분 50초</span>
+        </div>
+      </header>
+      <p class="cut-note">👉 손가락 숫자 8 → 3초 쉬고 시작</p>
+      <div class="seg">
+        <div class="cue"><span class="cue-b walk">걷기</span><span class="cue-l">히엔년 문(동문) 빠져나오며</span></div>
+        <p>자, 이제 동쪽 출구 <b>히엔년 문</b>으로 나옵니다.<br>
+아침에 정문으로 들어와서,<br>
+휴식 포함 2시간 반 넘게 걸었네요.</p>
+        <p>어제 낮에 제가 길 잘못 들어서 구경했던 북문,<br>
+<b>호아빈 문</b>도 생각납니다.<br>
+그 문 위엔 사방무사루 카페도 있다죠.</p>
+      </div>
+      <div class="seg">
+        <div class="cue"><span class="cue-b stop">멈춤</span><span class="cue-l">성벽과 해자를 배경으로 마무리</span></div>
+        <p>오늘 돌아보니까요.<br>
+143년 응우옌 왕조의 화려한 시작과 전쟁의 상처,<br>
+그리고 광복 보름 뒤 <b>1번 그 응오몬 문</b>에서의 마지막까지.<br>
+한 편의 드라마를 본 기분입니다.</p>
+        <p>저는 맞은편 카페에서 따뜻한 커피 한 잔 마시고,<br>
+호텔로 돌아가 체크아웃 준비하겠습니다.</p>
+        <p>지금까지 최디터였습니다.<br>
+같이 걸어 주셔서 고맙습니다!</p>
+      </div>
+      <footer class="cut-foot">
+        <button type="button" class="next" data-jump="c0">↑ 0번으로 돌아가기</button>
+      </footer>
+    </article>
+    </div>
+
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="../">← AI 에이전트 파트너스 홈으로</a>
+    <p>2026-12-26(토) 오전 · 후에 황성(Đại Nội Huế) 촬영 가이드 · 지도 좌표 OpenStreetMap 실측(© OpenStreetMap contributors, ODbL) · 경로 거리·시간 Google Maps 2026-12-25 조회 기준. 개장시간·요금은 매표소에서 한 번 더 확인하세요.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var panels = {
+    summary: document.getElementById('panel-summary'),
+    script: document.getElementById('panel-script')
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-jump]'));
+  var cuts = Array.prototype.slice.call(document.querySelectorAll('.cut'));
+  var current = 'summary';
+
+  function show(name){
+    if(!panels[name]) name = 'summary';
+    current = name;
+    Object.keys(panels).forEach(function(k){
+      panels[k].classList.toggle('on', k === name);
+    });
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.body.setAttribute('data-tab', name);
+  }
+
+  function setChip(id){
+    chips.forEach(function(c){
+      c.classList.toggle('on', c.getAttribute('data-jump') === id);
+    });
+  }
+
+  function jump(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var isCut = /^c[0-8]$/.test(id);
+    show(isCut ? 'script' : 'summary');
+    try{ history.replaceState(null, '', '#' + id); }catch(e){ location.hash = id; }
+    if(isCut) setChip(id);
+    requestAnimationFrame(function(){
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var jumpEl = e.target.closest ? e.target.closest('[data-jump]') : null;
+    if(jumpEl){
+      e.preventDefault();
+      jump(jumpEl.getAttribute('data-jump'));
+      return;
+    }
+    var tabEl = e.target.closest ? e.target.closest('.tab') : null;
+    if(tabEl){
+      e.preventDefault();
+      var name = tabEl.getAttribute('data-tab');
+      show(name);
+      try{ history.replaceState(null, '', '#' + name); }catch(err){}
+      if(name === 'script') setChip('c0');
+      window.scrollTo(0, 0);
+      return;
+    }
+    var topEl = e.target.closest ? e.target.closest('#toTop') : null;
+    if(topEl){
+      e.preventDefault();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  });
+
+  function fromHash(){
+    var h = (location.hash || '').replace('#', '');
+    if(/^c[0-8]$/.test(h)){
+      show('script');
+      setChip(h);
+      setTimeout(function(){
+        var el = document.getElementById(h);
+        if(el) el.scrollIntoView({block:'start'});
+      }, 30);
+    } else if(h === 'script'){
+      show('script');
+      setChip('c0');
+    } else {
+      show(h === 'summary' ? 'summary' : 'summary');
+    }
+  }
+  window.addEventListener('hashchange', fromHash);
+
+  // 스크롤 위치에 따라 칩 0~8 강조
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking || current !== 'script') return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var barH = parseFloat(getComputedStyle(root).getPropertyValue('--barh')) || 52;
+      var line = barH + 100;
+      var cur = cuts.length ? cuts[0].id : null;
+      cuts.forEach(function(c){
+        if(c.getBoundingClientRect().top <= line) cur = c.id;
+      });
+      if(cur) setChip(cur);
+    });
+  }, {passive:true});
+
+  // 대본 글자 크기 A− / A+
+  var sf = 20;
+  try{ sf = parseInt(localStorage.getItem('hue.sf') || '20', 10) || 20; }catch(e){}
+  function applySf(){
+    sf = Math.max(15, Math.min(36, sf));
+    root.style.setProperty('--sf', sf + 'px');
+    try{ localStorage.setItem('hue.sf', String(sf)); }catch(e){}
+  }
+  document.getElementById('fsUp').addEventListener('click', function(){ sf += 2; applySf(); });
+  document.getElementById('fsDown').addEventListener('click', function(){ sf -= 2; applySf(); });
+  applySf();
+
+  // 눈 편한 색 (크림 바탕 + 어두운 글씨)
+  var eye = false;
+  try{ eye = localStorage.getItem('hue.eye') === '1'; }catch(e){}
+  var eyeBtn = document.getElementById('eyeBtn');
+  function applyEye(){
+    root.setAttribute('data-eye', eye ? '1' : '0');
+    eyeBtn.setAttribute('aria-pressed', eye ? 'true' : 'false');
+    eyeBtn.textContent = eye ? '☀️' : '🌙';
+  }
+  eyeBtn.addEventListener('click', function(){ eye = !eye; applyEye(); });
+  applyEye();
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
