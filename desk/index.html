@@ -1401,6 +1401,60 @@
   }
 </style>
 
+<style id="gosi-css">
+  /* ---------- 🛍️ 스마트스토어 상품정보고시 9종 직접 수정 (2026-12-29) ---------- */
+  .gosi-prog{display:flex;align-items:center;gap:10px;margin:2px 0 12px;}
+  .gosi-bar{flex:1 1 auto;height:12px;border-radius:999px;background:#E6EDF5;overflow:hidden;}
+  .gosi-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0F766E,#10B981);transition:width .25s;}
+  .gosi-prog-t{flex:0 0 auto;font-size:14px;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .gosi-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;}
+  .gosi-all{min-height:50px;padding:10px 18px;border-radius:12px;background:linear-gradient(135deg,#0F766E,#059669);color:#fff;font-size:15.5px;font-weight:900;box-shadow:0 4px 12px rgba(5,150,105,.24);white-space:nowrap;text-align:center;}
+  .gosi-all:active{transform:scale(.98);}
+  .gosi-all.done{background:#047857;}
+  .gosi-lnk{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:8px 15px;border-radius:12px;border:1.5px solid var(--teal-line);background:#fff;color:#0B5F58;font-size:14.5px;font-weight:900;white-space:nowrap;}
+  .gosi-lnk:hover{background:#F0FDFA;}
+  .gosi-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+  .gosi-item{border:1.5px solid var(--line);border-radius:14px;padding:14px 15px 13px;background:#fff;transition:.14s;}
+  .gosi-item.done{background:#F3FBF6;border-color:#8FD8B2;}
+  .gosi-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px;}
+  .gosi-no{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0F172A;color:#fff;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .gosi-item.done .gosi-no{background:#059669;}
+  .gosi-title{flex:1 1 220px;min-width:0;line-height:1.35;}
+  .gosi-name{font-size:19px;font-weight:900;color:var(--side);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;}
+  .gosi-code{display:inline-block;margin-left:4px;font-size:13px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums;vertical-align:middle;white-space:nowrap;}
+  .gosi-hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto;}
+  .gosi-cp{flex:0 0 auto;min-height:44px;padding:6px 15px;border-radius:10px;border:1.5px solid var(--teal-line);background:#fff;color:#0B5F58;font-size:14.5px;font-weight:900;white-space:nowrap;text-align:center;}
+  .gosi-cp:hover{background:#F0FDFA;}
+  .gosi-cp:active{transform:scale(.97);}
+  .gosi-cp.done{background:#059669;border-color:#059669;color:#fff;}
+  .gosi-cp.item{background:#F0FDFA;border-color:#99E6DA;font-size:13.5px;}
+  .gosi-done{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px;border-radius:10px;border:1.5px solid #CFE7E2;background:#fff;cursor:pointer;font-size:14.5px;font-weight:900;color:var(--sub);white-space:nowrap;}
+  .gosi-done input{position:absolute;opacity:0;pointer-events:none;}
+  .gosi-done .box{flex:0 0 24px;width:24px;height:24px;font-size:14px;margin-top:0;}
+  .gosi-done input:checked + .box{background:var(--teal-2);border-color:var(--teal-2);}
+  .gosi-done input:checked ~ .gosi-done-t{color:#065F46;}
+  .gosi-fields{display:flex;flex-direction:column;gap:7px;}
+  .gosi-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:9px 11px 10px;border:1px solid var(--line-2);border-radius:12px;background:#FCFDFF;}
+  .gosi-f{grid-column:1 / -1;font-size:13.5px;font-weight:900;color:#475569;letter-spacing:-.01em;line-height:1.4;word-break:keep-all;}
+  .gosi-v{min-width:0;font-size:18px;font-weight:900;color:#0B3B36;background:#F0FDFA;border:1px solid #B9E6DF;border-radius:9px;padding:5px 10px;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;}
+  .gosi-note{margin-top:8px;font-size:13.5px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px dashed #FCD34D;border-radius:10px;padding:8px 11px;line-height:1.55;word-break:keep-all;}
+  .gosi-note b{color:#78350F;}
+  .gosi-foot{margin-top:13px;font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all;}
+  .gosi-foot b{color:var(--sub);}
+  @media (min-width:761px){
+    .gosi-row{grid-template-columns:minmax(150px,210px) minmax(0,1fr) auto;gap:8px 10px;}
+    .gosi-f{grid-column:auto;}
+  }
+  @media (max-width:760px){
+    .gosi-hbtns{margin-left:0;width:100%;}
+    .gosi-hbtns .gosi-cp.item{flex:1 1 auto;}
+    .gosi-done{flex:0 0 auto;}
+    .gosi-all{flex:1 1 100%;}
+    .gosi-lnk{flex:1 1 100%;}
+    .gosi-v{font-size:17.5px;}
+  }
+</style>
+
 </head>
 <body class="locked">
 
@@ -1498,6 +1552,16 @@
         <section class="view on" id="view-today" aria-label="홈 · 오늘 브리핑">
           <div class="legacy">
 
+            <!-- ===== 🛍️ 스마트스토어 고시 9종 직접 수정 카드 바로가기 (2026-12-29) ===== -->
+            <a class="hue-guide" href="#prices" data-nav="prices" aria-label="스마트스토어 상품정보고시 9종 직접 수정 카드 열기 — 7몰 가격·배송비 탭">
+              <span class="hg-ico" aria-hidden="true">🛍️</span>
+              <span class="hg-body">
+                <b class="hg-t">스마트스토어 상품정보고시 9종 직접 수정 (녹원네이처)</b>
+                <span class="hg-s">판매자센터에서 최샘이 직접 복붙할 9종 문구 — [7몰 가격] 탭 맨 위 카드 · 원클릭 복사 · 완료 체크</span>
+              </span>
+              <span class="hg-go" aria-hidden="true">열기 →</span>
+            </a>
+
             <!-- ===== 🎓 무료 특강 랜딩페이지 바로가기 (2026-12-28 월 저녁) ===== -->
             <a class="hue-guide" href="https://musodari.github.io/ai-team-class/" target="_blank" rel="noopener" aria-label="🎓 무료 특강 랜딩페이지 (초안) — 새 창에서 열기">
               <span class="hg-ico" aria-hidden="true">🎓</span>
@@ -1593,8 +1657,8 @@
     <li class="seq-item">
       <span class="sq-no" aria-hidden="true">6</span>
       <div class="sq-body">
-        <div class="sq-h"><span class="sq-time">확인 대기</span><span class="sq-t">쿠팡 9858205576 최샘 직접 수정 · 신규 3종 후속 · 옥빈관 카카오 소식 게시·4대째→3대째 · 4인 AI 협업 8장면 · 특강 신청 정보</span></div>
-        <p class="sq-n"><b>녹원네이처</b>: 쿠팡 9858205576은 최샘이 Wing에서 직접(10kg 옵션 삭제·2kg 10,800원·제목 10kg 제거·새 상세) · 스마트스토어 원본 제목 10kg 제거 · 신규 3종 쿠팡 승인·토스 노출·B37 '곤드레' · 송장 14열 양식 적용 여부.</p>
+        <div class="sq-h"><span class="sq-time">확인 대기</span><span class="sq-t">스마트스토어 고시 9종 직접 수정 · 쿠팡 9858205576 최샘 직접 수정 · 신규 3종 후속 · 옥빈관 카카오 소식 게시·4대째→3대째 · 4인 AI 협업 8장면 · 특강 신청 정보</span></div>
+        <p class="sq-n"><b>녹원네이처</b>: 쿠팡 9858205576은 최샘이 Wing에서 직접(10kg 옵션 삭제·2kg 10,800원·제목 10kg 제거·새 상세) · 스마트스토어 원본 제목 10kg 제거 · 신규 3종 쿠팡 승인·토스 노출·B37 '곤드레' · 송장 14열 양식 적용 여부 · <b>스마트스토어 상품정보고시 9종 직접 수정</b>(판매자센터 복붙 카드 — [7몰 가격] 탭 맨 위).</p>
         <p class="sq-n"><b>옥빈관</b>: 카카오 소식(카드형) <b>'등록' 완료 여부 미확인</b> · litt.ly/okbingwan '4대째'→'3대째' 통일 · 3채널(네이버 13145594·카카오 8486851·구글) 재실측. <b>AI 영상팀</b>: v3 94.9 BPM 청취 후 <b>4인 AI 협업·역동 8장면 리뉴얼</b>(오프라인·온라인 수업·해수다·칠판 다짐) · AI 영상 제작 폴더는 내 드라이브 루트 → 50 개인·미디어로 옮길지. <b>특강</b>: 날짜·구글 폼·문의 채널 확정 시 랜딩 교체. 그 밖에 후에 가이드 지메일 초안 승인·유네스코 3줄·토스뱅크 보안 메일도 대기입니다.</p>
         <div class="sq-btns">
           <a class="dbtn ghost" href="https://docs.google.com/spreadsheets/d/1eYsSal0NtlQmqnxX2BtcLZH0eID2MeypO4_kWUOdv-E/edit" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📋</span> 원시트 체크관리</a>
@@ -2924,8 +2988,8 @@
     <li class="seq-item">
       <span class="sq-no" aria-hidden="true">6</span>
       <div class="sq-body">
-        <div class="sq-h"><span class="sq-time">확인 대기</span><span class="sq-t">쿠팡 9858205576 최샘 직접 수정 · 신규 3종 후속 · 옥빈관 카카오 소식 게시·4대째→3대째 · 4인 AI 협업 8장면 · 특강 신청 정보</span></div>
-        <p class="sq-n"><b>녹원네이처</b>: 쿠팡 9858205576은 최샘이 Wing에서 직접(10kg 옵션 삭제·2kg 10,800원·제목 10kg 제거·새 상세) · 스마트스토어 원본 제목 10kg 제거 · 신규 3종 쿠팡 승인·토스 노출·B37 '곤드레' · 송장 14열 양식 적용 여부.</p>
+        <div class="sq-h"><span class="sq-time">확인 대기</span><span class="sq-t">스마트스토어 고시 9종 직접 수정 · 쿠팡 9858205576 최샘 직접 수정 · 신규 3종 후속 · 옥빈관 카카오 소식 게시·4대째→3대째 · 4인 AI 협업 8장면 · 특강 신청 정보</span></div>
+        <p class="sq-n"><b>녹원네이처</b>: 쿠팡 9858205576은 최샘이 Wing에서 직접(10kg 옵션 삭제·2kg 10,800원·제목 10kg 제거·새 상세) · 스마트스토어 원본 제목 10kg 제거 · 신규 3종 쿠팡 승인·토스 노출·B37 '곤드레' · 송장 14열 양식 적용 여부 · <b>스마트스토어 상품정보고시 9종 직접 수정</b>(판매자센터 복붙 카드 — [7몰 가격] 탭 맨 위).</p>
         <p class="sq-n"><b>옥빈관</b>: 카카오 소식(카드형) <b>'등록' 완료 여부 미확인</b> · litt.ly/okbingwan '4대째'→'3대째' 통일 · 3채널(네이버 13145594·카카오 8486851·구글) 재실측. <b>AI 영상팀</b>: v3 94.9 BPM 청취 후 <b>4인 AI 협업·역동 8장면 리뉴얼</b>(오프라인·온라인 수업·해수다·칠판 다짐) · AI 영상 제작 폴더는 내 드라이브 루트 → 50 개인·미디어로 옮길지. <b>특강</b>: 날짜·구글 폼·문의 채널 확정 시 랜딩 교체. 그 밖에 후에 가이드 지메일 초안 승인·유네스코 3줄·토스뱅크 보안 메일도 대기입니다.</p>
         <div class="sq-btns">
           <a class="dbtn ghost" href="https://docs.google.com/spreadsheets/d/1eYsSal0NtlQmqnxX2BtcLZH0eID2MeypO4_kWUOdv-E/edit" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📋</span> 원시트 체크관리</a>
@@ -4333,6 +4397,240 @@
             </div>
           </div>
 
+          <!-- ===== 🛍️ 스마트스토어 상품정보고시 9종 직접 수정 (2026-12-29) ===== -->
+          <section class="card gosi-card" id="gosi9" aria-label="스마트스토어 상품정보고시 9종 직접 수정">
+            <div class="card-h">
+              <span class="ico" aria-hidden="true">🛍️</span>
+              <h2>스마트스토어 상품정보고시 9종 직접 수정</h2>
+              <span class="cnt" id="gosiCnt">0 / 9 완료</span>
+            </div>
+            <p class="card-sub"><b>스마트스토어 판매자센터</b>에서 최샘이 직접 고칠 <b>녹원네이처 상품정보고시 9종</b> 복붙용 문구입니다. 12-29 넥스트엔진 9종 수정·6몰 49건 송신 성공 뒤 남은 <b>스마트스토어 원본</b> 작업입니다. 바뀌는 항목만 담았으니, 바꿀 칸마다 <b>[복사]</b>를 눌러 값만 붙여넣고, 고친 상품은 <b>[완료]</b>에 체크하세요. 체크 표시는 이 브라우저에만 저장됩니다.</p>
+            <div class="gosi-prog"><div class="gosi-bar" aria-hidden="true"><i id="gosiBar"></i></div><span class="gosi-prog-t" id="gosiProgT">0 / 9종 완료</span></div>
+            <div class="gosi-tools">
+              <button type="button" class="gosi-all" data-gosi-all="1">9종 전체 복사 (상품명 · 항목 → 값)</button>
+              <a class="gosi-lnk" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener noreferrer">🛍️ 스마트스토어 판매자센터 열기 ↗</a>
+            </div>
+            <div class="gosi-list">
+
+              <article class="gosi-item" data-gosi-item="1">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">1</span>
+                  <div class="gosi-title"><h3 class="gosi-name">국내산 데친 곤드레나물 1kg</h3> <span class="gosi-code">NE 9550326035</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="1" aria-label="국내산 데친 곤드레나물 1kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-1" data-gosi-chk="gosi-1"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-1-1">1팩 1kg, 선택 옵션에 따라 1팩 또는 2팩</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-1-1" aria-label="국내산 데친 곤드레나물 1kg 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="2">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">2</span>
+                  <div class="gosi-title"><h3 class="gosi-name">국내산 생우엉채 1kg</h3> <span class="gosi-code">NE 8686471388</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="2" aria-label="국내산 생우엉채 1kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-2" data-gosi-chk="gosi-2"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-2-1">1팩 1kg, 선택 옵션에 따라 1팩 또는 2팩</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-2-1" aria-label="국내산 생우엉채 1kg 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="3">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">3</span>
+                  <div class="gosi-title"><h3 class="gosi-name">국산 목이버섯 30g</h3> <span class="gosi-code">NE 9451249408</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="3" aria-label="국산 목이버섯 30g 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-3" data-gosi-chk="gosi-3"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 내용물의 용량(중량)</span>
+                    <span class="gosi-v" id="gosiV-3-1">1팩 30g</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-3-1" aria-label="국산 목이버섯 30g 용량(중량) 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 수량</span>
+                    <span class="gosi-v" id="gosiV-3-2">1팩 30g</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-3-2" aria-label="국산 목이버섯 30g 포장단위별 수량 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-3-3">1팩 30g, 선택 옵션에 따라 1개, 2개 또는 3개</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-3-3" aria-label="국산 목이버섯 30g 상품구성 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">품목 또는 명칭</span>
+                    <span class="gosi-v" id="gosiV-3-4">국산 목이버섯</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-3-4" aria-label="국산 목이버섯 30g 품목 또는 명칭 값 복사">복사</button>
+                  </div>
+                </div>
+                <p class="gosi-note"><b>참고</b> — 포장단위별 크기는 그대로(농산물로 크기가 일정하지 않음) · 단위가격 총 용량이 80.000으로 남아 있습니다(30.000으로 바꿀지 확인).</p>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="4">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">4</span>
+                  <div class="gosi-title"><h3 class="gosi-name">국내산 건쑥부쟁이 80g</h3> <span class="gosi-code">NE 6358066001</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="4" aria-label="국내산 건쑥부쟁이 80g 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-4" data-gosi-chk="gosi-4"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">품목 또는 명칭</span>
+                    <span class="gosi-v" id="gosiV-4-1">건조 나물(건쑥부쟁이)</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-4-1" aria-label="국내산 건쑥부쟁이 80g 품목 또는 명칭 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="5">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">5</span>
+                  <div class="gosi-title"><h3 class="gosi-name">국내산 채 생도라지 500g/1kg</h3> <span class="gosi-code">NE 3131569635</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="5" aria-label="국내산 채 생도라지 500g/1kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-5" data-gosi-chk="gosi-5"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-5-1">500g/ 1kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-5-1" aria-label="국내산 채 생도라지 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+                <p class="gosi-note"><b>별도 확인</b> — 11번가·옥션·지마켓 전용판매가 17,500원 충돌로 이 3몰 고시는 미송신입니다.</p>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="6">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">6</span>
+                  <div class="gosi-title"><h3 class="gosi-name">수입산 생우엉채 1kg</h3> <span class="gosi-code">NE 6868710299</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="6" aria-label="수입산 생우엉채 1kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-6" data-gosi-chk="gosi-6"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-6-1">1팩 1kg, 선택 옵션에 따라 1팩 또는 2팩</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-6-1" aria-label="수입산 생우엉채 1kg 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="7">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">7</span>
+                  <div class="gosi-title"><h3 class="gosi-name">수입산 삶은 고사리 1kg/2kg</h3> <span class="gosi-code">NE 6526151428</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="7" aria-label="수입산 삶은 고사리 1kg/2kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-7" data-gosi-chk="gosi-7"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 내용물의 용량(중량)</span>
+                    <span class="gosi-v" id="gosiV-7-1">1kg/ 2kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-7-1" aria-label="수입산 삶은 고사리 용량(중량) 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 수량</span>
+                    <span class="gosi-v" id="gosiV-7-2">1kg/ 2kg 포장별 중량</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-7-2" aria-label="수입산 삶은 고사리 포장단위별 수량 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 크기</span>
+                    <span class="gosi-v" id="gosiV-7-3">1kg/ 2kg 포장 규격</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-7-3" aria-label="수입산 삶은 고사리 포장단위별 크기 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-7-4">1kg/ 2kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-7-4" aria-label="수입산 삶은 고사리 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+                <p class="gosi-note"><b>별도 확인</b> — 토스 카테고리 반려. 추천 카테고리: 식품 &gt; 신선식품 &gt; 채소류 &gt; 나물/잎줄기채소 &gt; 고사리</p>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="8">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">8</span>
+                  <div class="gosi-title"><h3 class="gosi-name">수입산 생도라지채 1kg/2kg</h3> <span class="gosi-code">NE 8075725131</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="8" aria-label="수입산 생도라지채 1kg/2kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-8" data-gosi-chk="gosi-8"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 내용물의 용량(중량)</span>
+                    <span class="gosi-v" id="gosiV-8-1">1kg/ 2kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-8-1" aria-label="수입산 생도라지채 용량(중량) 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 수량</span>
+                    <span class="gosi-v" id="gosiV-8-2">압축 1팩(옵션에 따라 1kg/ 2kg)</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-8-2" aria-label="수입산 생도라지채 포장단위별 수량 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-8-3">1kg/ 2kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-8-3" aria-label="수입산 생도라지채 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="gosi-item" data-gosi-item="9">
+                <div class="gosi-head">
+                  <span class="gosi-no" aria-hidden="true">9</span>
+                  <div class="gosi-title"><h3 class="gosi-name">수입 통도라지 2kg/4kg</h3> <span class="gosi-code">NE 6503355927</span></div>
+                  <div class="gosi-hbtns">
+                    <button type="button" class="gosi-cp item" data-gosi-copy-item="9" aria-label="수입 통도라지 2kg/4kg 문구 전체 복사">상품 전체 복사</button>
+                    <label class="gosi-done"><input type="checkbox" id="gosiChk-9" data-gosi-chk="gosi-9"><span class="box" aria-hidden="true">✓</span><span class="gosi-done-t">완료</span></label>
+                  </div>
+                </div>
+                <div class="gosi-fields">
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 내용물의 용량(중량)</span>
+                    <span class="gosi-v" id="gosiV-9-1">2kg/ 4kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-9-1" aria-label="수입 통도라지 용량(중량) 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">포장단위별 수량</span>
+                    <span class="gosi-v" id="gosiV-9-2">압축 1팩(옵션에 따라 2kg/ 4kg)</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-9-2" aria-label="수입 통도라지 포장단위별 수량 값 복사">복사</button>
+                  </div>
+                  <div class="gosi-row">
+                    <span class="gosi-f">상품구성</span>
+                    <span class="gosi-v" id="gosiV-9-3">2kg/ 4kg</span>
+                    <button type="button" class="gosi-cp" data-gosi-copy="gosiV-9-3" aria-label="수입 통도라지 상품구성 값 복사">복사</button>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+            <p class="gosi-foot"><b>표기 그대로</b> — 넥스트엔진에 저장된 값과 같은 글자입니다(500g/ 1kg · 1kg/ 2kg · 2kg/ 4kg처럼 <b>/</b> 앞에 공백 없음). 바뀌지 않는 항목은 적지 않았습니다.<br><b>근거</b> — 2026-12-29 넥스트엔진 상품정보고시 9종 수정·6몰 송신 결과의 복붙용 문구(6절). 별도 확인 2건: 국내산 채 생도라지 11번가·옥션·지마켓 전용판매가 충돌 미송신 · 수입산 삶은 고사리 토스 카테고리 반려.</p>
+          </section>
+
           <section class="card" aria-label="7몰 비교표">
             <div class="mp-badges" aria-label="요약 배지">
               <span class="mp-badge red">🚨 롯데ON 22종 전원 품절 (12-21 오전 실측 → 오후 17종 판매중·5종 품절)</span>
@@ -5224,6 +5522,7 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
     {id:"1228-rooftop-fb", d:"2026-12-28", done:true, t:"✅ 호텔 옥상 노을 셀카 보정 v2 + 페이스북 전체 공개 게시 완료", n:"downloads/rooftop-sunset-retouched-v2-2026-12-28.jpg · 얼굴·모자·옷·폰 유지, 하늘·물결 노을빛만 보정 · 위쪽 하늘 넓힌 v2 · 첫 장 v2 → 손그림 2장 순서 · 개인 프로필 전체 공개"},
     {id:"1228-kalakala-6step", d:"2026-12-29", done:true, t:"✅ 카라카라 6단계 손그림 인포그래픽 완성 — '최샘 × 루비 | 카라카라 26.8초 숏폼 제작 6단계'(01:44)", n:"ChatGPT(최디터 Free) 이미지 한도 도달·설정에 계정 전환 미노출 → 예전 손그림(22225) 화풍 레퍼런스로 루비가 직접 제작 · downloads/kalakala-6step-handdrawn-style-ref-2026-12-29.png · 한글·숫자 선명·오타 0개"},
     {id:"1228-ai-folder", d:"2026-12-28", t:"[확인] AI 영상 제작 폴더 — 내 드라이브 루트에 생성 → 50 개인·미디어로 이동 여부", n:"AI 영상 제작(1Xefas…) 이 내 드라이브 루트에 있어 마스터 7개 원칙 밖 · 3칸 폴더와 시범 2건 수납 상태 · 이동은 최샘 승인 뒤"},
+    {id:"1229-smartstore-gosi", d:"2026-12-29", t:"🛍️ 스마트스토어 상품정보고시 9종 직접 수정 — 판매자센터에서 복붙 (녹원네이처)", n:"12-29 넥스트엔진 9종 수정·6몰 49건 송신 성공 뒤 남은 스마트스토어 원본 작업 · 파트너스 [7몰 가격] 탭 맨 위 '고시 9종' 카드에서 칸별 원클릭 복사 + 완료 체크(브라우저 저장) · 별도 확인: 국내산 채 생도라지 3몰 전용판매가 17,500원 충돌 미송신 · 수입산 삶은 고사리 토스 카테고리 반려(추천: 식품 > 신선식품 > 채소류 > 나물/잎줄기채소 > 고사리)", links:[{u:"https://musodari.github.io/desk/#prices", l:"🛍️ 고시 9종 복붙 카드 열기"},{u:"https://sell.smartstore.naver.com/", l:"🛍️ 판매자센터"}]},
   ];
 
   var CHK_KEY = "desk.checks.v1";
@@ -5826,6 +6125,101 @@ window.addEventListener("error", function(e){ try{ document.documentElement.setA
         upd();
       });
     })(els[j]);
+  }
+  upd();
+})();
+</script>
+<script>
+/* 🛍️ 스마트스토어 상품정보고시 9종 — 복사 버튼 · 완료 체크 저장 (2026-12-29) */
+(function(){
+  "use strict";
+  function fbCopy(txt, cb){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.top = "-9999px"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(cb){ cb(ok); }
+  }
+  function flash(btn){
+    if(!btn.getAttribute("data-old")){ btn.setAttribute("data-old", btn.textContent); }
+    btn.textContent = "복사됨 ✓"; btn.classList.add("done");
+    clearTimeout(btn._gosiT);
+    btn._gosiT = setTimeout(function(){
+      btn.textContent = btn.getAttribute("data-old");
+      btn.classList.remove("done");
+    }, 1600);
+  }
+  function copyTxt(txt, btn){
+    if(!txt){ return; }
+    var ok = function(){ flash(btn); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fbCopy(txt, ok); });
+    } else { fbCopy(txt, ok); }
+  }
+  function itemText(art){
+    var out = [];
+    var nm = art.querySelector(".gosi-name"), cd = art.querySelector(".gosi-code");
+    if(nm){ out.push((nm.textContent || "").trim() + (cd ? " (" + (cd.textContent || "").trim() + ")" : "")); }
+    var rows = art.querySelectorAll(".gosi-row");
+    for(var i=0;i<rows.length;i++){
+      var f = rows[i].querySelector(".gosi-f"), v = rows[i].querySelector(".gosi-v");
+      if(f && v){ out.push((f.textContent || "").trim() + " → " + (v.textContent || "").trim()); }
+    }
+    return out.join("\n");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-gosi-copy],[data-gosi-copy-item],[data-gosi-all]") : null;
+    if(!b){ return; }
+    if(b.hasAttribute("data-gosi-copy")){
+      var el = document.getElementById(b.getAttribute("data-gosi-copy"));
+      if(el){ copyTxt((el.textContent || "").trim(), b); }
+      return;
+    }
+    if(b.hasAttribute("data-gosi-copy-item")){
+      var art = b.closest(".gosi-item");
+      if(art){ copyTxt(itemText(art), b); }
+      return;
+    }
+    if(b.hasAttribute("data-gosi-all")){
+      var arts = document.querySelectorAll(".gosi-item"), arr = [];
+      for(var i=0;i<arts.length;i++){ arr.push(itemText(arts[i])); }
+      if(arr.length){ copyTxt(arr.join("\n\n"), b); }
+    }
+  });
+
+  var KEY = "desk.gosi9.v1";
+  var st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ st = {}; }
+  var items = document.querySelectorAll(".gosi-item");
+  function upd(){
+    var done = 0, total = items.length;
+    for(var i=0;i<items.length;i++){
+      var chk = items[i].querySelector("[data-gosi-chk]");
+      var on = !!(chk && chk.checked);
+      items[i].classList.toggle("done", on);
+      if(on){ done++; }
+    }
+    var c = document.getElementById("gosiCnt");
+    if(c){ c.textContent = done + " / " + total + " 완료"; }
+    var pt = document.getElementById("gosiProgT");
+    if(pt){ pt.textContent = (total > 0 && done === total) ? "🎉 9종 모두 완료!" : done + " / " + total + "종 완료"; }
+    var bar = document.getElementById("gosiBar");
+    if(bar){ bar.style.width = (total ? Math.round(done * 100 / total) : 0) + "%"; }
+  }
+  for(var i=0;i<items.length;i++){
+    (function(art){
+      var chk = art.querySelector("[data-gosi-chk]");
+      if(!chk){ return; }
+      var id = chk.getAttribute("data-gosi-chk");
+      if(Object.prototype.hasOwnProperty.call(st, id)){ chk.checked = !!st[id]; }
+      chk.addEventListener("change", function(){
+        st[id] = !!chk.checked;
+        try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+        upd();
+      });
+    })(items[i]);
   }
   upd();
 })();
