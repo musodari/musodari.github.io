@@ -1455,6 +1455,60 @@
   }
 </style>
 
+<style id="book26-css">
+  /* ---------- 📘 《AI 에이전트와 함께하는 스마트스토어 운영 A to Z》 책 프로젝트 카드 (2026-12-29 확정) ---------- */
+  .book26-card{
+    position:relative;overflow:hidden;
+    border:1.5px solid #C3D0FB;
+    background:
+      radial-gradient(520px 190px at 100% -10%, rgba(79,70,229,.16), transparent 70%),
+      linear-gradient(180deg,#FFFFFF 0%,#F5F7FF 100%);
+    box-shadow:0 10px 26px rgba(30,58,138,.12);
+    padding-left:31px;
+  }
+  .book26-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#1D4ED8,#4F46E5 55%,#0F766E);}
+  .book26-top{display:flex;align-items:center;gap:12px;}
+  .book26-ico{flex:0 0 52px;width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;background:linear-gradient(145deg,#1D4ED8,#4F46E5);box-shadow:0 6px 14px rgba(29,78,216,.30);}
+  .book26-ht{flex:1 1 auto;min-width:0;}
+  .book26-kicker{display:block;font-size:13px;font-weight:900;color:#1D4ED8;letter-spacing:.01em;}
+  .book26-title{margin-top:2px;font-size:22px;font-weight:900;letter-spacing:-.025em;line-height:1.34;color:#0F172A;word-break:keep-all;overflow-wrap:anywhere;}
+  .book26-sub{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #D9E1FA;font-size:15.5px;font-weight:800;color:#1E293B;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+  .book26-sum{margin:9px 0 0;padding:0 2px;font-size:14.5px;font-weight:700;color:#475569;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .book26-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px;}
+  .book26-btn{display:flex;align-items:center;gap:11px;min-height:60px;padding:12px 15px;border-radius:14px;border:1.5px solid #C7D2FE;background:#FFFFFF;color:#0F172A;box-shadow:0 3px 10px rgba(30,58,138,.07);transition:transform .13s, box-shadow .13s, border-color .13s;}
+  .book26-btn:hover{border-color:#6366F1;box-shadow:0 8px 18px rgba(30,58,138,.14);transform:translateY(-1px);}
+  .book26-btn:active{transform:scale(.99);}
+  .book26-btn.primary{background:linear-gradient(135deg,#1D4ED8,#4F46E5);border-color:#1D4ED8;color:#fff;box-shadow:0 8px 18px rgba(29,78,216,.26);}
+  .book26-btn.primary:hover{border-color:#1E40AF;box-shadow:0 10px 22px rgba(29,78,216,.32);}
+  .book26-bi{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#EEF2FF;}
+  .book26-btn.primary .book26-bi{background:rgba(255,255,255,.18);}
+  .book26-bn{flex:1 1 auto;min-width:0;display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+  .book26-bg{flex:0 0 auto;font-size:17px;font-weight:900;color:#6366F1;}
+  .book26-btn.primary .book26-bg{color:#fff;}
+  .book26-foot{margin-top:12px;font-size:13px;color:#64748B;line-height:1.6;word-break:keep-all;}
+  .book26-guide{
+    border-color:#B9C6FB;
+    background:
+      radial-gradient(420px 130px at 92% -30%, rgba(99,102,241,.42), transparent 70%),
+      linear-gradient(135deg,#0F1B3D 0%,#1B2A5C 58%,#2B3D86 100%);
+  }
+  .book26-guide .hg-ico{background:linear-gradient(145deg,#1D4ED8,#6366F1);box-shadow:0 6px 14px rgba(29,78,216,.35);}
+  .book26-guide .hg-go{background:#C7D2FE;color:#1E1B4B;}
+  @media (max-width:760px){
+    .book26-card{padding-left:23px;}
+    .book26-ico{flex:0 0 44px;width:44px;height:44px;font-size:24px;border-radius:13px;}
+    .book26-top{gap:10px;}
+    .book26-title{font-size:18.5px;}
+    .book26-kicker{font-size:12.5px;}
+    .book26-sub{font-size:14.5px;padding:9px 12px;margin-top:12px;}
+    .book26-sum{font-size:13.5px;}
+    .book26-links{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:13px;}
+    .book26-btn{min-height:56px;padding:11px 12px;gap:10px;}
+    .book26-bn{font-size:16px;}
+    .book26-bi{flex:0 0 34px;width:34px;height:34px;font-size:18px;}
+  }
+</style>
+
 </head>
 <body class="locked">
 
@@ -1551,6 +1605,16 @@
         <!-- ===== 홈 (개편 이전 원페이지 박스 화면) ===== -->
         <section class="view on" id="view-today" aria-label="홈 · 오늘 브리핑">
           <div class="legacy">
+
+            <!-- ===== 📘 책 쓰기 — 스마트스토어 A to Z 목차 바로가기 (2026-12-29) ===== -->
+            <a class="hue-guide book26-guide" href="#books" data-nav="books" aria-label="📘 책 쓰기 — 스마트스토어 A to Z 목차 — 교재·출판 탭 열기">
+              <span class="hg-ico" aria-hidden="true">📘</span>
+              <span class="hg-body">
+                <b class="hg-t">책 쓰기 — 스마트스토어 A to Z 목차</b>
+                <span class="hg-s">《AI 에이전트와 함께하는 스마트스토어 운영 A to Z》 19장 최종 목차 + 드라이브 3칸 폴더 — [교재·출판] 탭 맨 위 카드</span>
+              </span>
+              <span class="hg-go" aria-hidden="true">열기 →</span>
+            </a>
 
             <!-- ===== 🛍️ 스마트스토어 고시 9종 직접 수정 카드 바로가기 (2026-12-29) ===== -->
             <a class="hue-guide" href="#prices" data-nav="prices" aria-label="스마트스토어 상품정보고시 9종 직접 수정 카드 열기 — 7몰 가격·배송비 탭">
@@ -3847,6 +3911,42 @@
               <span class="cb-d">5부 15장</span>
             </div>
           </div>
+
+          <!-- ===== 📘 《AI 에이전트와 함께하는 스마트스토어 운영 A to Z》 책 프로젝트 (2026-12-29 확정) ===== -->
+          <section class="card book26-card" id="book26" aria-label="AI 에이전트와 함께하는 스마트스토어 운영 A to Z — 19장 최종 목차와 책 폴더">
+            <div class="book26-top">
+              <span class="book26-ico" aria-hidden="true">📘</span>
+              <div class="book26-ht">
+                <span class="book26-kicker">2026-12-29 확정 · 새 책 프로젝트</span>
+                <h2 class="book26-title">《AI 에이전트와 함께하는 스마트스토어 운영 A to Z》</h2>
+              </div>
+            </div>
+            <p class="book26-sub">부제: 하나씩, 천천히 한 걸음씩 · 19장 + 부록 6종 (2026-12-29 확정)</p>
+            <p class="book26-sum">고구마 월 1억·현장 강의 노하우 · 4대 소유자 일치 · 통장 3개 분리 · 매 장 공통 실습 5단계 · 크롬+Google 드라이브 통일</p>
+            <div class="book26-links">
+              <a class="book26-btn primary" href="https://docs.google.com/document/d/1dUI3xIPnUOSWzLB27Q3L1BaivSghCLEmVa3c9jUeZLE/edit" target="_blank" rel="noopener noreferrer" aria-label="개편 목차 최종안 (문서본) — 새 창에서 열기">
+                <span class="book26-bi" aria-hidden="true">📄</span>
+                <span class="book26-bn">개편 목차 최종안 (문서본)</span>
+                <span class="book26-bg" aria-hidden="true">↗</span>
+              </a>
+              <a class="book26-btn" href="https://drive.google.com/drive/folders/1bfssuSind4DNgwV_VIuppwviSZdTTkMR" target="_blank" rel="noopener noreferrer" aria-label="책 폴더 전체 (3칸) — 새 창에서 열기">
+                <span class="book26-bi" aria-hidden="true">📚</span>
+                <span class="book26-bn">책 폴더 전체 (3칸)</span>
+                <span class="book26-bg" aria-hidden="true">↗</span>
+              </a>
+              <a class="book26-btn" href="https://drive.google.com/drive/folders/1qxHZOTTBOBhqa0IW7Oz34vTDZXV6N_Tg" target="_blank" rel="noopener noreferrer" aria-label="01 넣을 곳 (녹화·자료) — 새 창에서 열기">
+                <span class="book26-bi" aria-hidden="true">📥</span>
+                <span class="book26-bn">01 넣을 곳 (녹화·자료)</span>
+                <span class="book26-bg" aria-hidden="true">↗</span>
+              </a>
+              <a class="book26-btn" href="https://drive.google.com/drive/folders/1PKx2qrAmpzpLBEXasfpPFICuyU_kx1MQ" target="_blank" rel="noopener noreferrer" aria-label="02 작업 중 (신호등 평가표) — 새 창에서 열기">
+                <span class="book26-bi" aria-hidden="true">🚦</span>
+                <span class="book26-bn">02 작업 중 (신호등 평가표)</span>
+                <span class="book26-bg" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="book26-foot">목차 문서와 Google 드라이브 책 폴더 3칸은 새 탭에서 열립니다.</p>
+          </section>
 
           <section class="card" aria-label="다낭 한 달 살기 실전 책 쓰기">
             <div class="card-h">
